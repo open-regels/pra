@@ -6,6 +6,21 @@
   "language": "es",
   "reviewStatus": "machine-translated",
   "readingTimeMinutes": 3,
+  "resultTitle": "Su previsión de impuestos 2026",
+  "summary": {
+    "output": "scenarios.A.soort",
+    "texts": {
+      "BIJBETALEN": {
+        "text": "Por 2026 probablemente tendrá que pagar {saldoA} más.",
+        "fallback": "Por 2026 probablemente tendrá que pagar más impuestos."
+      },
+      "TERUGKRIJGEN": {
+        "text": "Por 2026 probablemente le devolverán {saldoA}.",
+        "fallback": "Por 2026 probablemente le devolverán impuestos."
+      },
+      "NIHIL": "Por 2026 probablemente no tendrá que pagar más ni le devolverán nada."
+    }
+  },
   "sections": [
     {
       "id": "waarom",

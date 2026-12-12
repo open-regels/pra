@@ -96,6 +96,10 @@ export type ExplanationDocument = {
   language: string;
   reviewStatus: ReviewStatus;
   readingTimeMinutes: number;
+  /** The result screen's title. */
+  resultTitle: string;
+  /** The result's headline, chosen by the code at `output` (e.g. BIJBETALEN). */
+  summary: { output: string; texts: Record<string, TemplateLike> };
   sections: Section[];
   values: Record<string, ValueSpec>;
   /** Code tables for `format: 'code'`. */

@@ -40,6 +40,11 @@ export type OutputSpec = {
   scopeReason?: string;
   /** A list of action codes; their texts come from the explanation content. */
   actions?: string;
+  /**
+   * When the outcome asks the citizen to act (the red card of the 2024 design): the value
+   * at `path` is one of `values`. For pa: scenario A ends in an amount to pay.
+   */
+  attention?: { path: string; values: string[] };
   /** Output keys that make up the trace (sub-decisions with their legal basis in the content). */
   trace?: string[];
 };

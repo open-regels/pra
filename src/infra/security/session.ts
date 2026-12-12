@@ -11,6 +11,7 @@ import {
   type AttemptState,
   type PinVerifier,
 } from '@/domain/security/pin';
+import { bookmarks } from '@/infra/bookmarks';
 import { prefs } from '@/infra/prefs';
 import { myData } from '@/infra/mydata-store';
 import { profile } from '@/infra/profile';
@@ -151,6 +152,7 @@ export const session = {
     await eraseAll();
     profile.reset();
     myData.reset();
+    bookmarks.reset();
     prefs.set({ language: null, formOfAddress: 'informal' });
     update({ onboarded: false, locked: true });
   },

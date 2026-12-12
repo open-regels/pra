@@ -6,6 +6,21 @@
   "language": "el",
   "reviewStatus": "machine-translated",
   "readingTimeMinutes": 3,
+  "resultTitle": "Η πρόβλεψη φόρου σας για το 2026",
+  "summary": {
+    "output": "scenarios.A.soort",
+    "texts": {
+      "BIJBETALEN": {
+        "text": "Για το 2026 πιθανότατα θα πρέπει να πληρώσετε επιπλέον {saldoA}.",
+        "fallback": "Για το 2026 πιθανότατα θα πρέπει να πληρώσετε επιπλέον φόρο."
+      },
+      "TERUGKRIJGEN": {
+        "text": "Για το 2026 πιθανότατα θα σας επιστραφούν {saldoA}.",
+        "fallback": "Για το 2026 πιθανότατα θα σας επιστραφεί φόρος."
+      },
+      "NIHIL": "Για το 2026 πιθανότατα δεν θα πληρώσετε τίποτα επιπλέον και δεν θα σας επιστραφεί τίποτα."
+    }
+  },
   "sections": [
     {
       "id": "waarom",

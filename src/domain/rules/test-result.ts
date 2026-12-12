@@ -19,6 +19,8 @@ export type TestResult = {
   dmnStatus: string | null;
   /** The outcome is an indication, not a final figure. */
   indicative: boolean;
+  /** The outcome asks the citizen to act (binding `attention`); only for a computed result. */
+  attention: boolean;
   /** The whole decision output; screens read the parts they show (scenarios, amounts). */
   outcome: Record<string, unknown> | null;
   missing: CodeItem[];
@@ -60,7 +62,7 @@ export function interpret(
   spec: OutputSpec,
   evaluation: Evaluation,
   preMissing: MissingItem[],
-): Pick<TestResult, 'status' | 'dmnStatus' | 'indicative' | 'outcome' | 'missing' | 'reasons' | 'scopeReason' | 'actions' | 'trace' | 'failures'> {
+): Pick<TestResult, 'status' | 'dmnStatus' | 'indicative' | 'attention' | 'outcome' | 'missing' | 'reasons' | 'scopeReason' | 'actions' | 'trace' | 'failures'> {
   const out = evaluation.output;
   const dmnStatusRaw = at(out, spec.status);
   const dmnStatus = typeof dmnStatusRaw === 'string' ? dmnStatusRaw : null;
@@ -80,6 +82,7 @@ export function interpret(
     status,
     dmnStatus,
     indicative: dmnStatus !== null && (spec.indicative ?? []).includes(dmnStatus),
+    attention: status === 'computed' && !!spec.attention && spec.attention.values.includes(String(at(out, spec.attention.path))),
     outcome: out,
     missing,
     reasons: codeItems(at(out, spec.reasons)),
