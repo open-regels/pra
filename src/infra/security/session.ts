@@ -12,6 +12,7 @@ import {
   type PinVerifier,
 } from '@/domain/security/pin';
 import { prefs } from '@/infra/prefs';
+import { myData } from '@/infra/mydata-store';
 import { profile } from '@/infra/profile';
 import Storage from 'expo-sqlite/kv-store';
 
@@ -149,6 +150,7 @@ export const session = {
   async eraseAndRestart() {
     await eraseAll();
     profile.reset();
+    myData.reset();
     prefs.set({ language: null, formOfAddress: 'informal' });
     update({ onboarded: false, locked: true });
   },

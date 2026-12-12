@@ -136,6 +136,142 @@ const nl = {
     "delete": "Wis laatste cijfer",
     "digit": "Cijfer {{d}}"
   },
+  mydata: {
+    "title": "Mijn gegevens",
+    "intro": "Met deze gegevens rekent de PRA. Ze staan alleen op deze telefoon.",
+    "sections": {
+      "person": "Persoonsgegevens",
+      "address": "Adres",
+      "income": "Inkomsten",
+      "assessment": "Belastingaanslag"
+    },
+    "sectionHints": {
+      "person": "Geboortedatum, woonland, partner en AOW",
+      "address": "Straat, postcode en woonplaats",
+      "income_one": "{{count}} inkomstenbron",
+      "income_other": "{{count}} inkomstenbronnen",
+      "assessment": "Box 2, box 3, aftrekposten en voorlopige aanslag"
+    },
+    "notFilled": "Nog niet ingevuld",
+    "fields": {
+      "D02": "Geboortedatum",
+      "D03": "Fiscaal woonland",
+      "D20": "Fiscale partner",
+      "D04": "Ingangsdatum AOW",
+      "D21": "AOW voor alleenstaanden",
+      "A01": "Straat",
+      "A02": "Huisnummer",
+      "A03": "Postcode",
+      "A04": "Woonplaats",
+      "D17": "Inkomen box 2",
+      "D18": "Inkomen box 3",
+      "D19": "Aftrekposten",
+      "D22": "Voorlopige aanslag",
+      "D06": "Soort inkomen",
+      "D09": "Uitbetaald door",
+      "D07": "Ingangsdatum",
+      "D08": "Einddatum",
+      "D10": "Loonheffingskorting toegepast",
+      "D11": "Bruto ontvangen tot nu",
+      "D12": "Bruto nog te ontvangen dit jaar",
+      "D13": "Vakantiegeld en andere bijzondere uitkeringen",
+      "D14": "Ingehouden loonheffing",
+      "D15": "Ingehouden bijdrage Zvw",
+      "verwachtLh": "Verwachte loonheffing rest van het jaar",
+      "verwachtZvw": "Verwachte bijdrage Zvw rest van het jaar"
+    },
+    "hints": {
+      "D08": "Leeg laten als het inkomen doorloopt.",
+      "D10": "Houdt deze instantie rekening met de loonheffingskorting?",
+      "D11": "Dit jaar tot nu toe, vóór belasting.",
+      "verwachtLh": "Leeg laten als je het niet weet: de PRA schat het dan.",
+      "verwachtLh_formal": "Leeg laten als u het niet weet: de PRA schat het dan."
+    },
+    "codes": {
+      "D03": {
+        "NL": "Nederland",
+        "BUITENLAND": "Buiten Nederland"
+      },
+      "D06": {
+        "AOW": "AOW",
+        "PENSIOEN": "Pensioen",
+        "LIJFRENTE": "Lijfrente",
+        "LOON": "Loon"
+      },
+      "D10": {
+        "JA": "Ja",
+        "NEE": "Nee",
+        "ONBEKEND": "Weet ik niet"
+      }
+    },
+    "yes": "Ja",
+    "no": "Nee",
+    "unknown": "Onbekend",
+    "provenance": {
+      "user": "Ingevuld door jou",
+      "user_formal": "Ingevuld door u",
+      "demo": "Voorbeeldprofiel · {{registry}}"
+    },
+    "sourceFromRegistry": "Gegevens van {{registry}}",
+    "sourceFromYou": "Door jou opgegeven",
+    "sourceFromYou_formal": "Door u opgegeven",
+    "errors": {
+      "date": "Vul een datum in als dd-mm-jjjj.",
+      "dateRange": "De einddatum ligt vóór de ingangsdatum.",
+      "amount": "Vul een bedrag in, bijvoorbeeld 1.234,56.",
+      "negative": "Een bedrag kan niet negatief zijn.",
+      "option": "Kies een van de mogelijkheden.",
+      "postcode": "Vul een postcode in als 1234 AB.",
+      "required": "Dit is nodig."
+    },
+    "datePlaceholder": "dd-mm-jjjj",
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "addIncome": "Inkomstenbron toevoegen",
+    "newIncome": "Nieuwe inkomstenbron",
+    "removeIncome": "Verwijder deze inkomstenbron",
+    "removeConfirm": "Weet je zeker dat je deze inkomstenbron wilt verwijderen?",
+    "removeConfirm_formal": "Weet u zeker dat u deze inkomstenbron wilt verwijderen?",
+    "remove": "Verwijderen",
+    "incomeEmpty": "Nog geen inkomstenbronnen.",
+    "confirmTitle": "Zijn dit al je inkomsten?",
+    "confirmTitle_formal": "Zijn dit al uw inkomsten?",
+    "confirmBody": "De berekening klopt alleen als de lijst compleet is. Mis je iets, zoals een lijfrente of een buitenlands pensioen? Voeg het dan toe.",
+    "confirmBody_formal": "De berekening klopt alleen als de lijst compleet is. Mist u iets, zoals een lijfrente of een buitenlands pensioen? Voeg het dan toe.",
+    "confirmSwitch": "Ja, de lijst is compleet",
+    "demoBanner": "Je gebruikt het voorbeeldprofiel ‘{{name}}’. Dit zijn verzonnen gegevens.",
+    "demoBanner_formal": "U gebruikt het voorbeeldprofiel ‘{{name}}’. Dit zijn verzonnen gegevens.",
+    "demoTitle": "Voorbeeldprofielen",
+    "demoIntro": "Probeer de PRA met verzonnen gegevens. Wat nu in Mijn gegevens staat, wordt vervangen.",
+    "demoLoad": "Gebruik dit profiel",
+    "demoActive": "In gebruik",
+    "demos": {
+      "bram": {
+        "name": "Bram",
+        "body": "Met pensioen sinds 2025: AOW, twee pensioenen en een lijfrente die hij zelf heeft opgegeven. Alle instanties passen de loonheffingskorting toe."
+      },
+      "lhk-een": {
+        "name": "Bram, korting bij één instantie",
+        "body": "Alleen de SVB past de loonheffingskorting toe. De twee pensioenfondsen houden loonheffing in."
+      },
+      "lhk-onbekend": {
+        "name": "Bram, korting onbekend",
+        "body": "Van één pensioenfonds is niet bekend of het de loonheffingskorting toepast."
+      },
+      "lh-ontbreekt": {
+        "name": "Bram, loonheffing ontbreekt",
+        "body": "Van één pensioenfonds ontbreekt de ingehouden loonheffing."
+      }
+    },
+    "clearAll": "Wis al mijn gegevens",
+    "clearConfirm": "Alles in Mijn gegevens wordt gewist. Je toegangscode blijft.",
+    "clearConfirm_formal": "Alles in Mijn gegevens wordt gewist. Uw toegangscode blijft.",
+    "fillTitle": "Vul je gegevens in",
+    "fillTitle_formal": "Vul uw gegevens in",
+    "fillBody": "Dan ziet de PRA welke regelingen bij je passen.",
+    "fillBody_formal": "Dan ziet de PRA welke regelingen bij u passen.",
+    "fillAction": "Naar Mijn gegevens"
+  },
   demo: {
     themes: {
       taxes: 'Belastingen',

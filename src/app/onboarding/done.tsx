@@ -2,6 +2,8 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useT } from '@/i18n';
+import { myData } from '@/infra/mydata-store';
+import { profile } from '@/infra/profile';
 import { session } from '@/infra/security/session';
 import { Button, Icon, Text } from '@/ui';
 import { illustrations } from '@/ui/proprietary.generated';
@@ -11,6 +13,11 @@ export default function Done() {
   const { t } = useT();
   const insets = useSafeAreaInsets();
   const img = illustrations['man-with-laptop'];
+  const finish = () => {
+    // "Voorbeeldprofiel laden" in step 4: start with Bram's data.
+    if (profile.get().dataChoice === 'demo') myData.loadDemo('bram');
+    session.completeOnboarding();
+  };
   return (
     <View style={[styles.page, { paddingTop: insets.top + 48, paddingBottom: insets.bottom + 16 }]}>
       <View style={styles.body}>
@@ -21,7 +28,7 @@ export default function Done() {
         </View>
       </View>
       {/* Completing onboarding flips the route guard, which opens the dashboard. */}
-      <Button label={t('onboarding.doneButton')} onPress={() => session.completeOnboarding()} />
+      <Button label={t('onboarding.doneButton')} onPress={finish} />
     </View>
   );
 }

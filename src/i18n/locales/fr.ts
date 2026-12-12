@@ -131,6 +131,142 @@ const fr: Translation = {
     "delete": "Effacer le dernier chiffre",
     "digit": "Chiffre {{d}}"
   },
+  mydata: {
+    "title": "Mes données",
+    "intro": "La PRA calcule avec ces données. Elles se trouvent uniquement sur ce téléphone.",
+    "sections": {
+      "person": "Données personnelles",
+      "address": "Adresse",
+      "income": "Revenus",
+      "assessment": "Avis d’imposition"
+    },
+    "sectionHints": {
+      "person": "Date de naissance, pays de résidence, partenaire et pension d’État",
+      "address": "Rue, code postal et ville",
+      "income_one": "{{count}} source de revenus",
+      "income_other": "{{count}} sources de revenus",
+      "assessment": "Box 2, box 3, déductions et avis provisoire"
+    },
+    "notFilled": "Pas encore rempli",
+    "fields": {
+      "D02": "Date de naissance",
+      "D03": "Pays de résidence fiscale",
+      "D20": "Partenaire fiscal",
+      "D04": "Début de la pension d’État (AOW)",
+      "D21": "AOW au taux isolé",
+      "A01": "Rue",
+      "A02": "Numéro",
+      "A03": "Code postal",
+      "A04": "Ville",
+      "D17": "Revenus box 2",
+      "D18": "Revenus box 3",
+      "D19": "Déductions",
+      "D22": "Avis provisoire",
+      "D06": "Type de revenu",
+      "D09": "Versé par",
+      "D07": "Date de début",
+      "D08": "Date de fin",
+      "D10": "Crédit d’impôt sur salaire appliqué",
+      "D11": "Brut reçu jusqu’ici",
+      "D12": "Brut encore à recevoir cette année",
+      "D13": "Pécule de vacances et autres versements spéciaux",
+      "D14": "Impôt sur salaire retenu",
+      "D15": "Cotisation Zvw retenue",
+      "verwachtLh": "Impôt sur salaire attendu, reste de l’année",
+      "verwachtZvw": "Cotisation Zvw attendue, reste de l’année"
+    },
+    "hints": {
+      "D08": "Laisser vide si le revenu continue.",
+      "D10": "Ce payeur applique-t-il le crédit d’impôt sur salaire (loonheffingskorting) ?",
+      "D11": "Cette année jusqu’ici, avant impôt.",
+      "verwachtLh": "Laisse vide si tu ne sais pas : la PRA l’estime alors.",
+      "verwachtLh_formal": "Laissez vide si vous ne savez pas : la PRA l’estime alors."
+    },
+    "codes": {
+      "D03": {
+        "NL": "Pays-Bas",
+        "BUITENLAND": "Hors des Pays-Bas"
+      },
+      "D06": {
+        "AOW": "Pension d’État (AOW)",
+        "PENSIOEN": "Pension",
+        "LIJFRENTE": "Rente viagère",
+        "LOON": "Salaire"
+      },
+      "D10": {
+        "JA": "Oui",
+        "NEE": "Non",
+        "ONBEKEND": "Je ne sais pas"
+      }
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "unknown": "Inconnu",
+    "provenance": {
+      "user": "Saisi par toi",
+      "user_formal": "Saisi par vous",
+      "demo": "Profil d’exemple · {{registry}}"
+    },
+    "sourceFromRegistry": "Données de {{registry}}",
+    "sourceFromYou": "Déclaré par toi",
+    "sourceFromYou_formal": "Déclaré par vous",
+    "errors": {
+      "date": "Saisis une date au format jj-mm-aaaa.",
+      "dateRange": "La date de fin est avant la date de début.",
+      "amount": "Saisis un montant, par exemple 1 234,56.",
+      "negative": "Un montant ne peut pas être négatif.",
+      "option": "Choisis une des possibilités.",
+      "postcode": "Saisis un code postal comme 1234 AB.",
+      "required": "C’est nécessaire."
+    },
+    "datePlaceholder": "jj-mm-aaaa",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "addIncome": "Ajouter une source de revenus",
+    "newIncome": "Nouvelle source de revenus",
+    "removeIncome": "Supprimer cette source de revenus",
+    "removeConfirm": "Veux-tu vraiment supprimer cette source de revenus ?",
+    "removeConfirm_formal": "Voulez-vous vraiment supprimer cette source de revenus ?",
+    "remove": "Supprimer",
+    "incomeEmpty": "Pas encore de sources de revenus.",
+    "confirmTitle": "Est-ce que ce sont tous tes revenus ?",
+    "confirmTitle_formal": "Est-ce que ce sont tous vos revenus ?",
+    "confirmBody": "Le calcul n’est juste que si la liste est complète. Il manque quelque chose, comme une rente viagère ou une pension étrangère ? Ajoute-le.",
+    "confirmBody_formal": "Le calcul n’est juste que si la liste est complète. Il manque quelque chose, comme une rente viagère ou une pension étrangère ? Ajoutez-le.",
+    "confirmSwitch": "Oui, la liste est complète",
+    "demoBanner": "Tu utilises le profil d’exemple « {{name}} ». Ces données sont inventées.",
+    "demoBanner_formal": "Vous utilisez le profil d’exemple « {{name}} ». Ces données sont inventées.",
+    "demoTitle": "Profils d’exemple",
+    "demoIntro": "Essaie la PRA avec des données inventées. Ce qui se trouve maintenant dans Mes données est remplacé.",
+    "demoLoad": "Utiliser ce profil",
+    "demoActive": "Utilisé",
+    "demos": {
+      "bram": {
+        "name": "Bram",
+        "body": "Retraité depuis 2025 : pension d’État, deux pensions et une rente viagère qu’il a déclarée lui-même. Tous les payeurs appliquent le crédit d’impôt sur salaire."
+      },
+      "lhk-een": {
+        "name": "Bram, crédit chez un seul payeur",
+        "body": "Seule la SVB applique le crédit d’impôt sur salaire. Les deux caisses de pension retiennent l’impôt sur salaire."
+      },
+      "lhk-onbekend": {
+        "name": "Bram, crédit inconnu",
+        "body": "Pour une caisse de pension, on ne sait pas si elle applique le crédit d’impôt sur salaire."
+      },
+      "lh-ontbreekt": {
+        "name": "Bram, impôt sur salaire manquant",
+        "body": "Pour une caisse de pension, l’impôt sur salaire retenu manque."
+      }
+    },
+    "clearAll": "Effacer toutes mes données",
+    "clearConfirm": "Tout ce qui se trouve dans Mes données est effacé. Ton code d’accès reste.",
+    "clearConfirm_formal": "Tout ce qui se trouve dans Mes données est effacé. Votre code d’accès reste.",
+    "fillTitle": "Remplis tes données",
+    "fillTitle_formal": "Remplissez vos données",
+    "fillBody": "La PRA peut alors voir quels dispositifs te correspondent.",
+    "fillBody_formal": "La PRA peut alors voir quels dispositifs vous correspondent.",
+    "fillAction": "Aller à Mes données"
+  },
   demo: {
     themes: {
       taxes: 'Impôts',

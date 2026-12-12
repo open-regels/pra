@@ -36,6 +36,10 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="assistant" options={{ presentation: 'modal' }} />
           <Stack.Screen name="settings/security" />
+          <Stack.Screen name="mydata/index" />
+          <Stack.Screen name="mydata/[section]" />
+          <Stack.Screen name="mydata/income/[id]" />
+          <Stack.Screen name="mydata/demo" />
           <Stack.Screen name="dev/spikes" />
           <Stack.Screen name="dev/design" />
         </Stack.Protected>

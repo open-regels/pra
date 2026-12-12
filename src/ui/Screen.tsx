@@ -22,7 +22,7 @@ export function Screen({
     <View style={styles.page}>
       <Header title={title} back={back} helpBubble={helpBubble} />
       {scroll ? (
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
           {children}
         </ScrollView>
       ) : (

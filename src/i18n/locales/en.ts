@@ -131,6 +131,142 @@ const en: Translation = {
     "delete": "Delete last digit",
     "digit": "Digit {{d}}"
   },
+  mydata: {
+    "title": "My data",
+    "intro": "The PRA calculates with this data. It is only on this phone.",
+    "sections": {
+      "person": "Personal details",
+      "address": "Address",
+      "income": "Income",
+      "assessment": "Tax assessment"
+    },
+    "sectionHints": {
+      "person": "Date of birth, country of residence, partner and state pension",
+      "address": "Street, postcode and town",
+      "income_one": "{{count}} income source",
+      "income_other": "{{count}} income sources",
+      "assessment": "Box 2, box 3, deductions and provisional assessment"
+    },
+    "notFilled": "Not filled in yet",
+    "fields": {
+      "D02": "Date of birth",
+      "D03": "Country of tax residence",
+      "D20": "Tax partner",
+      "D04": "State pension (AOW) start date",
+      "D21": "AOW at the single-person rate",
+      "A01": "Street",
+      "A02": "House number",
+      "A03": "Postcode",
+      "A04": "Town",
+      "D17": "Box 2 income",
+      "D18": "Box 3 income",
+      "D19": "Deductions",
+      "D22": "Provisional assessment",
+      "D06": "Type of income",
+      "D09": "Paid by",
+      "D07": "Start date",
+      "D08": "End date",
+      "D10": "Payroll tax credit applied",
+      "D11": "Gross received so far",
+      "D12": "Gross still to come this year",
+      "D13": "Holiday pay and other special payments",
+      "D14": "Payroll tax withheld",
+      "D15": "Health insurance (Zvw) contribution withheld",
+      "verwachtLh": "Expected payroll tax, rest of the year",
+      "verwachtZvw": "Expected Zvw contribution, rest of the year"
+    },
+    "hints": {
+      "D08": "Leave empty if the income continues.",
+      "D10": "Does this payer apply the payroll tax credit (loonheffingskorting)?",
+      "D11": "This year so far, before tax.",
+      "verwachtLh": "Leave empty if you don’t know: the PRA then estimates it.",
+      "verwachtLh_formal": "Leave empty if you don’t know: the PRA then estimates it."
+    },
+    "codes": {
+      "D03": {
+        "NL": "The Netherlands",
+        "BUITENLAND": "Outside the Netherlands"
+      },
+      "D06": {
+        "AOW": "State pension (AOW)",
+        "PENSIOEN": "Pension",
+        "LIJFRENTE": "Annuity",
+        "LOON": "Wages"
+      },
+      "D10": {
+        "JA": "Yes",
+        "NEE": "No",
+        "ONBEKEND": "I don’t know"
+      }
+    },
+    "yes": "Yes",
+    "no": "No",
+    "unknown": "Unknown",
+    "provenance": {
+      "user": "Entered by you",
+      "user_formal": "Entered by you",
+      "demo": "Example profile · {{registry}}"
+    },
+    "sourceFromRegistry": "Data from {{registry}}",
+    "sourceFromYou": "Reported by you",
+    "sourceFromYou_formal": "Reported by you",
+    "errors": {
+      "date": "Enter a date as dd-mm-yyyy.",
+      "dateRange": "The end date is before the start date.",
+      "amount": "Enter an amount, for example 1,234.56.",
+      "negative": "An amount can’t be negative.",
+      "option": "Choose one of the options.",
+      "postcode": "Enter a postcode like 1234 AB.",
+      "required": "This is needed."
+    },
+    "datePlaceholder": "dd-mm-yyyy",
+    "save": "Save",
+    "cancel": "Cancel",
+    "addIncome": "Add an income source",
+    "newIncome": "New income source",
+    "removeIncome": "Remove this income source",
+    "removeConfirm": "Are you sure you want to remove this income source?",
+    "removeConfirm_formal": "Are you sure you want to remove this income source?",
+    "remove": "Remove",
+    "incomeEmpty": "No income sources yet.",
+    "confirmTitle": "Is this all your income?",
+    "confirmTitle_formal": "Is this all your income?",
+    "confirmBody": "The calculation is only right if the list is complete. Is something missing, like an annuity or a foreign pension? Add it.",
+    "confirmBody_formal": "The calculation is only right if the list is complete. Is something missing, like an annuity or a foreign pension? Add it.",
+    "confirmSwitch": "Yes, the list is complete",
+    "demoBanner": "You are using the example profile ‘{{name}}’. This data is made up.",
+    "demoBanner_formal": "You are using the example profile ‘{{name}}’. This data is made up.",
+    "demoTitle": "Example profiles",
+    "demoIntro": "Try the PRA with made-up data. What is in My data now is replaced.",
+    "demoLoad": "Use this profile",
+    "demoActive": "In use",
+    "demos": {
+      "bram": {
+        "name": "Bram",
+        "body": "Retired since 2025: state pension, two pensions and an annuity he reported himself. Every payer applies the payroll tax credit."
+      },
+      "lhk-een": {
+        "name": "Bram, credit at one payer",
+        "body": "Only the SVB applies the payroll tax credit. The two pension funds withhold payroll tax."
+      },
+      "lhk-onbekend": {
+        "name": "Bram, credit unknown",
+        "body": "For one pension fund it is not known whether it applies the payroll tax credit."
+      },
+      "lh-ontbreekt": {
+        "name": "Bram, payroll tax missing",
+        "body": "For one pension fund the payroll tax withheld is missing."
+      }
+    },
+    "clearAll": "Erase all my data",
+    "clearConfirm": "Everything in My data is erased. Your access code stays.",
+    "clearConfirm_formal": "Everything in My data is erased. Your access code stays.",
+    "fillTitle": "Fill in your data",
+    "fillTitle_formal": "Fill in your data",
+    "fillBody": "Then the PRA can see which regulations fit you.",
+    "fillBody_formal": "Then the PRA can see which regulations fit you.",
+    "fillAction": "Go to My data"
+  },
   demo: {
     themes: {
       taxes: 'Taxes',

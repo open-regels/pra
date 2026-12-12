@@ -2,8 +2,9 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { useT } from '@/i18n';
+import { useMyData } from '@/infra/mydata-store';
 import { useProfile } from '@/infra/profile';
-import { Carousel, Gutter, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text, type IconName } from '@/ui';
+import { Button, Carousel, Gutter, Notice, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text, type IconName } from '@/ui';
 
 // Phase 1 placeholder content. From phase 5 themes, life events and news come from the
 // service register (plan §6); the labels here are UI strings until then.
@@ -33,6 +34,8 @@ function greetingKey(hour: number) {
 export default function Dashboard() {
   const { t, tObj } = useT();
   const { name } = useProfile();
+  const data = useMyData();
+  const empty = Object.keys(data.fields).length === 0 && data.incomeSources.length === 0;
   const openAssistant = () => router.push('/assistant');
 
   return (
@@ -44,6 +47,15 @@ export default function Dashboard() {
         </Text>
         <SearchField placeholder={t('dashboard.search')} onSubmitEditing={openAssistant} />
       </Gutter>
+
+      {empty && (
+        <Gutter gap={8}>
+          <Notice icon="id">
+            {t('mydata.fillTitle')}. {t('mydata.fillBody')}
+          </Notice>
+          <Button label={t('mydata.fillAction')} appearance="secondary" onPress={() => router.push('/mydata')} />
+        </Gutter>
+      )}
 
       <View style={{ gap: 12 }}>
         <Gutter>

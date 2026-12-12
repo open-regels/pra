@@ -131,6 +131,142 @@ const de: Translation = {
     "delete": "Letzte Ziffer löschen",
     "digit": "Ziffer {{d}}"
   },
+  mydata: {
+    "title": "Meine Daten",
+    "intro": "Mit diesen Daten rechnet die PRA. Sie sind nur auf diesem Telefon.",
+    "sections": {
+      "person": "Persönliche Daten",
+      "address": "Adresse",
+      "income": "Einkommen",
+      "assessment": "Steuerbescheid"
+    },
+    "sectionHints": {
+      "person": "Geburtsdatum, Wohnsitzland, Partner und staatliche Rente",
+      "address": "Straße, Postleitzahl und Ort",
+      "income_one": "{{count}} Einkommensquelle",
+      "income_other": "{{count}} Einkommensquellen",
+      "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid"
+    },
+    "notFilled": "Noch nicht ausgefüllt",
+    "fields": {
+      "D02": "Geburtsdatum",
+      "D03": "Steuerliches Wohnsitzland",
+      "D20": "Steuerlicher Partner",
+      "D04": "Beginn der staatlichen Rente (AOW)",
+      "D21": "AOW zum Satz für Alleinstehende",
+      "A01": "Straße",
+      "A02": "Hausnummer",
+      "A03": "Postleitzahl",
+      "A04": "Ort",
+      "D17": "Einkommen Box 2",
+      "D18": "Einkommen Box 3",
+      "D19": "Abzüge",
+      "D22": "Vorläufiger Bescheid",
+      "D06": "Art des Einkommens",
+      "D09": "Ausgezahlt von",
+      "D07": "Beginn",
+      "D08": "Ende",
+      "D10": "Lohnsteuerermäßigung angewendet",
+      "D11": "Brutto bisher erhalten",
+      "D12": "Brutto noch zu erhalten dieses Jahr",
+      "D13": "Urlaubsgeld und andere Sonderzahlungen",
+      "D14": "Einbehaltene Lohnsteuer",
+      "D15": "Einbehaltener Zvw-Beitrag",
+      "verwachtLh": "Erwartete Lohnsteuer, Rest des Jahres",
+      "verwachtZvw": "Erwarteter Zvw-Beitrag, Rest des Jahres"
+    },
+    "hints": {
+      "D08": "Leer lassen, wenn das Einkommen weiterläuft.",
+      "D10": "Wendet dieser Zahler die Lohnsteuerermäßigung (loonheffingskorting) an?",
+      "D11": "Dieses Jahr bis jetzt, vor Steuern.",
+      "verwachtLh": "Leer lassen, wenn du es nicht weißt: Die PRA schätzt es dann.",
+      "verwachtLh_formal": "Leer lassen, wenn Sie es nicht wissen: Die PRA schätzt es dann."
+    },
+    "codes": {
+      "D03": {
+        "NL": "Niederlande",
+        "BUITENLAND": "Außerhalb der Niederlande"
+      },
+      "D06": {
+        "AOW": "Staatliche Rente (AOW)",
+        "PENSIOEN": "Betriebsrente",
+        "LIJFRENTE": "Leibrente",
+        "LOON": "Lohn"
+      },
+      "D10": {
+        "JA": "Ja",
+        "NEE": "Nein",
+        "ONBEKEND": "Weiß ich nicht"
+      }
+    },
+    "yes": "Ja",
+    "no": "Nein",
+    "unknown": "Unbekannt",
+    "provenance": {
+      "user": "Von dir eingegeben",
+      "user_formal": "Von Ihnen eingegeben",
+      "demo": "Beispielprofil · {{registry}}"
+    },
+    "sourceFromRegistry": "Daten von {{registry}}",
+    "sourceFromYou": "Von dir angegeben",
+    "sourceFromYou_formal": "Von Ihnen angegeben",
+    "errors": {
+      "date": "Gib ein Datum als TT-MM-JJJJ ein.",
+      "dateRange": "Das Ende liegt vor dem Beginn.",
+      "amount": "Gib einen Betrag ein, zum Beispiel 1.234,56.",
+      "negative": "Ein Betrag kann nicht negativ sein.",
+      "option": "Wähle eine der Möglichkeiten.",
+      "postcode": "Gib eine Postleitzahl wie 1234 AB ein.",
+      "required": "Das wird benötigt."
+    },
+    "datePlaceholder": "TT-MM-JJJJ",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "addIncome": "Einkommensquelle hinzufügen",
+    "newIncome": "Neue Einkommensquelle",
+    "removeIncome": "Diese Einkommensquelle entfernen",
+    "removeConfirm": "Möchtest du diese Einkommensquelle wirklich entfernen?",
+    "removeConfirm_formal": "Möchten Sie diese Einkommensquelle wirklich entfernen?",
+    "remove": "Entfernen",
+    "incomeEmpty": "Noch keine Einkommensquellen.",
+    "confirmTitle": "Ist das dein ganzes Einkommen?",
+    "confirmTitle_formal": "Ist das Ihr ganzes Einkommen?",
+    "confirmBody": "Die Berechnung stimmt nur, wenn die Liste vollständig ist. Fehlt etwas, etwa eine Leibrente oder eine ausländische Rente? Dann füge es hinzu.",
+    "confirmBody_formal": "Die Berechnung stimmt nur, wenn die Liste vollständig ist. Fehlt etwas, etwa eine Leibrente oder eine ausländische Rente? Dann fügen Sie es hinzu.",
+    "confirmSwitch": "Ja, die Liste ist vollständig",
+    "demoBanner": "Du verwendest das Beispielprofil „{{name}}“. Diese Daten sind erfunden.",
+    "demoBanner_formal": "Sie verwenden das Beispielprofil „{{name}}“. Diese Daten sind erfunden.",
+    "demoTitle": "Beispielprofile",
+    "demoIntro": "Probier die PRA mit erfundenen Daten aus. Was jetzt in Meine Daten steht, wird ersetzt.",
+    "demoLoad": "Dieses Profil verwenden",
+    "demoActive": "In Verwendung",
+    "demos": {
+      "bram": {
+        "name": "Bram",
+        "body": "Seit 2025 in Rente: staatliche Rente, zwei Betriebsrenten und eine Leibrente, die er selbst angegeben hat. Alle Zahler wenden die Lohnsteuerermäßigung an."
+      },
+      "lhk-een": {
+        "name": "Bram, Ermäßigung bei einem Zahler",
+        "body": "Nur die SVB wendet die Lohnsteuerermäßigung an. Die beiden Pensionsfonds behalten Lohnsteuer ein."
+      },
+      "lhk-onbekend": {
+        "name": "Bram, Ermäßigung unbekannt",
+        "body": "Bei einem Pensionsfonds ist unbekannt, ob er die Lohnsteuerermäßigung anwendet."
+      },
+      "lh-ontbreekt": {
+        "name": "Bram, Lohnsteuer fehlt",
+        "body": "Bei einem Pensionsfonds fehlt die einbehaltene Lohnsteuer."
+      }
+    },
+    "clearAll": "Alle meine Daten löschen",
+    "clearConfirm": "Alles in Meine Daten wird gelöscht. Dein Zugangscode bleibt.",
+    "clearConfirm_formal": "Alles in Meine Daten wird gelöscht. Ihr Zugangscode bleibt.",
+    "fillTitle": "Ergänze deine Daten",
+    "fillTitle_formal": "Ergänzen Sie Ihre Daten",
+    "fillBody": "Dann sieht die PRA, welche Leistungen zu dir passen.",
+    "fillBody_formal": "Dann sieht die PRA, welche Leistungen zu Ihnen passen.",
+    "fillAction": "Zu Meine Daten"
+  },
   demo: {
     themes: {
       taxes: 'Steuern',

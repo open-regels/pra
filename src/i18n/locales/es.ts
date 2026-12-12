@@ -131,6 +131,142 @@ const es: Translation = {
     "delete": "Borrar la última cifra",
     "digit": "Cifra {{d}}"
   },
+  mydata: {
+    "title": "Mis datos",
+    "intro": "La PRA calcula con estos datos. Solo están en este teléfono.",
+    "sections": {
+      "person": "Datos personales",
+      "address": "Dirección",
+      "income": "Ingresos",
+      "assessment": "Liquidación de impuestos"
+    },
+    "sectionHints": {
+      "person": "Fecha de nacimiento, país de residencia, pareja y pensión estatal",
+      "address": "Calle, código postal y localidad",
+      "income_one": "{{count}} fuente de ingresos",
+      "income_other": "{{count}} fuentes de ingresos",
+      "assessment": "Box 2, box 3, deducciones y liquidación provisional"
+    },
+    "notFilled": "Aún sin rellenar",
+    "fields": {
+      "D02": "Fecha de nacimiento",
+      "D03": "País de residencia fiscal",
+      "D20": "Pareja fiscal",
+      "D04": "Inicio de la pensión estatal (AOW)",
+      "D21": "AOW con tarifa de persona sola",
+      "A01": "Calle",
+      "A02": "Número",
+      "A03": "Código postal",
+      "A04": "Localidad",
+      "D17": "Ingresos box 2",
+      "D18": "Ingresos box 3",
+      "D19": "Deducciones",
+      "D22": "Liquidación provisional",
+      "D06": "Tipo de ingreso",
+      "D09": "Pagado por",
+      "D07": "Fecha de inicio",
+      "D08": "Fecha de fin",
+      "D10": "Deducción en la retención aplicada",
+      "D11": "Bruto recibido hasta ahora",
+      "D12": "Bruto pendiente este año",
+      "D13": "Paga de vacaciones y otros pagos especiales",
+      "D14": "Retención aplicada",
+      "D15": "Cotización Zvw retenida",
+      "verwachtLh": "Retención prevista, resto del año",
+      "verwachtZvw": "Cotización Zvw prevista, resto del año"
+    },
+    "hints": {
+      "D08": "Déjalo vacío si el ingreso continúa.",
+      "D10": "¿Aplica este pagador la deducción en la retención (loonheffingskorting)?",
+      "D11": "Este año hasta ahora, antes de impuestos.",
+      "verwachtLh": "Déjalo vacío si no lo sabes: la PRA lo estima.",
+      "verwachtLh_formal": "Déjelo vacío si no lo sabe: la PRA lo estima."
+    },
+    "codes": {
+      "D03": {
+        "NL": "Países Bajos",
+        "BUITENLAND": "Fuera de los Países Bajos"
+      },
+      "D06": {
+        "AOW": "Pensión estatal (AOW)",
+        "PENSIOEN": "Pensión",
+        "LIJFRENTE": "Renta vitalicia",
+        "LOON": "Salario"
+      },
+      "D10": {
+        "JA": "Sí",
+        "NEE": "No",
+        "ONBEKEND": "No lo sé"
+      }
+    },
+    "yes": "Sí",
+    "no": "No",
+    "unknown": "Desconocido",
+    "provenance": {
+      "user": "Introducido por ti",
+      "user_formal": "Introducido por usted",
+      "demo": "Perfil de ejemplo · {{registry}}"
+    },
+    "sourceFromRegistry": "Datos de {{registry}}",
+    "sourceFromYou": "Declarado por ti",
+    "sourceFromYou_formal": "Declarado por usted",
+    "errors": {
+      "date": "Introduce una fecha como dd-mm-aaaa.",
+      "dateRange": "La fecha de fin es anterior a la de inicio.",
+      "amount": "Introduce un importe, por ejemplo 1.234,56.",
+      "negative": "Un importe no puede ser negativo.",
+      "option": "Elige una de las opciones.",
+      "postcode": "Introduce un código postal como 1234 AB.",
+      "required": "Esto es necesario."
+    },
+    "datePlaceholder": "dd-mm-aaaa",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "addIncome": "Añadir fuente de ingresos",
+    "newIncome": "Nueva fuente de ingresos",
+    "removeIncome": "Eliminar esta fuente de ingresos",
+    "removeConfirm": "¿Seguro que quieres eliminar esta fuente de ingresos?",
+    "removeConfirm_formal": "¿Seguro que quiere eliminar esta fuente de ingresos?",
+    "remove": "Eliminar",
+    "incomeEmpty": "Aún no hay fuentes de ingresos.",
+    "confirmTitle": "¿Son estos todos tus ingresos?",
+    "confirmTitle_formal": "¿Son estos todos sus ingresos?",
+    "confirmBody": "El cálculo solo es correcto si la lista está completa. ¿Falta algo, como una renta vitalicia o una pensión extranjera? Añádelo.",
+    "confirmBody_formal": "El cálculo solo es correcto si la lista está completa. ¿Falta algo, como una renta vitalicia o una pensión extranjera? Añádalo.",
+    "confirmSwitch": "Sí, la lista está completa",
+    "demoBanner": "Estás usando el perfil de ejemplo «{{name}}». Estos datos son inventados.",
+    "demoBanner_formal": "Está usando el perfil de ejemplo «{{name}}». Estos datos son inventados.",
+    "demoTitle": "Perfiles de ejemplo",
+    "demoIntro": "Prueba la PRA con datos inventados. Lo que hay ahora en Mis datos se sustituye.",
+    "demoLoad": "Usar este perfil",
+    "demoActive": "En uso",
+    "demos": {
+      "bram": {
+        "name": "Bram",
+        "body": "Jubilado desde 2025: pensión estatal, dos pensiones y una renta vitalicia que declaró él mismo. Todos los pagadores aplican la deducción en la retención."
+      },
+      "lhk-een": {
+        "name": "Bram, deducción en un solo pagador",
+        "body": "Solo el SVB aplica la deducción en la retención. Los dos fondos de pensiones retienen impuestos."
+      },
+      "lhk-onbekend": {
+        "name": "Bram, deducción desconocida",
+        "body": "De un fondo de pensiones no se sabe si aplica la deducción en la retención."
+      },
+      "lh-ontbreekt": {
+        "name": "Bram, falta la retención",
+        "body": "De un fondo de pensiones falta la retención aplicada."
+      }
+    },
+    "clearAll": "Borrar todos mis datos",
+    "clearConfirm": "Se borra todo lo que hay en Mis datos. Tu código de acceso se mantiene.",
+    "clearConfirm_formal": "Se borra todo lo que hay en Mis datos. Su código de acceso se mantiene.",
+    "fillTitle": "Rellena tus datos",
+    "fillTitle_formal": "Rellene sus datos",
+    "fillBody": "Así la PRA ve qué prestaciones encajan contigo.",
+    "fillBody_formal": "Así la PRA ve qué prestaciones encajan con usted.",
+    "fillAction": "Ir a Mis datos"
+  },
   demo: {
     themes: {
       taxes: 'Impuestos',
