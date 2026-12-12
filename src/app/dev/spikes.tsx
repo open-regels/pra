@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import PraAssistant from '../../../modules/pra-assistant/src/PraAssistantModule';
+import { createVerifier } from '@/domain/security/pin';
 import { CprmvClient } from '@/infra/rules/cprmv-client';
 import { OperatonKeyResolver } from '@/infra/rules/operaton-key-resolver';
 import { bramExpected, bramInput, paPrognoseDmn } from '@/spikes/fixtures.generated';
@@ -96,6 +97,18 @@ export default function SpikeScreen() {
       add({ ...line, detail: `${line.detail}\nfetch ${fetchMs} ms · ${xml.length} bytes · identical to bundled: ${xml === paPrognoseDmn}` });
     } catch (e) {
       add({ label: 'Bram · live chain', ok: false, detail: String(e) });
+    }
+    try {
+      // Phase 2: cost of one access-code check, to choose the PBKDF2 iteration count.
+      const ms: string[] = [];
+      for (const n of [30_000, 60_000, 100_000]) {
+        const t0 = Date.now();
+        await createVerifier('13579', new Uint8Array(16), n);
+        ms.push(`${n}: ${Date.now() - t0} ms`);
+      }
+      add({ label: 'PBKDF2-SHA256', ok: true, detail: ms.join('\n') });
+    } catch (e) {
+      add({ label: 'PBKDF2-SHA256', ok: false, detail: String(e) });
     }
     add(await assistantProbe());
     setBusy(false);

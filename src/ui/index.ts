@@ -1,7 +1,8 @@
 export { Button, IconButton, TextLink } from './Button';
 export { Carousel, LifeEventCard, MenuItem, NewsCard, SectionHeader } from './Cards';
 export { useAppFonts, useFontFamilies } from './fonts';
-export { ChoiceChips, SearchField } from './Form';
+export { ChoiceChips, SearchField, TextField } from './Form';
+export { PinPad, StepProgress } from './PinPad';
 export { Header } from './Header';
 export { Icon, Pictogram, type IconName } from './Icon';
 export { EmptyState, ListGroup, ListRow, Notice } from './List';

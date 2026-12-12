@@ -53,7 +53,7 @@ export default function Settings() {
         <ListGroup>
           <ListRow icon="id" label={t('settings.myData')} onPress={soon} />
           <ListRow icon="accessible" label={t('settings.accessibility')} onPress={soon} />
-          <ListRow icon="shield-lock" label={t('settings.security')} onPress={soon} />
+          <ListRow icon="shield-lock" label={t('settings.security')} onPress={() => router.push('/settings/security')} />
           <ListRow icon="info-circle" label={t('settings.about')} value={`v${Constants.expoConfig?.version ?? ''}`} last />
         </ListGroup>
       </Gutter>

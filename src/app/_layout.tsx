@@ -4,26 +4,44 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 
+import { LockScreen, PrivacyCover } from '@/features/lock/LockScreen';
+import { initSession, useSession } from '@/infra/security/session';
 import { useAppFonts } from '@/ui';
 import { role } from '@/ui/tokens';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const ready = useAppFonts();
+  const fontsReady = useAppFonts();
+  const { ready: sessionReady, onboarded, locked, covered } = useSession();
+  const ready = fontsReady && sessionReady;
+  useEffect(() => {
+    initSession();
+  }, []);
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
   if (!ready) return null;
 
   return (
-    <>
+    <View style={{ flex: 1 }}>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: role.page } }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="assistant" options={{ presentation: 'modal' }} />
+        <Stack.Protected guard={!onboarded}>
+          <Stack.Screen name="onboarding" />
+        </Stack.Protected>
+        <Stack.Protected guard={onboarded}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="assistant" options={{ presentation: 'modal' }} />
+          <Stack.Screen name="settings/security" />
+          <Stack.Screen name="dev/spikes" />
+          <Stack.Screen name="dev/design" />
+        </Stack.Protected>
       </Stack>
-    </>
+      {onboarded && locked && <LockScreen />}
+      {covered && <PrivacyCover />}
+    </View>
   );
 }

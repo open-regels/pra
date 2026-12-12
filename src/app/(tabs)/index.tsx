@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { useT } from '@/i18n';
+import { useProfile } from '@/infra/profile';
 import { Carousel, Gutter, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text, type IconName } from '@/ui';
 
 // Phase 1 placeholder content. From phase 5 themes, life events and news come from the
@@ -31,6 +32,7 @@ function greetingKey(hour: number) {
 
 export default function Dashboard() {
   const { t, tObj } = useT();
+  const { name } = useProfile();
   const openAssistant = () => router.push('/assistant');
 
   return (
@@ -38,7 +40,7 @@ export default function Dashboard() {
       <Gutter>
         {/* Leaves room on the right for the "Hulp nodig?" bubble under the header. */}
         <Text variant="h1" style={{ paddingRight: 120 }}>
-          {t(greetingKey(new Date().getHours()))}
+          {name ? t('dashboard.greetingWithName', { greeting: t(greetingKey(new Date().getHours())), name }) : t(greetingKey(new Date().getHours()))}
         </Text>
         <SearchField placeholder={t('dashboard.search')} onSubmitEditing={openAssistant} />
       </Gutter>

@@ -85,3 +85,36 @@ const styles = StyleSheet.create({
   },
   chipSelected: { backgroundColor: role.accent },
 });
+
+/** Labelled text field (2024 FormField + Textbox: label above, radius 20, grey border). */
+export function TextField({ label, ...props }: TextInputProps & { label: string }) {
+  const fonts = useFontFamilies();
+  const [focused, setFocused] = useState(false);
+  return (
+    <View style={{ gap: 8 }}>
+      <Text variant="bodyBold">{label}</Text>
+      <TextInput
+        accessibilityLabel={label}
+        placeholderTextColor={role.placeholder}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        style={[fieldStyles.input, focused && fieldStyles.focused, fonts.regular]}
+        {...props}
+      />
+    </View>
+  );
+}
+
+const fieldStyles = StyleSheet.create({
+  input: {
+    minHeight: 48,
+    borderRadius: radius.input,
+    borderWidth: 1,
+    borderColor: role.formBorder,
+    backgroundColor: role.surface,
+    paddingHorizontal: 16,
+    fontSize: 16,
+    color: color.gray950,
+  },
+  focused: { borderWidth: 2, borderColor: color.gray950 },
+});
