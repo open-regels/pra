@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.fr",
+  "type": "cprmv:ServiceCatalog",
+  "language": "fr",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Impôt sur le revenu 2026 : payer un complément ou être remboursé ?",
+      "description": "Vous recevez l’AOW (pension de l’État) et aussi une pension ou une rente viagère ? Alors chaque organisme retient l’impôt séparément. Ce calcul additionne tous vos revenus. Il montre si, pour 2026, vous devrez probablement payer un complément ou si vous serez remboursé. Et ce que vous pouvez déjà faire maintenant.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Impôts",
+        "Pension"
+      ],
+      "lifeEvents": [
+        "Partir à la retraite"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 // The #486 class model, as far as the first service needs it (plan §4.2). Framework-free:
 // rules, engine and content come in through the ports.
 
+import type { ServiceRegister } from './content/register';
+import type { ServiceSummary } from './content/types';
 import type { Value } from './mydata/mydata';
 import type { DecisionBinding } from './rules/binding';
 import { mapInputs, referenceDate, type Context } from './rules/mapper';
@@ -9,14 +11,24 @@ import { interpret, type TestResult } from './rules/test-result';
 
 export type { Context } from './rules/mapper';
 
-/** What the register says about a service; the full explanation content comes in phase 5. */
+/** What the model needs from the register's description of a service (ServiceSummary). */
 export type ServiceDescription = {
   id: string;
   title: string;
   organisation: string;
   validFrom: string;
+  /** Exclusive, as CPRMV's validUntil: on this day the service no longer applies. */
   validUntil?: string;
 };
+
+/** The model's description from the register's catalogue entry. */
+export const describe = (s: ServiceSummary): ServiceDescription => ({
+  id: s.identifier,
+  title: s.title,
+  organisation: s.competentAuthority.name,
+  validFrom: s.validFrom,
+  validUntil: s.validUntil,
+});
 
 /** The base context: My Data as it is. */
 export const myDataContext = (myData: Context['myData'], now = new Date()): Context => ({ myData, now });
@@ -46,7 +58,7 @@ export class Model {
 
   validOnDate(isoDate: string): boolean {
     const { validFrom, validUntil } = this.description;
-    return isoDate >= validFrom && (!validUntil || isoDate <= validUntil);
+    return isoDate >= validFrom && (!validUntil || isoDate < validUntil);
   }
 
   /**
@@ -144,6 +156,31 @@ export class ModelSearchEngine {
     readonly models: Model[],
     private readonly rules: RuleSource,
   ) {}
+
+  /** A model for every service in the register's catalogue that has a usable binding. */
+  static async fromRegister(
+    register: ServiceRegister,
+    language: string,
+    rules: RuleSource,
+    engine: DecisionEngine,
+    refresh = false,
+  ): Promise<ModelSearchEngine> {
+    const { doc: catalog } = await register.catalog(language, { refresh });
+    const models = await Promise.all(
+      catalog.services.map(async (s) => {
+        try {
+          const { doc: binding } = await register.binding(s.identifier, { refresh });
+          return new Model(describe(s), binding, rules, engine);
+        } catch {
+          return null; // Without its binding a service cannot be checked; it is left out.
+        }
+      }),
+    );
+    return new ModelSearchEngine(
+      models.filter((m): m is Model => m !== null),
+      rules,
+    );
+  }
 
   getById(id: string): Model | undefined {
     return this.models.find((m) => m.id === id);

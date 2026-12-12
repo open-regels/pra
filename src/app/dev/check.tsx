@@ -1,15 +1,20 @@
-// Developer view of phase 4: runs the pa service's check on My Data through the real chain
-// (binding → CPRMV rule source with cache → edge-rule-engine → TestResult). The user-facing
-// check and result screens come in phase 6.
+// Developer view of phases 4 and 5: runs the pa service's check on My Data through the real
+// chain (register → binding → CPRMV rule source with cache → edge-rule-engine → TestResult)
+// and renders the register's explanation texts for the result. The user-facing check and
+// result screens come in phase 6.
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { contentLanguage, type Loaded } from '@/domain/content/register';
+import { render, type RenderEnv } from '@/domain/content/render';
+import type { ExplanationDocument, ServiceDocument } from '@/domain/content/types';
+import { sourceValue } from '@/domain/mydata/mydata';
 import { myDataContext } from '@/domain/model';
 import type { TestResult } from '@/domain/rules/test-result';
 import { formatEuro } from '@/features/mydata/format';
 import { useT } from '@/i18n';
 import { myData } from '@/infra/mydata-store';
-import { modelSearchEngine, paPrognose, ruleCache } from '@/infra/services';
+import { CONTENT_CHANNEL, contentCache, modelSearchEngine, PA_PROGNOSE_ID, ruleCache, serviceRegister } from '@/infra/services';
 import { Button, Gutter, Screen, Text } from '@/ui';
 import { radius, role } from '@/ui/tokens';
 
@@ -19,16 +24,41 @@ export default function CheckScreen() {
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const lang = contentLanguage(language);
+  const [service, setService] = useState<Loaded<ServiceDocument> | null>(null);
+  const [explanation, setExplanation] = useState<Loaded<ExplanationDocument> | null>(null);
+
+  const loadContent = async (refresh: boolean) => {
+    const [s, e] = await Promise.all([
+      serviceRegister.service(PA_PROGNOSE_ID, lang, { refresh }),
+      serviceRegister.explanation(PA_PROGNOSE_ID, lang, { refresh }),
+    ]);
+    setService(s);
+    setExplanation(e);
+  };
+
   const run = async () => {
     setBusy(true);
     setNote(null);
-    setResult(await paPrognose.test(myDataContext(myData.get())));
+    try {
+      const model = (await modelSearchEngine(lang)).getById(PA_PROGNOSE_ID);
+      if (!model) throw new Error('Dienst niet in de catalogus');
+      setResult(await model.test(myDataContext(myData.get())));
+      await loadContent(false);
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
     setBusy(false);
   };
   const update = async () => {
     setBusy(true);
-    const r = await modelSearchEngine.checkForModelUpdates();
-    setNote(r.map((x) => `${x.decisionKey}: ${x.version === null ? 'offline' : `v${x.version}`}`).join('\n'));
+    try {
+      const r = await (await modelSearchEngine(lang, true)).checkForModelUpdates();
+      await loadContent(true);
+      setNote(r.map((x) => `${x.decisionKey}: ${x.version === null ? 'offline' : `v${x.version}`}`).join('\n'));
+    } catch (e) {
+      setNote(e instanceof Error ? e.message : String(e));
+    }
     setBusy(false);
   };
 
@@ -39,16 +69,17 @@ export default function CheckScreen() {
     <Screen title="Check (fase 4)" back>
       <Gutter>
         <Text variant="h1">Check uit Mijn gegevens</Text>
-        <Text variant="body">Binding → CPRMV (met cache) → edge-rule-engine → TestResult.</Text>
+        <Text variant="body">Register → binding → CPRMV (met cache) → edge-rule-engine → TestResult → uitleg.</Text>
         <Button label={busy ? 'Bezig…' : 'Voer de check uit'} onPress={run} disabled={busy} />
         <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Button label="Zoek updates" appearance="secondary" onPress={update} disabled={busy} style={{ flex: 1 }} />
+          <Button label="Ververs regels en inhoud" appearance="secondary" onPress={update} disabled={busy} style={{ flex: 1 }} />
           <Button
-            label="Wis regelcache"
+            label="Wis caches"
             appearance="secondary"
             onPress={() => {
               ruleCache.clear();
-              setNote('Regelcache gewist');
+              contentCache.clear();
+              setNote('Regel- en inhoudcache gewist');
             }}
             style={{ flex: 1 }}
           />
@@ -73,7 +104,51 @@ export default function CheckScreen() {
           </View>
         </Gutter>
       )}
+      {result && service && explanation && (
+        <Gutter>
+          <Explanation result={result} service={service} explanation={explanation} language={lang} />
+        </Gutter>
+      )}
     </Screen>
+  );
+}
+
+/** The register's texts for this result, as phase 6 will show them. */
+function Explanation({ result, service, explanation, language }: { result: TestResult; service: Loaded<ServiceDocument>; explanation: Loaded<ExplanationDocument>; language: string }) {
+  const doc = explanation.doc;
+  const sources = myData.get().incomeSources;
+  const env: RenderEnv = {
+    doc,
+    language: explanation.language,
+    output: result.outcome as Record<string, unknown> | null,
+    payerName: (id) => {
+      const s = sources.find((x) => x.id === id);
+      const name = s ? sourceValue(s, 'D09') : null;
+      return typeof name === 'string' && name ? name : null;
+    },
+    missing: result.missing,
+    peildatum: result.peildatum,
+  };
+  const key = result.status === 'computed' && result.indicative ? 'indicative' : result.error === 'rulesUnavailable' ? 'rulesUnavailable' : result.status;
+  const status = doc.status[key];
+  const origin = (l: Loaded<unknown>) =>
+    `${l.origin} · ${l.language}${l.language !== language ? ` (gevraagd ${language})` : ''}${l.checkedAt ? ` · ${new Date(l.checkedAt).toISOString().slice(0, 16)}` : ''}`;
+  const lines = (items: { code: string; sourceId?: string }[], table: Record<string, Parameters<typeof render>[0]>) =>
+    items.map((item) => render(table[item.code], { ...env, item }) ?? `[${item.code}]`).join('\n') || '–';
+
+  return (
+    <View style={styles.card}>
+      <Line k="dienst" v={`${service.doc.title}\n${service.doc.competentAuthority.name} · ${service.doc.reviewStatus}`} />
+      <Line k="inhoud" v={`dienst: ${origin(service)}\nuitleg: ${origin(explanation)}\nkanaal: ${CONTENT_CHANNEL}`} />
+      {status && <Line k={status.title} v={status.body} />}
+      {result.scopeReason && <Line k="scope" v={doc.scope[result.scopeReason] ?? `[${result.scopeReason}]`} />}
+      <Line k="redenen" v={lines(result.reasons, doc.reasons)} />
+      <Line k="ontbreekt" v={lines(result.missing, doc.missing)} />
+      <Line k="stappen" v={doc.steps.map((s) => `${s.title}: ${render(s.text, env) ?? '–'}`).join('\n\n')} />
+      <Line k="scenario's" v={Object.entries(doc.scenarios).map(([k, s]) => `${k}. ${s.title}: ${render(s.text, env) ?? '–'}`).join('\n\n')} />
+      <Line k="acties" v={result.actions.map((a) => { const t = doc.actions[a]; return t ? `${t.title}: ${render(t.text, env) ?? '–'}` : `[${a}]`; }).join('\n\n') || '–'} />
+      <Line k="contact" v={service.doc.contactPoints.map((c) => `${c.name} ${c.telephone ?? ''}\n${(c.openingHours ?? []).map((h) => `${h.days} ${h.opens}–${h.closes}`).join('\n')}`).join('\n')} />
+    </View>
   );
 }
 

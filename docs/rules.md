@@ -18,7 +18,7 @@ Operaton (key → version) ─► CPRMV /raw ───┘      (cached DMN)
 | CPRMV rule source with cache | `src/infra/rules/cprmv-rule-source.ts`, `kv-rule-cache.ts` |
 | Engine adapter | `src/infra/rules/engine.ts` |
 | Network allowlist and timeout | `src/infra/http.ts` |
-| The pa binding | `content/bindings/pa_prognose_2026.json` |
+| The pa binding | `content/services/pa-prognose-inkomstenbelasting-2026/binding.json` |
 | Wiring | `src/infra/services.ts` |
 
 ## The binding

@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.en",
+  "type": "cprmv:ServiceCatalog",
+  "language": "en",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Income tax 2026: pay extra or get money back?",
+      "description": "Do you receive AOW (state pension) and also a pension or annuity? Then each organisation deducts tax separately. This calculation adds up all your income. It shows whether you will probably have to pay extra or get money back for 2026. And what you can already do now.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Taxes",
+        "Pension"
+      ],
+      "lifeEvents": [
+        "Retiring"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}

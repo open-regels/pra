@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import binding from '../content/bindings/pa_prognose_2026.json';
+import binding from '../content/services/pa-prognose-inkomstenbelasting-2026/binding.json';
 import { Model, ModelSearchEngine, myDataContext, withOptions } from '../src/domain/model';
 import { DEMO_PROFILES, demoProfile } from '../src/domain/mydata/demo-profiles';
 import { confirmIncomeList, emptyMyData, saveIncomeSource, setField } from '../src/domain/mydata/mydata';
@@ -27,7 +27,7 @@ const bundled: LoadedRules = {
 };
 const fixedRules: RuleSource = { load: async () => bundled };
 const model = (rules: RuleSource = fixedRules) =>
-  new Model({ id: 'pa', title: 'pa', organisation: 'BD', validFrom: '2026-01-01', validUntil: '2027-12-31' }, PA, rules, new EdgeRuleEngine());
+  new Model({ id: 'pa', title: 'pa', organisation: 'BD', validFrom: '2026-01-01', validUntil: '2028-01-01' }, PA, rules, new EdgeRuleEngine());
 
 describe('DecisionBinding: My Data to DMN inputs', () => {
   it.each(DEMO_PROFILES)('%s: the demo profile maps to exactly pa’s input', (id) => {

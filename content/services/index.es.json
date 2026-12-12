@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.es",
+  "type": "cprmv:ServiceCatalog",
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Impuesto sobre la renta 2026: ¿pagar más o recibir una devolución?",
+      "description": "¿Recibe usted la AOW (pensión del Estado) y también una pensión o una renta vitalicia? Entonces cada entidad retiene el impuesto por separado. Este cálculo suma todos sus ingresos. Muestra si en 2026 probablemente tendrá que pagar más o recibirá una devolución. Y lo que ya puede hacer ahora.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Impuestos",
+        "Pensión"
+      ],
+      "lifeEvents": [
+        "Jubilarse"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}
