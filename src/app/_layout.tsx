@@ -46,6 +46,7 @@ export default function RootLayout() {
           <Stack.Screen name="dev/spikes" />
           <Stack.Screen name="dev/design" />
           <Stack.Screen name="dev/check" />
+          <Stack.Screen name="dev/assistant" />
         </Stack.Protected>
       </Stack>
       {onboarded && locked && <LockScreen />}

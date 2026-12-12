@@ -35,7 +35,7 @@ export default function RegulationPage() {
   const e = explanation.doc;
 
   return (
-    <Screen title={s.title} back>
+    <Screen title={s.title} back assistantFocus={id}>
       <Gutter>
         <View style={{ gap: 4 }}>
           <Text variant="smallBold" color={tokens.role.accent}>

@@ -16,3 +16,8 @@ android {
     abortOnError false
   }
 }
+
+dependencies {
+  // Runs the sentence model that recognises questions (src/main/assets/intent-minilm.onnx).
+  implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.30.0'
+}

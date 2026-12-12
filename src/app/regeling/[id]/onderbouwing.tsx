@@ -31,7 +31,7 @@ export default function BasisScreen() {
     p.eenheid === 'PROCENT' ? `${new Intl.NumberFormat(env.language, { maximumFractionDigits: 3 }).format(p.waarde)}%` : formatEuro(p.waarde, env.language);
 
   return (
-    <Screen title={t('result.basisTitle')} back>
+    <Screen title={t('result.basisTitle')} back assistantFocus={id}>
       <Gutter>
         <Text variant="h1">{t('result.basisTitle')}</Text>
         <Text variant="body">{t('result.basisIntro')}</Text>

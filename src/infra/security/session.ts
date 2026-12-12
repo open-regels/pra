@@ -11,6 +11,7 @@ import {
   type AttemptState,
   type PinVerifier,
 } from '@/domain/security/pin';
+import { chats } from '@/infra/assistant/chats';
 import { bookmarks } from '@/infra/bookmarks';
 import { prefs } from '@/infra/prefs';
 import { myData } from '@/infra/mydata-store';
@@ -153,6 +154,7 @@ export const session = {
     profile.reset();
     myData.reset();
     bookmarks.reset();
+    chats.reset();
     prefs.set({ language: null, formOfAddress: 'informal' });
     update({ onboarded: false, locked: true });
   },
