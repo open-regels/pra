@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.el",
+  "type": "cprmv:ServiceCatalog",
+  "language": "el",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Φόρος εισοδήματος 2026: θα πληρώσετε επιπλέον ή θα πάρετε επιστροφή;",
+      "description": "Παίρνετε AOW (κρατική σύνταξη) και επίσης σύνταξη ή ισόβια πρόσοδο; Τότε κάθε φορέας παρακρατά φόρο χωριστά. Αυτός ο υπολογισμός προσθέτει όλα τα εισοδήματά σας. Δείχνει αν για το 2026 πιθανώς θα πληρώσετε επιπλέον ή θα πάρετε επιστροφή. Και τι μπορείτε να κάνετε ήδη τώρα.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Φόροι",
+        "Σύνταξη"
+      ],
+      "lifeEvents": [
+        "Συνταξιοδότηση"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}

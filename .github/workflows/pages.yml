@@ -1,0 +1,74 @@
+name: Content
+
+# Publishes the service register's content (content/, plan §6) on GitHub Pages, where the app
+# reads it: main at /pra/content/ (released apps) and acc at /pra/acc/content/ (builds with
+# EXPO_PUBLIC_CONTENT_CHANNEL=acc). Pages holds one site, so every run publishes both
+# branches. A change to content/ reaches the apps within the app's check interval (1 hour)
+# plus the Pages cache (about 10 minutes); no new build is needed.
+on:
+  push:
+    branches:
+      - acc
+      - main
+    paths:
+      - "content/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - name: Check out acc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: acc
+          path: acc
+          persist-credentials: false
+      - name: Assemble the site
+        run: |
+          mkdir -p site/acc
+          touch site/.nojekyll
+          if [ -d main/content ]; then cp -R main/content site/content; fi
+          if [ -d acc/content ]; then cp -R acc/content site/acc/content; fi
+          # Every published document must be valid JSON; the app checks the rest.
+          find site -name '*.json' -o -name '*.jsonld' | while read -r f; do
+            node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "::error file=$f::not valid JSON"; exit 1; }
+          done
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>PRA content</title>' \
+            '<p>Service register content of the PRA app: <a href="content/services/index.nl.json">main</a>, <a href="acc/content/services/index.nl.json">acc</a>. See <a href="https://github.com/open-regels/pra">open-regels/pra</a>.</p>' > site/index.html
+          find site -type f | sort
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

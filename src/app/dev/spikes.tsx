@@ -1,12 +1,15 @@
 // Phase 0 spike screen: proves the rule chain and the on-device model on a real Hermes runtime.
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import PraAssistant from '../../modules/pra-assistant/src/PraAssistantModule';
+import PraAssistant from '../../../modules/pra-assistant/src/PraAssistantModule';
+import { createVerifier } from '@/domain/security/pin';
 import { CprmvClient } from '@/infra/rules/cprmv-client';
 import { OperatonKeyResolver } from '@/infra/rules/operaton-key-resolver';
 import { bramExpected, bramInput, paPrognoseDmn } from '@/spikes/fixtures.generated';
 import { runGolden, type GoldenReport } from '@/spikes/golden';
+import { runZoneCheck } from '@/spikes/zones';
+import { Screen } from '@/ui';
 
 type Line = { label: string; ok: boolean; detail: string };
 
@@ -82,6 +85,13 @@ export default function SpikeScreen() {
     setBusy(true);
     add(hermesProbe());
     try {
+      // Phase 4: FEEL date-times with IANA zones, against Java semantics (as in Node).
+      const z = runZoneCheck();
+      add({ label: 'FEEL zones', ok: z.ok, detail: z.ok ? Object.entries(z.actual ?? {}).map(([k, v]) => `${k}: ${v}`).join('\n') : [...z.diffs, ...z.failures].join('\n') });
+    } catch (e) {
+      add({ label: 'FEEL zones', ok: false, detail: String(e) });
+    }
+    try {
       add(describe('Bram · bundled DMN', runGolden(paPrognoseDmn, structuredClone(bramInput) as any, bramExpected)));
     } catch (e) {
       add({ label: 'Bram · bundled DMN', ok: false, detail: String(e) });
@@ -96,12 +106,25 @@ export default function SpikeScreen() {
     } catch (e) {
       add({ label: 'Bram · live chain', ok: false, detail: String(e) });
     }
+    try {
+      // Phase 2: cost of one access-code check, to choose the PBKDF2 iteration count.
+      const ms: string[] = [];
+      for (const n of [30_000, 60_000, 100_000]) {
+        const t0 = Date.now();
+        await createVerifier('13579', new Uint8Array(16), n);
+        ms.push(`${n}: ${Date.now() - t0} ms`);
+      }
+      add({ label: 'PBKDF2-SHA256', ok: true, detail: ms.join('\n') });
+    } catch (e) {
+      add({ label: 'PBKDF2-SHA256', ok: false, detail: String(e) });
+    }
     add(await assistantProbe());
     setBusy(false);
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <Screen title="Fase 0" back>
+    <View style={styles.page}>
       <Text style={styles.h1}>Fase 0 — spikes</Text>
       <Text style={styles.p}>edge-rule-engine op Hermes, de CPRMV-keten en het on-device model.</Text>
       <Pressable accessibilityRole="button" onPress={run} disabled={busy} style={[styles.button, busy && { opacity: 0.5 }]}>
@@ -113,12 +136,13 @@ export default function SpikeScreen() {
           <Text selectable style={styles.mono}>{l.detail}</Text>
         </View>
       ))}
-    </ScrollView>
+    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 20, gap: 16, backgroundColor: '#F8FAFE', flexGrow: 1 },
+  page: { paddingHorizontal: 20, gap: 16 },
   h1: { fontSize: 24, fontWeight: '700', color: '#0D2745' },
   h2: { fontSize: 16, fontWeight: '700', color: '#0D2745', marginBottom: 6 },
   p: { fontSize: 16, lineHeight: 24, color: '#0A2750' },

@@ -4,6 +4,8 @@
 // ("reference by name" is CPRMV roadmap item 0.4.4). When that lands, this class is
 // replaced by a single CPRMV call. The requests carry no personal data.
 
+import { safeFetch } from '../http';
+
 export const IOU_OPERATON = 'https://operaton.open-regels.nl/engine-rest';
 
 export type ResolvedDecision = {
@@ -16,12 +18,12 @@ export type ResolvedDecision = {
   cprmvId: string;
 };
 
-type Fetch = typeof fetch;
+type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
 export class OperatonKeyResolver {
   constructor(
     private readonly baseUrl: string = IOU_OPERATON,
-    private readonly fetchFn: Fetch = (...a) => fetch(...a),
+    private readonly fetchFn: Fetch = (url, init) => safeFetch(String(url), init),
   ) {}
 
   async resolve(key: string, version?: number): Promise<ResolvedDecision> {

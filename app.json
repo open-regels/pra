@@ -35,6 +35,20 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
+      ],
+      "expo-localization",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "De PRA gebruikt Face ID om de app te ontgrendelen. / PRA uses Face ID to unlock the app."
+        }
       ]
     ],
     "experiments": {

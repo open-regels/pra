@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.nl",
+  "type": "cprmv:ServiceCatalog",
+  "language": "nl",
+  "reviewStatus": "draft",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+      "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart belasting in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt. En wat u nu al kunt doen.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Belastingen",
+        "Pensioen"
+      ],
+      "lifeEvents": [
+        "Met pensioen gaan"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}

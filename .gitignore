@@ -48,3 +48,9 @@ example
 
 # Generated on postinstall from test/fixtures/pa
 src/spikes/fixtures.generated.ts
+
+# Local copy of the 2024 design system's proprietary assets (all rights reserved; not for a public repo)
+design2024/pra-design-system/
+# Generated from it by scripts/sync-assets.mjs
+assets/proprietary/
+src/ui/proprietary.generated.ts

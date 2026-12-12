@@ -333,14 +333,28 @@ ids, valid-on dates):
 
 | Endpoint | Returns |
 | --- | --- |
-| `GET /services?lang=nl&valid-on=2026-12-12` | the service catalogue: `cpsv:PublicService` summaries |
-| `GET /services/{id}?lang=…` | one service: description, `cv:hasCompetentAuthority`, `cv:hasContactPoint`, legal resources, and the `cprmv:isOutputOf` link to its DMN publication |
-| `GET /services/{id}/explanation?lang=…` | `cprmv:Explanation` content and the decision binding |
+| `GET /services?_language=nl&valid-on=2026-12-12` | the service catalogue: `cpsv:PublicService` summaries |
+| `GET /services/{id}?_language=…` | one service: description, `cv:hasCompetentAuthority`, `cv:hasContactPoint`, legal resources, and the `cprmv:isOutputOf` link to its DMN publication |
+| `GET /services/{id}/explanation?_language=…` | `cprmv:Explanation` content |
+| `GET /services/{id}/binding` | the decision binding (no language) |
 | `GET /raw/{publication id}` | unchanged: the DMN |
 
 A short proposal (`docs/cprmv-service-register-proposal.md`) will contain this contract, a
 JSON-LD example for the Bram service, and the SHACL shapes. It uses core SHACL only, so the
 output validates standalone, as CPRMV already requires.
+
+The proposal also covers **DMN inputs with their data concepts** (open point, raised
+12 December 2026 in phase 4). Today the binding restates what the DMN only implies:
+`pa_prognose_2026` declares its inputs (`persoon`, `bronnen`, `aanslag`, `context`) without
+types or `itemDefinition`s, and links components to catalogue codes (D02 →
+`persoon.geboortedatum`) only in description text and in its missing-data FEEL. The proposal
+recommends that a published DMN declare typed `itemDefinition`s for its inputs, each component
+tagged with its data concept (a URI for the catalogue code, as an extension attribute or a
+CPRMV annotation). The field part of a binding can then be generated from the DMN and checked
+against it. Only what is not a one-to-one field stays declared: the reference date,
+per-calculation aliases, a source's own id and herkomst, confirmations, what-if options, and the
+output mapping. This needs a change in pa's DMN or a CPRMV publishing convention, so it is a
+recommendation, not something the app can do alone. See `docs/rules.md`, "Open point".
 
 ### 6.3 Until CPRMV implements it
 
@@ -402,6 +416,12 @@ AssistantService (TypeScript, one interface)
   - `navigate(route)`
   - `summariseMyData()`, which returns field names and whether each is filled in, **never
     values unless the user asks**
+- **Grounding by retrieval, not by trust.** The phase 0 spike showed the on-device model
+  skipping its lookup tool and inventing an outcome (docs/spikes.md §3). So the app retrieves
+  the relevant content and the user's latest result itself and places them in the prompt; the
+  model only phrases. Answers come back as structured output naming the facts they used, and
+  every amount and date is checked against those facts before display, falling back to the
+  scripted answer when the check fails. Tools are kept for actions (navigate, run the check).
 - **Grounding.** The system prompt (in the active language) limits the assistant to the app's
   services and content, makes it refuse personal tax advice beyond the engine's outcome, and
   makes it state where its information comes from. Every answer that uses a tool result shows
@@ -517,6 +537,9 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
   in six languages; GitHub Pages publication of `content/`.
 - `docs/cprmv-service-register-proposal.md` with the endpoint contract, examples and SHACL.
 - **Exit:** content updates published to Pages show up in the app without a new build.
+- Built (December 2026): the proposal uses CPRMV's own `_language` parameter rather than
+  `lang`, and serves the binding at its own path; `acc` content is published under
+  `/pra/acc/content/` for builds with `EXPO_PUBLIC_CONTENT_CHANNEL=acc`.
 
 ### Phase 6 — Mijn Regelingen, check and result
 

@@ -19,6 +19,11 @@ FEEL `date and time` values with a zone could evaluate differently on the phone.
 a Hermes check of the engine's zone functions (`src/feel/zones.ts` in `edge-rule-engine`); if
 they differ, the fix goes upstream as a pull request to `edge-rule-engine`.
 
+**Phase 4.** The engine derives offsets from the numeric parts of `formatToParts`, not from
+zone names, so the `GMT` label is not itself a problem. The behaviour check is
+`src/spikes/zones.ts`; see `docs/rules.md`, "Time zones on Hermes". It passes on Hermes
+(12 December 2026): closed.
+
 ## 2. Bram on the device
 
 | Run | Outcome | Parse | Evaluate |
@@ -42,16 +47,35 @@ chain).
 - The local module `modules/pra-assistant` compiles against the iOS 27 SDK and loads.
 - `SystemLanguageModel.default` reports **24 supported languages, including Dutch; Greek is
   not supported.** As the plan anticipated, the Greek UI will use the scripted assistant.
-- **First answer: not yet obtained.** The model reported itself available, but `respond`
-  failed with `UnifiedAssetFramework Code=5000 "There are no underlying assets … for asset set
-  com.apple.modelcatalog"`, while macOS was still finishing the Apple Intelligence install
-  ("Siri wordt bijgewerkt"). This section is completed when that has finished.
+- **First answer (after macOS finished installing the model, second run):** in 7.3 s the model
+  answered *"Bram moet niets betalen. Hij kan een klacht indienen bij de gemeente."* ("Bram
+  doesn't have to pay anything. He can file a complaint with the municipality.") It **did not
+  call the lookup tool**, although the instructions told it to use the tool for every fact,
+  and the answer is wrong on both counts: the rules say he has to pay back € 10.635,49, and
+  the municipality has nothing to do with it. Before the model assets were installed, the same
+  call failed with `UnifiedAssetFramework Code=5000 "There are no underlying assets"`.
+- The rule-engine checks on the same run: bundled DMN evaluate 279 ms, live 234 ms (fetch
+  1.06 s), both MATCH.
 
 ## 4. Consequences for the plan
 
-- The engine risks are retired, apart from time zones (§1), which move to phase 4.
+- The engine risks are retired, apart from time zones (§1), which move to phase 4
+  (closed in phase 4: zoned FEEL date-times match Java semantics on Hermes).
 - No `metro.config.js` change is needed for the engine.
 - Greek has no on-device model, as anticipated (plan §7.2).
+- **The on-device model cannot be trusted to fetch facts by itself.** Tool calling is
+  optional for the model, and it confidently invented an outcome. The assistant design (plan
+  §7) changes accordingly:
+  1. **The app retrieves, the model only phrases.** Before each turn, the app selects the
+     relevant content (service texts, the user's latest `TestResult`) and puts it in the
+     prompt. Tools stay only for actions (navigate, run the check), never as the sole source
+     of facts.
+  2. **Structured output.** The model answers through a `@Generable` structure that names the
+     facts it used, by id.
+  3. **Verification before display.** Every amount and date in the answer must occur in the
+     facts it was given; otherwise the app shows the scripted answer built from the same facts.
+  4. **An evaluation set** (plan phase 7) measures exactly this: wrong or invented facts count
+     as failures, not style issues.
 - The availability check alone is not enough: the assistant must also handle a model that is
   "available" but fails because its assets are not installed, and fall back to the scripted
   provider when that happens.

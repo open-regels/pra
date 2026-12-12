@@ -1,0 +1,281 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026/explanation.nl",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "language": "nl",
+  "reviewStatus": "draft",
+  "readingTimeMinutes": 3,
+  "sections": [
+    {
+      "id": "waarom",
+      "title": "Waarom kunt u moeten bijbetalen?",
+      "body": "Krijgt u AOW en ook een pensioen of lijfrente? Dan houdt elke instantie zelf loonheffing in. Elke instantie ziet alleen haar eigen uitkering. Zij rekent met het lage tarief en vaak met de volle heffingskorting. Samen is uw inkomen hoger. Daardoor is er in het hele jaar vaak te weinig ingehouden. Dat merkt u pas als u de aanslag krijgt."
+    },
+    {
+      "id": "hoe",
+      "title": "Hoe werkt deze berekening?",
+      "body": "We tellen al uw inkomsten over 2026 samen. Daarover berekenen we de belasting en de premies, en de heffingskortingen die bij uw inkomen horen. Daarna trekken we af wat de instanties al hebben ingehouden of nog gaan inhouden. Wat overblijft is het bedrag dat u waarschijnlijk moet bijbetalen of terugkrijgt."
+    },
+    {
+      "id": "gegevens",
+      "title": "Welke gegevens gebruiken we?",
+      "body": "We gebruiken alleen de gegevens in Mijn gegevens op deze telefoon. Uw gegevens gaan niet naar internet. De regels voor de berekening halen we één keer op en bewaren we op uw telefoon. Hebt u zelf iets aangevuld of veranderd? Dan noemen we de uitkomst een indicatie."
+    },
+    {
+      "id": "geen-besluit",
+      "title": "Dit is geen besluit",
+      "body": "Deze berekening is een hulpmiddel. De Belastingdienst stelt uw belasting vast in de aanslag. Daar kan een ander bedrag uitkomen, bijvoorbeeld als uw inkomsten veranderen. De bedragen en percentages voor 2026 zijn nog niet allemaal bevestigd."
+    }
+  ],
+  "values": {
+    "eersteSchijfGrens": { "output": "F02.eersteSchijfGrens", "format": "euro" },
+    "aantalJa": { "output": "F11.aantalJa", "format": "number" },
+    "lhkJaPayers": { "payers": "F11.ja" },
+    "lhkOnbekendPayers": { "payers": "F11.onbekend" },
+    "missingPayers": { "payers": "missing" },
+    "payer": { "payer": "item" },
+    "totaalBruto": { "output": "F04.totaalBruto", "format": "euro" },
+    "verzamelinkomen": { "output": "F04.verzamelinkomen", "format": "euroCents" },
+    "belastingEnPremies": { "output": "F05.belastingEnPremies", "format": "euroCents" },
+    "ahk": { "output": "F06.nominaal", "format": "euroCents" },
+    "ok": { "output": "F07.nominaal", "format": "euroCents" },
+    "aok": { "output": "F08.nominaal", "format": "euroCents" },
+    "ingehoudenLh": { "output": "F09.A.totaalLh", "format": "euroCents" },
+    "ingehoudenZvw": { "output": "F09.A.totaalZvw", "format": "euroCents" },
+    "ingehouden": { "output": "scenarios.A.ingehouden", "format": "euroCents" },
+    "tarief1": { "parameter": "tariefSchijf1Aow", "format": "percent" },
+    "tarief2": { "parameter": "tariefSchijf2", "format": "percent" },
+    "saldoSoortA": { "output": "scenarios.A.soort", "format": "code", "codes": "saldoSoort" },
+    "saldoA": { "output": "scenarios.A.saldoBedrag", "format": "euroCents" },
+    "saldoSoortB": { "output": "scenarios.B.soort", "format": "code", "codes": "saldoSoort" },
+    "saldoB": { "output": "scenarios.B.saldoBedrag", "format": "euroCents" },
+    "extraPerMaand": { "output": "scenarios.B.extraInhoudingBedrag", "format": "euro" },
+    "instantieB": { "payers": "scenarios.B.instantie" },
+    "termijnen": { "output": "scenarios.C.termijnen", "format": "number" },
+    "termijnbedrag": { "output": "scenarios.C.termijnbedrag", "format": "euroCents" },
+    "voorlopigeAanslag": { "output": "scenarios.C.voorlopigeAanslag", "format": "euroCents" },
+    "maandNaPeildatum": { "system": "monthAfterPeildatum" },
+    "status": { "output": "F12.status", "format": "code", "codes": "status" }
+  },
+  "codes": {
+    "saldoSoort": {
+      "BIJBETALEN": "Bijbetalen",
+      "TERUGKRIJGEN": "Terugkrijgen",
+      "NIHIL": "Niets bijbetalen of terugkrijgen"
+    },
+    "status": {
+      "BEREKEND": "Berekend",
+      "INDICATIEF": "Indicatief",
+      "NIET_BEREKENBAAR": "Niet berekenbaar"
+    },
+    "lhk": { "JA": "Ja", "NEE": "Nee", "ONBEKEND": "Onbekend" },
+    "inkomenSoort": { "AOW": "AOW", "PENSIOEN": "Pensioen", "LIJFRENTE": "Lijfrente", "LOON": "Loon" }
+  },
+  "status": {
+    "computed": {
+      "title": "Berekend",
+      "body": "Alle gegevens die we nodig hebben zijn er. De uitkomst is zo goed als we hem nu kunnen berekenen."
+    },
+    "indicative": {
+      "title": "Indicatie",
+      "body": "We hebben een uitkomst, maar die is niet zeker. Hieronder staat waarom."
+    },
+    "missingData": {
+      "title": "Er ontbreken gegevens",
+      "body": "Met de gegevens die er nu zijn, kunnen we het bedrag niet uitrekenen. Hieronder staat wat er ontbreekt."
+    },
+    "notApplicable": {
+      "title": "Deze berekening past niet bij uw situatie",
+      "body": "Uw situatie valt buiten wat deze berekening kan. Hieronder staat waarom."
+    },
+    "error": {
+      "title": "De berekening is mislukt",
+      "body": "Er ging iets mis tijdens het rekenen. Probeer het later opnieuw."
+    },
+    "rulesUnavailable": {
+      "title": "De berekening is nu niet beschikbaar",
+      "body": "We konden de regels voor deze berekening niet ophalen. Controleer uw internetverbinding en probeer het over een paar minuten opnieuw."
+    }
+  },
+  "scope": {
+    "inScope": "U valt binnen deze berekening. U woont in Nederland en u hebt inkomsten uit AOW, pensioen of lijfrente.",
+    "NIET_IN_NEDERLAND": "U woont volgens de Belastingdienst niet in Nederland. Dan kunnen we uw belasting hier niet berekenen.",
+    "BELASTINGJAAR_NIET_2026": "Deze berekening is alleen voor het jaar 2026. Voor een ander jaar kunnen we uw belasting hier niet berekenen.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "U hebt inkomsten die deze berekening niet kent. Dan kunnen we uw belasting hier niet berekenen."
+  },
+  "reasons": {
+    "PARAMETERS_TE_BEVESTIGEN": "De bedragen en percentages voor 2026 moet de Belastingdienst nog bevestigen.",
+    "BURGEROPGAVE": "U hebt de lijfrente zelf opgegeven. Die gegevens komen niet van de uitvoerder.",
+    "LHK_ONBEKEND": { "text": "Bij {payer} weten we niet of de loonheffingskorting aanstaat.", "fallback": "Bij een instantie weten we niet of de loonheffingskorting aanstaat." },
+    "COMPLEETHEID_NIET_BEVESTIGD": "U hebt nog niet bevestigd dat dit al uw inkomsten zijn.",
+    "NIET_IN_NEDERLAND": "U woont volgens de Belastingdienst niet in Nederland. Dan kunnen we uw belasting hier niet berekenen.",
+    "BELASTINGJAAR_NIET_2026": "Deze berekening is alleen voor het jaar 2026. Voor een ander jaar kunnen we uw belasting hier niet berekenen.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "U hebt inkomsten die deze berekening niet kent. Dan kunnen we uw belasting hier niet berekenen.",
+    "AOW_NIET_HEEL_JAAR": "U hebt niet het hele jaar 2026 de AOW-leeftijd. Voor die situatie kunnen we uw belasting hier nog niet berekenen.",
+    "UITKOMST_ONVOLLEDIG": "Met de gegevens die er nu zijn, kunnen we niet alles uitrekenen."
+  },
+  "missing": {
+    "D14": { "text": "{payer} heeft niet doorgegeven hoeveel loonheffing is ingehouden.", "fallback": "Een instantie heeft niet doorgegeven hoeveel loonheffing is ingehouden." },
+    "D06": { "text": "{payer} heeft niet doorgegeven wat voor inkomsten het zijn.", "fallback": "Een instantie heeft niet doorgegeven wat voor inkomsten het zijn." },
+    "D07": { "text": "{payer} heeft niet doorgegeven wanneer de uitkering begon.", "fallback": "Een instantie heeft niet doorgegeven wanneer de uitkering begon." },
+    "D09": { "text": "{payer} heeft niet doorgegeven wie de loonheffing inhoudt.", "fallback": "Een instantie heeft niet doorgegeven wie de loonheffing inhoudt." },
+    "D10": { "text": "{payer} heeft niet doorgegeven of de loonheffingskorting wordt toegepast.", "fallback": "Een instantie heeft niet doorgegeven of de loonheffingskorting wordt toegepast." },
+    "D11": { "text": "{payer} heeft niet doorgegeven hoeveel u al hebt ontvangen.", "fallback": "Een instantie heeft niet doorgegeven hoeveel u al hebt ontvangen." },
+    "D12": { "text": "{payer} heeft niet doorgegeven hoeveel u dit jaar nog krijgt.", "fallback": "Een instantie heeft niet doorgegeven hoeveel u dit jaar nog krijgt." },
+    "D15": { "text": "{payer} heeft niet doorgegeven hoeveel bijdrage Zvw is ingehouden.", "fallback": "Een instantie heeft niet doorgegeven hoeveel bijdrage Zvw is ingehouden." },
+    "BELASTINGJAAR": "We weten niet over welk jaar we moeten rekenen.",
+    "PEILDATUM": "We weten niet tot welke datum de gegevens gaan.",
+    "D02": "Uw geboortedatum ontbreekt.",
+    "D03": "We weten niet in welk land u woont voor de belasting.",
+    "D04": "We weten niet sinds wanneer u AOW krijgt.",
+    "D05": "We hebben geen inkomsten van u gevonden.",
+    "D17": "Uw inkomen uit box 2 ontbreekt. We hebben het niet meegeteld.",
+    "D18": "Uw inkomen uit sparen en beleggen (box 3) ontbreekt. We hebben het niet meegeteld.",
+    "D19": "Uw aftrekposten ontbreken. We hebben ze niet meegeteld.",
+    "D21": "We weten niet of u AOW krijgt als alleenstaande. De alleenstaandeouderenkorting hebben we niet meegeteld.",
+    "D22": "We weten niet of u al een voorlopige aanslag betaalt. Die hebben we niet meegeteld."
+  },
+  "steps": [
+    {
+      "id": "SAMENVOEGEN",
+      "title": "Alle inkomsten samen",
+      "text": { "text": "De berekening kijkt naar al uw inkomsten samen: {totaalBruto} in 2026. Elke instantie ziet alleen haar eigen uitkering.", "fallback": "De berekening kijkt naar al uw inkomsten samen. Elke instantie ziet alleen haar eigen uitkering." }
+    },
+    {
+      "id": "TARIEVEN",
+      "title": "Twee tarieven",
+      "text": { "text": "Over de eerste {eersteSchijfGrens} betaalt u {tarief1}. Over wat u daarboven verdient betaalt u {tarief2}. Elke instantie rekent alleen met het lage tarief, omdat zij uw andere inkomsten niet ziet.", "fallback": "Over het eerste deel van uw inkomen betaalt u een laag tarief. Over wat u daarboven verdient betaalt u een hoger tarief. Elke instantie rekent alleen met het lage tarief, omdat zij uw andere inkomsten niet ziet." }
+    },
+    {
+      "id": "HEFFINGSKORTINGEN",
+      "title": "Minder korting bij een hoger inkomen",
+      "text": { "text": "Hoe hoger uw inkomen, hoe minder korting u krijgt. Uw algemene heffingskorting is {ahk} en uw ouderenkorting {ok}. De instanties gaan uit van de volle korting.", "fallback": "Hoe hoger uw inkomen, hoe minder korting u krijgt. De instanties gaan uit van de volle korting." }
+    },
+    {
+      "id": "VOORHEFFINGEN",
+      "title": "Wat al is ingehouden",
+      "text": { "text": "Wat de instanties al hebben ingehouden, trekken we af van wat u moet betalen. Dat is {ingehouden}.", "fallback": "Wat de instanties al hebben ingehouden, trekken we af van wat u moet betalen." }
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "title": "Huidige situatie",
+      "text": { "text": "{saldoSoortA}: {saldoA}. De loonheffingskorting staat bij {aantalJa} instanties aan.", "fallback": "Zoals het nu gaat." }
+    },
+    "B": {
+      "title": "Korting bij één instantie",
+      "text": { "text": "Laat de korting alleen bij {instantieB} aanstaan. Vanaf {maandNaPeildatum} wordt er per maand ongeveer {extraPerMaand} meer ingehouden. Bij de aanslag: {saldoSoortB} {saldoB}.", "fallback": "Laat de loonheffingskorting bij maar één instantie aanstaan. Dan wordt er per maand meer ingehouden." }
+    },
+    "C": {
+      "title": "Voorlopige aanslag",
+      "text": { "text": "Vraag een voorlopige aanslag van {voorlopigeAanslag} aan. U betaalt dan {termijnen} termijnen van ongeveer {termijnbedrag}, in plaats van alles in één keer.", "fallback": "Met een voorlopige aanslag betaalt u in termijnen in plaats van in één keer." }
+    }
+  },
+  "actions": {
+    "vraag-advies-belastingdienst": {
+      "title": "Vraag de Belastingdienst om advies",
+      "text": "Uw situatie past niet in deze berekening. De Belastingdienst kan u vertellen wat voor u geldt."
+    },
+    "inkomsten-toevoegen": {
+      "title": "Krijgt u nog een andere uitkering, bijvoorbeeld een lijfrente?",
+      "text": "Een lijfrente van een bank of verzekeraar staat niet in de gegevens die wij kunnen ophalen. Vul hem zelf aan. Dan klopt de berekening beter.",
+      "linkText": "Inkomsten toevoegen",
+      "href": "pra:mydata/income/new"
+    },
+    "controleer-loonheffingskorting": {
+      "title": "Controleer uw loonheffingskorting",
+      "text": { "text": "Uw loonheffingskorting staat bij {lhkJaPayers} aan. Laat hem alleen bij één instantie aanstaan. Neem contact op met de andere instanties en vraag of zij de korting uitzetten.", "fallback": "Uw loonheffingskorting staat bij meer dan één instantie aan. Laat hem alleen bij één instantie aanstaan. Neem contact op met de andere instanties en vraag of zij de korting uitzetten." },
+      "linkText": "Meer over de loonheffingskorting",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens"
+    },
+    "overweeg-voorlopige-aanslag": {
+      "title": "Overweeg een voorlopige aanslag",
+      "text": "Bekijk bij de Belastingdienst of aanvragen of aanpassen passend is. Dan betaalt u in termijnen in plaats van in één keer.",
+      "linkText": "Naar de Belastingdienst",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag"
+    },
+    "vraag-ontbrekende-gegevens-op": {
+      "title": "Vraag de ontbrekende gegevens op",
+      "text": { "text": "Vraag {missingPayers} om een uitkeringsspecificatie. Daarop staan de gegevens die nu ontbreken. Bereken daarna opnieuw.", "fallback": "Er ontbreken gegevens over u. Vraag de organisatie die ze bijhoudt om ze door te geven. Bereken daarna opnieuw." }
+    },
+    "bereken-later-opnieuw": {
+      "title": "Bereken later opnieuw",
+      "text": "Nieuwe brongegevens kunnen uw prognose veranderen. Kom terug als u een nieuwe uitkeringsspecificatie krijgt."
+    }
+  },
+  "rules": {
+    "F01": { "description": "Bepalen toepasselijke belastingplicht", "legalBasis": "Wet IB 2001, art. 2.1 e.v.", "legalResource": "BWBR0011353" },
+    "F02": { "description": "Bepalen leeftijdssituatie en tariefgroep", "legalBasis": "Wet IB 2001, art. 2.10/2.10a; AOW", "legalResource": "BWBR0011353", "outcome": { "text": "De eerste schijf loopt tot {eersteSchijfGrens}.", "fallback": "Niet berekend." } },
+    "F03": { "description": "Classificeren en rubriceren inkomstenstromen", "legalBasis": "Wet IB 2001, art. 3.1 en 3.100 e.v.", "legalResource": "BWBR0011353" },
+    "F04": { "description": "Bepalen belastbaar inkomen en verzamelinkomen", "legalBasis": "Wet IB 2001, art. 2.17 en 3.1", "legalResource": "BWBR0011353", "outcome": { "text": "Verzamelinkomen {verzamelinkomen}", "fallback": "Niet berekend." } },
+    "F05": { "description": "Berekenen verschuldigde belasting box 1", "legalBasis": "Wet IB 2001, art. 2.10/2.10a", "legalResource": "BWBR0011353", "outcome": { "text": "Belasting en premies {belastingEnPremies}", "fallback": "Niet berekend." } },
+    "F06": { "description": "Berekenen algemene heffingskorting", "legalBasis": "Wet IB 2001, art. 8.10", "legalResource": "BWBR0011353", "outcome": { "text": "Algemene heffingskorting {ahk}", "fallback": "Niet berekend." } },
+    "F07": { "description": "Berekenen ouderenkorting", "legalBasis": "Wet IB 2001, art. 8.17", "legalResource": "BWBR0011353", "outcome": { "text": "Ouderenkorting {ok}", "fallback": "Niet berekend." } },
+    "F08": { "description": "Beoordelen alleenstaandeouderenkorting", "legalBasis": "Wet IB 2001, art. 8.18", "legalResource": "BWBR0011353", "outcome": { "text": "Alleenstaandeouderenkorting {aok}", "fallback": "Niet berekend." } },
+    "F09": { "description": "Optellen ingehouden loonheffing en bijdrage Zvw", "legalBasis": "Wet IB 2001, Wet LB 1964 en Zvw", "legalResource": "BWBR0002471", "outcome": { "text": "Loonheffing {ingehoudenLh} en bijdrage Zvw {ingehoudenZvw}", "fallback": "Niet berekend." } },
+    "F10": { "description": "Berekenen verwacht saldo", "legalBasis": "Wet IB 2001 en Zvw", "legalResource": "BWBR0011353", "outcome": { "text": "{saldoSoortA} {saldoA}", "fallback": "Niet berekend." } },
+    "F11": { "description": "Opsporen loonheffingskorting bij meer instanties", "legalBasis": "Wet LB 1964, art. 22/23", "legalResource": "BWBR0002471", "outcome": { "text": "De loonheffingskorting staat bij {aantalJa} instanties aan.", "fallback": "Niet berekend." } },
+    "F12": { "description": "Controleren of de gegevens volledig en betrouwbaar zijn", "legalBasis": "Functionele kwaliteitsregel", "outcome": { "text": "{status}", "fallback": "Niet berekend." } }
+  },
+  "inputLabels": {
+    "D02": "Geboortedatum",
+    "D03": "Fiscale woonstatus",
+    "D04": "AOW-status",
+    "D06": "Type inkomstenbron",
+    "D07": "Ingangsdatum inkomstenbron",
+    "D08": "Einddatum inkomstenbron",
+    "D09": "Inhoudingsplichtige",
+    "D10": "Status loonheffingskorting",
+    "D11": "Bruto inkomen gerealiseerd",
+    "D12": "Bruto inkomen verwacht",
+    "D13": "Bijzondere uitkeringen",
+    "D14": "Ingehouden loonheffing",
+    "D15": "Ingehouden bijdrage Zvw",
+    "D17": "Inkomen box 2",
+    "D18": "Inkomen box 3",
+    "D19": "Aftrekposten",
+    "D20": "Fiscale partnerstatus",
+    "D21": "Alleenstaande ouderenkorting",
+    "D22": "Voorlopige aanslag",
+    "verwachtLh": "Verwachte loonheffing rest van het jaar",
+    "verwachtZvw": "Verwachte bijdrage Zvw rest van het jaar",
+    "belastingjaar": "Belastingjaar",
+    "peildatum": "Peildatum",
+    "compleetBevestigd": "Lijst met inkomsten bevestigd als compleet",
+    "scenarioBInstantie": "Instantie met loonheffingskorting in scenario B"
+  },
+  "parameterLabels": {
+    "eersteSchijfGrens": "Grens eerste schijf, geboren in of na 1946",
+    "eersteSchijfGrensVoor1946": "Grens eerste schijf, geboren vóór 1946",
+    "tweedeSchijfGrens": "Grens tweede schijf",
+    "tariefSchijf1Aow": "Tarief eerste schijf, AOW-leeftijd",
+    "tariefSchijf1Belasting": "Waarvan belasting",
+    "premieAnw": "Waarvan premie Anw",
+    "premieWlz": "Waarvan premie Wlz",
+    "premieAow": "Waarvan premie AOW",
+    "tariefSchijf2": "Tarief tweede schijf",
+    "tariefSchijf3": "Tarief derde schijf",
+    "maximumPremieInkomen": "Maximum premie-inkomen volksverzekeringen",
+    "ahkMaximum": "Algemene heffingskorting, maximum",
+    "ahkAfbouwgrens": "Algemene heffingskorting, afbouw vanaf",
+    "ahkAfbouw": "Algemene heffingskorting, afbouwpercentage",
+    "okMaximum": "Ouderenkorting, maximum",
+    "okAfbouwgrens": "Ouderenkorting, afbouw vanaf",
+    "okAfbouw": "Ouderenkorting, afbouwpercentage",
+    "aokBedrag": "Alleenstaandeouderenkorting",
+    "akGrens1": "Arbeidskorting, grens eerste deel",
+    "akPercentage1": "Arbeidskorting, percentage eerste deel",
+    "akGrens2": "Arbeidskorting, grens tweede deel",
+    "akBasis2": "Arbeidskorting, basisbedrag tweede deel",
+    "akPercentage2": "Arbeidskorting, percentage tweede deel",
+    "akGrens3": "Arbeidskorting, grens derde deel",
+    "akBasis3": "Arbeidskorting, basisbedrag derde deel",
+    "akPercentage3": "Arbeidskorting, percentage derde deel",
+    "akBasis4": "Arbeidskorting, basisbedrag vierde deel",
+    "akPercentage4": "Arbeidskorting, afbouwpercentage vierde deel",
+    "akGrens4": "Arbeidskorting, nihil vanaf",
+    "zvwTarief": "Bijdrage Zvw, percentage",
+    "zvwMaximum": "Bijdrage Zvw, maximum bijdrage-inkomen"
+  }
+}
