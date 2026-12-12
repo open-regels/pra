@@ -1,6 +1,29 @@
-import { Stack } from 'expo-router';
+import '@/i18n';
 
-// Phase 0: a single stack around the spike screen. The real navigation arrives in phase 1.
+import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+
+import { useAppFonts } from '@/ui';
+import { role } from '@/ui/tokens';
+
+SplashScreen.preventAutoHideAsync();
+
 export default function RootLayout() {
-  return <Stack screenOptions={{ title: 'PRA · fase 0' }} />;
+  const ready = useAppFonts();
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+  if (!ready) return null;
+
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: role.page } }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="assistant" options={{ presentation: 'modal' }} />
+      </Stack>
+    </>
+  );
 }

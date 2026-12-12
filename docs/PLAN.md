@@ -402,6 +402,12 @@ AssistantService (TypeScript, one interface)
   - `navigate(route)`
   - `summariseMyData()`, which returns field names and whether each is filled in, **never
     values unless the user asks**
+- **Grounding by retrieval, not by trust.** The phase 0 spike showed the on-device model
+  skipping its lookup tool and inventing an outcome (docs/spikes.md §3). So the app retrieves
+  the relevant content and the user's latest result itself and places them in the prompt; the
+  model only phrases. Answers come back as structured output naming the facts they used, and
+  every amount and date is checked against those facts before display, falling back to the
+  scripted answer when the check fails. Tools are kept for actions (navigate, run the check).
 - **Grounding.** The system prompt (in the active language) limits the assistant to the app's
   services and content, makes it refuse personal tax advice beyond the engine's outcome, and
   makes it state where its information comes from. Every answer that uses a tool result shows

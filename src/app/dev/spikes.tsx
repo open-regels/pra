@@ -1,12 +1,13 @@
 // Phase 0 spike screen: proves the rule chain and the on-device model on a real Hermes runtime.
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import PraAssistant from '../../modules/pra-assistant/src/PraAssistantModule';
+import PraAssistant from '../../../modules/pra-assistant/src/PraAssistantModule';
 import { CprmvClient } from '@/infra/rules/cprmv-client';
 import { OperatonKeyResolver } from '@/infra/rules/operaton-key-resolver';
 import { bramExpected, bramInput, paPrognoseDmn } from '@/spikes/fixtures.generated';
 import { runGolden, type GoldenReport } from '@/spikes/golden';
+import { Screen } from '@/ui';
 
 type Line = { label: string; ok: boolean; detail: string };
 
@@ -101,7 +102,8 @@ export default function SpikeScreen() {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.page}>
+    <Screen title="Fase 0" back>
+    <View style={styles.page}>
       <Text style={styles.h1}>Fase 0 — spikes</Text>
       <Text style={styles.p}>edge-rule-engine op Hermes, de CPRMV-keten en het on-device model.</Text>
       <Pressable accessibilityRole="button" onPress={run} disabled={busy} style={[styles.button, busy && { opacity: 0.5 }]}>
@@ -113,12 +115,13 @@ export default function SpikeScreen() {
           <Text selectable style={styles.mono}>{l.detail}</Text>
         </View>
       ))}
-    </ScrollView>
+    </View>
+    </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { padding: 20, gap: 16, backgroundColor: '#F8FAFE', flexGrow: 1 },
+  page: { paddingHorizontal: 20, gap: 16 },
   h1: { fontSize: 24, fontWeight: '700', color: '#0D2745' },
   h2: { fontSize: 16, fontWeight: '700', color: '#0D2745', marginBottom: 6 },
   p: { fontSize: 16, lineHeight: 24, color: '#0A2750' },
