@@ -29,6 +29,11 @@ export type MyData = {
   version: 1;
   /** Which demo profile was loaded, if any. */
   demoProfile: string | null;
+  /**
+   * The date the data refers to, when it is not today: a demo profile's data is as of its
+   * registry extract. The rules use it as the reference date (peildatum).
+   */
+  asOf?: string;
   fields: Partial<Record<ProfileFieldId, FieldValue>>;
   incomeSources: IncomeSource[];
   /** The user confirmed the list of income sources is complete (DMN `context.compleetBevestigd`). */

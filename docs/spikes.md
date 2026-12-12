@@ -19,6 +19,11 @@ FEEL `date and time` values with a zone could evaluate differently on the phone.
 a Hermes check of the engine's zone functions (`src/feel/zones.ts` in `edge-rule-engine`); if
 they differ, the fix goes upstream as a pull request to `edge-rule-engine`.
 
+**Phase 4.** The engine derives offsets from the numeric parts of `formatToParts`, not from
+zone names, so the `GMT` label is not itself a problem. The behaviour check is
+`src/spikes/zones.ts`; see `docs/rules.md`, "Time zones on Hermes". It passes on Hermes
+(12 December 2026): closed.
+
 ## 2. Bram on the device
 
 | Run | Outcome | Parse | Evaluate |
@@ -54,7 +59,8 @@ chain).
 
 ## 4. Consequences for the plan
 
-- The engine risks are retired, apart from time zones (§1), which move to phase 4.
+- The engine risks are retired, apart from time zones (§1), which move to phase 4
+  (closed in phase 4: zoned FEEL date-times match Java semantics on Hermes).
 - No `metro.config.js` change is needed for the engine.
 - Greek has no on-device model, as anticipated (plan §7.2).
 - **The on-device model cannot be trusted to fetch facts by itself.** Tool calling is

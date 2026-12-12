@@ -8,6 +8,7 @@ import { CprmvClient } from '@/infra/rules/cprmv-client';
 import { OperatonKeyResolver } from '@/infra/rules/operaton-key-resolver';
 import { bramExpected, bramInput, paPrognoseDmn } from '@/spikes/fixtures.generated';
 import { runGolden, type GoldenReport } from '@/spikes/golden';
+import { runZoneCheck } from '@/spikes/zones';
 import { Screen } from '@/ui';
 
 type Line = { label: string; ok: boolean; detail: string };
@@ -83,6 +84,13 @@ export default function SpikeScreen() {
     setLines([]);
     setBusy(true);
     add(hermesProbe());
+    try {
+      // Phase 4: FEEL date-times with IANA zones, against Java semantics (as in Node).
+      const z = runZoneCheck();
+      add({ label: 'FEEL zones', ok: z.ok, detail: z.ok ? Object.entries(z.actual ?? {}).map(([k, v]) => `${k}: ${v}`).join('\n') : [...z.diffs, ...z.failures].join('\n') });
+    } catch (e) {
+      add({ label: 'FEEL zones', ok: false, detail: String(e) });
+    }
     try {
       add(describe('Bram · bundled DMN', runGolden(paPrognoseDmn, structuredClone(bramInput) as any, bramExpected)));
     } catch (e) {

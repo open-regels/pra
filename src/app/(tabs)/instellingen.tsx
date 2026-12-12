@@ -63,6 +63,7 @@ export default function Settings() {
         <View>
           <ListGroup>
             <ListRow icon="code" label={t('settings.spikes')} onPress={() => router.push('/dev/spikes')} />
+            <ListRow icon="list-check" label="Check uit Mijn gegevens (fase 4)" onPress={() => router.push('/dev/check')} />
             <ListRow icon="layout-grid" label={t('settings.designSystem')} onPress={() => router.push('/dev/design')} last />
           </ListGroup>
         </View>

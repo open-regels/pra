@@ -342,6 +342,19 @@ A short proposal (`docs/cprmv-service-register-proposal.md`) will contain this c
 JSON-LD example for the Bram service, and the SHACL shapes. It uses core SHACL only, so the
 output validates standalone, as CPRMV already requires.
 
+The proposal also covers **DMN inputs with their data concepts** (open point, raised
+12 December 2026 in phase 4). Today the binding restates what the DMN only implies:
+`pa_prognose_2026` declares its inputs (`persoon`, `bronnen`, `aanslag`, `context`) without
+types or `itemDefinition`s, and links components to catalogue codes (D02 →
+`persoon.geboortedatum`) only in description text and in its missing-data FEEL. The proposal
+recommends that a published DMN declare typed `itemDefinition`s for its inputs, each component
+tagged with its data concept (a URI for the catalogue code, as an extension attribute or a
+CPRMV annotation). The field part of a binding can then be generated from the DMN and checked
+against it. Only what is not a one-to-one field stays declared: the reference date,
+per-calculation aliases, a source's own id and herkomst, confirmations, what-if options, and the
+output mapping. This needs a change in pa's DMN or a CPRMV publishing convention, so it is a
+recommendation, not something the app can do alone. See `docs/rules.md`, "Open point".
+
 ### 6.3 Until CPRMV implements it
 
 The app has a `ServiceRegister` interface with two implementations:

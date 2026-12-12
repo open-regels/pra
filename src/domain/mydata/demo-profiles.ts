@@ -10,6 +10,9 @@
 import type { IncomeFieldId, ProfileFieldId } from './catalogue';
 import type { FieldValue, IncomeSource, MyData, Value } from './mydata';
 
+/** The date of pa's mock registry extract (scenarios.js PEILDATUM). */
+export const DEMO_AS_OF = '2026-08-31';
+
 export const DEMO_PROFILES = ['bram', 'lhk-een', 'lhk-onbekend', 'lh-ontbreekt'] as const;
 export type DemoProfileId = (typeof DEMO_PROFILES)[number];
 
@@ -89,6 +92,7 @@ export function demoProfile(id: DemoProfileId, now = new Date()): MyData {
   return {
     version: 1,
     demoProfile: id,
+    asOf: DEMO_AS_OF,
     fields: Object.fromEntries(PERSON.map(([f, v, r]) => [f, demo(v, r)])),
     incomeSources: sources.map(
       (s): IncomeSource => ({

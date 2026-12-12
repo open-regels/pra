@@ -1,13 +1,15 @@
 // Fetches an unchanged DMN document through the CPRMV API.
 
+import { safeFetch } from '../http';
+
 export const CPRMV_ACC = 'https://acc.cprmv.open-regels.nl';
 
-type Fetch = typeof fetch;
+type Fetch = (url: string, init?: RequestInit) => Promise<Response>;
 
 export class CprmvClient {
   constructor(
     private readonly baseUrl: string = CPRMV_ACC,
-    private readonly fetchFn: Fetch = (...a) => fetch(...a),
+    private readonly fetchFn: Fetch = (url, init) => safeFetch(String(url), init),
   ) {}
 
   async getRawDmn(publicationId: string): Promise<string> {
