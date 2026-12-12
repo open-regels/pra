@@ -1,0 +1,512 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026/explanation.en",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "language": "en",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 3,
+  "sections": [
+    {
+      "id": "waarom",
+      "title": "Why might you have to pay extra?",
+      "body": "Do you receive AOW (state pension) and also a pension or annuity? Then each organisation deducts payroll tax itself. Each organisation only sees its own payment. It uses the low rate and often the full tax credit. But together, your income is higher. As a result, too little tax is often deducted over the whole year. You only notice this when you receive your tax assessment."
+    },
+    {
+      "id": "hoe",
+      "title": "How does this calculation work?",
+      "body": "We add up all your income for 2026. On that total, we calculate the tax and the contributions, and the tax credits that match your income. Then we subtract what the organisations have already deducted or will still deduct. What remains is the amount that you will probably have to pay extra or get back."
+    },
+    {
+      "id": "gegevens",
+      "title": "What data do we use?",
+      "body": "We only use the data in My data on this phone. Your data is not sent over the internet. We download the rules for the calculation once and store them on your phone. Did you add or change something yourself? Then we call the result an indication."
+    },
+    {
+      "id": "geen-besluit",
+      "title": "This is not a decision",
+      "body": "This calculation is a tool to help you. The Belastingdienst (Dutch Tax Administration) sets your tax in the tax assessment. The amount may be different, for example if your income changes. Not all amounts and percentages for 2026 have been confirmed yet."
+    }
+  ],
+  "values": {
+    "eersteSchijfGrens": {
+      "output": "F02.eersteSchijfGrens",
+      "format": "euro"
+    },
+    "aantalJa": {
+      "output": "F11.aantalJa",
+      "format": "number"
+    },
+    "lhkJaPayers": {
+      "payers": "F11.ja"
+    },
+    "lhkOnbekendPayers": {
+      "payers": "F11.onbekend"
+    },
+    "missingPayers": {
+      "payers": "missing"
+    },
+    "payer": {
+      "payer": "item"
+    },
+    "totaalBruto": {
+      "output": "F04.totaalBruto",
+      "format": "euro"
+    },
+    "verzamelinkomen": {
+      "output": "F04.verzamelinkomen",
+      "format": "euroCents"
+    },
+    "belastingEnPremies": {
+      "output": "F05.belastingEnPremies",
+      "format": "euroCents"
+    },
+    "ahk": {
+      "output": "F06.nominaal",
+      "format": "euroCents"
+    },
+    "ok": {
+      "output": "F07.nominaal",
+      "format": "euroCents"
+    },
+    "aok": {
+      "output": "F08.nominaal",
+      "format": "euroCents"
+    },
+    "ingehoudenLh": {
+      "output": "F09.A.totaalLh",
+      "format": "euroCents"
+    },
+    "ingehoudenZvw": {
+      "output": "F09.A.totaalZvw",
+      "format": "euroCents"
+    },
+    "ingehouden": {
+      "output": "scenarios.A.ingehouden",
+      "format": "euroCents"
+    },
+    "tarief1": {
+      "parameter": "tariefSchijf1Aow",
+      "format": "percent"
+    },
+    "tarief2": {
+      "parameter": "tariefSchijf2",
+      "format": "percent"
+    },
+    "saldoSoortA": {
+      "output": "scenarios.A.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoA": {
+      "output": "scenarios.A.saldoBedrag",
+      "format": "euroCents"
+    },
+    "saldoSoortB": {
+      "output": "scenarios.B.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoB": {
+      "output": "scenarios.B.saldoBedrag",
+      "format": "euroCents"
+    },
+    "extraPerMaand": {
+      "output": "scenarios.B.extraInhoudingBedrag",
+      "format": "euro"
+    },
+    "instantieB": {
+      "payers": "scenarios.B.instantie"
+    },
+    "termijnen": {
+      "output": "scenarios.C.termijnen",
+      "format": "number"
+    },
+    "termijnbedrag": {
+      "output": "scenarios.C.termijnbedrag",
+      "format": "euroCents"
+    },
+    "voorlopigeAanslag": {
+      "output": "scenarios.C.voorlopigeAanslag",
+      "format": "euroCents"
+    },
+    "maandNaPeildatum": {
+      "system": "monthAfterPeildatum"
+    },
+    "status": {
+      "output": "F12.status",
+      "format": "code",
+      "codes": "status"
+    }
+  },
+  "codes": {
+    "saldoSoort": {
+      "BIJBETALEN": "Pay extra",
+      "TERUGKRIJGEN": "Get money back",
+      "NIHIL": "Nothing to pay or get back"
+    },
+    "status": {
+      "BEREKEND": "Calculated",
+      "INDICATIEF": "Indicative",
+      "NIET_BEREKENBAAR": "Cannot be calculated"
+    },
+    "lhk": {
+      "JA": "Yes",
+      "NEE": "No",
+      "ONBEKEND": "Unknown"
+    },
+    "inkomenSoort": {
+      "AOW": "AOW",
+      "PENSIOEN": "Pension",
+      "LIJFRENTE": "Annuity",
+      "LOON": "Wages"
+    }
+  },
+  "status": {
+    "computed": {
+      "title": "Calculated",
+      "body": "We have all the data we need. The result is as accurate as we can calculate it now."
+    },
+    "indicative": {
+      "title": "Indication",
+      "body": "We have a result, but it is not certain. You can read why below."
+    },
+    "missingData": {
+      "title": "Some data is missing",
+      "body": "With the data we have now, we cannot calculate the amount. You can read what is missing below."
+    },
+    "notApplicable": {
+      "title": "This calculation does not fit your situation",
+      "body": "Your situation is outside what this calculation can do. You can read why below."
+    },
+    "error": {
+      "title": "The calculation failed",
+      "body": "Something went wrong during the calculation. Please try again later."
+    },
+    "rulesUnavailable": {
+      "title": "The calculation is not available right now",
+      "body": "We could not download the rules for this calculation. Check your internet connection and try again in a few minutes."
+    }
+  },
+  "scope": {
+    "inScope": "This calculation applies to you. You live in the Netherlands and you have income from AOW (state pension), a pension or an annuity.",
+    "NIET_IN_NEDERLAND": "According to the Belastingdienst (Dutch Tax Administration), you do not live in the Netherlands. In that case, we cannot calculate your tax here.",
+    "BELASTINGJAAR_NIET_2026": "This calculation is only for the year 2026. We cannot calculate your tax for another year here.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "You have income that this calculation does not know. In that case, we cannot calculate your tax here."
+  },
+  "reasons": {
+    "PARAMETERS_TE_BEVESTIGEN": "The Belastingdienst (Dutch Tax Administration) still has to confirm the amounts and percentages for 2026.",
+    "BURGEROPGAVE": "You entered the annuity yourself. This data does not come from the provider.",
+    "LHK_ONBEKEND": {
+      "text": "We do not know whether the loonheffingskorting (payroll tax credit) is switched on at {payer}.",
+      "fallback": "At one organisation, we do not know whether the loonheffingskorting (payroll tax credit) is switched on."
+    },
+    "COMPLEETHEID_NIET_BEVESTIGD": "You have not yet confirmed that this is all your income.",
+    "NIET_IN_NEDERLAND": "According to the Belastingdienst (Dutch Tax Administration), you do not live in the Netherlands. In that case, we cannot calculate your tax here.",
+    "BELASTINGJAAR_NIET_2026": "This calculation is only for the year 2026. We cannot calculate your tax for another year here.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "You have income that this calculation does not know. In that case, we cannot calculate your tax here.",
+    "AOW_NIET_HEEL_JAAR": "You are not at AOW (state pension) age for the whole of 2026. We cannot yet calculate your tax here for that situation.",
+    "UITKOMST_ONVOLLEDIG": "With the data we have now, we cannot calculate everything."
+  },
+  "missing": {
+    "D14": {
+      "text": "{payer} has not reported how much payroll tax was deducted.",
+      "fallback": "An organisation has not reported how much payroll tax was deducted."
+    },
+    "D06": {
+      "text": "{payer} has not reported what type of income it is.",
+      "fallback": "An organisation has not reported what type of income it is."
+    },
+    "D07": {
+      "text": "{payer} has not reported when the payment started.",
+      "fallback": "An organisation has not reported when the payment started."
+    },
+    "D09": {
+      "text": "{payer} has not reported who deducts the payroll tax.",
+      "fallback": "An organisation has not reported who deducts the payroll tax."
+    },
+    "D10": {
+      "text": "{payer} has not reported whether the loonheffingskorting (payroll tax credit) is applied.",
+      "fallback": "An organisation has not reported whether the loonheffingskorting (payroll tax credit) is applied."
+    },
+    "D11": {
+      "text": "{payer} has not reported how much you have already received.",
+      "fallback": "An organisation has not reported how much you have already received."
+    },
+    "D12": {
+      "text": "{payer} has not reported how much you will still receive this year.",
+      "fallback": "An organisation has not reported how much you will still receive this year."
+    },
+    "D15": {
+      "text": "{payer} has not reported how much Zvw (Health Insurance Act contribution) was deducted.",
+      "fallback": "An organisation has not reported how much Zvw (Health Insurance Act contribution) was deducted."
+    },
+    "BELASTINGJAAR": "We do not know which year to calculate for.",
+    "PEILDATUM": "We do not know up to which date the data goes.",
+    "D02": "Your date of birth is missing.",
+    "D03": "We do not know in which country you live for tax purposes.",
+    "D04": "We do not know since when you have been receiving AOW (state pension).",
+    "D05": "We did not find any income for you.",
+    "D17": "Your income from box 2 (substantial shareholding) is missing. We have not included it.",
+    "D18": "Your income from savings and investments (box 3) is missing. We have not included it.",
+    "D19": "Your deductible expenses are missing. We have not included them.",
+    "D21": "We do not know whether you receive AOW (state pension) as a single person. We have not included the tax credit for single older people.",
+    "D22": "We do not know whether you already pay a voorlopige aanslag (provisional assessment). We have not included it."
+  },
+  "steps": [
+    {
+      "id": "SAMENVOEGEN",
+      "title": "All income together",
+      "text": {
+        "text": "The calculation looks at all your income together: {totaalBruto} in 2026. Each organisation only sees its own payment.",
+        "fallback": "The calculation looks at all your income together. Each organisation only sees its own payment."
+      }
+    },
+    {
+      "id": "TARIEVEN",
+      "title": "Two rates",
+      "text": {
+        "text": "On the first {eersteSchijfGrens}, you pay {tarief1}. On what you earn above that, you pay {tarief2}. Each organisation only uses the low rate, because it does not see your other income.",
+        "fallback": "On the first part of your income, you pay a low rate. On what you earn above that, you pay a higher rate. Each organisation only uses the low rate, because it does not see your other income."
+      }
+    },
+    {
+      "id": "HEFFINGSKORTINGEN",
+      "title": "Less tax credit with a higher income",
+      "text": {
+        "text": "The higher your income, the less tax credit you get. Your general tax credit is {ahk} and your tax credit for older people is {ok}. The organisations assume you get the full tax credit.",
+        "fallback": "The higher your income, the less tax credit you get. The organisations assume you get the full tax credit."
+      }
+    },
+    {
+      "id": "VOORHEFFINGEN",
+      "title": "What has already been deducted",
+      "text": {
+        "text": "We subtract what the organisations have already deducted from what you have to pay. That is {ingehouden}.",
+        "fallback": "We subtract what the organisations have already deducted from what you have to pay."
+      }
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "title": "Current situation",
+      "text": {
+        "text": "{saldoSoortA}: {saldoA}. The loonheffingskorting (payroll tax credit) is switched on at {aantalJa} organisations.",
+        "fallback": "As things are now."
+      }
+    },
+    "B": {
+      "title": "Tax credit at one organisation",
+      "text": {
+        "text": "Keep the tax credit switched on only at {instantieB}. From {maandNaPeildatum}, about {extraPerMaand} more will be deducted each month. At the tax assessment: {saldoSoortB} {saldoB}.",
+        "fallback": "Keep the loonheffingskorting (payroll tax credit) switched on at only one organisation. Then more will be deducted each month."
+      }
+    },
+    "C": {
+      "title": "Voorlopige aanslag (provisional assessment)",
+      "text": {
+        "text": "Apply for a voorlopige aanslag (provisional assessment) of {voorlopigeAanslag}. You then pay {termijnen} instalments of about {termijnbedrag}, instead of everything at once.",
+        "fallback": "With a voorlopige aanslag (provisional assessment), you pay in instalments instead of all at once."
+      }
+    }
+  },
+  "actions": {
+    "vraag-advies-belastingdienst": {
+      "title": "Ask the Belastingdienst (Dutch Tax Administration) for advice",
+      "text": "Your situation does not fit this calculation. The Belastingdienst can tell you what applies to you."
+    },
+    "inkomsten-toevoegen": {
+      "title": "Do you receive another payment, for example an annuity?",
+      "text": "An annuity from a bank or insurer is not in the data that we can retrieve. Add it yourself. Then the calculation will be more accurate.",
+      "linkText": "Add income",
+      "href": "pra:mydata/income/new"
+    },
+    "controleer-loonheffingskorting": {
+      "title": "Check your loonheffingskorting (payroll tax credit)",
+      "text": {
+        "text": "Your loonheffingskorting (payroll tax credit) is switched on at {lhkJaPayers}. Keep it switched on at only one organisation. Contact the other organisations and ask them to switch the tax credit off.",
+        "fallback": "Your loonheffingskorting (payroll tax credit) is switched on at more than one organisation. Keep it switched on at only one organisation. Contact the other organisations and ask them to switch the tax credit off."
+      },
+      "linkText": "More about the loonheffingskorting",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens"
+    },
+    "overweeg-voorlopige-aanslag": {
+      "title": "Consider a voorlopige aanslag (provisional assessment)",
+      "text": "Check with the Belastingdienst (Dutch Tax Administration) whether it makes sense to apply for one or to change it. Then you pay in instalments instead of all at once.",
+      "linkText": "Go to the Belastingdienst",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag"
+    },
+    "vraag-ontbrekende-gegevens-op": {
+      "title": "Request the missing data",
+      "text": {
+        "text": "Ask {missingPayers} for a payment statement. It shows the data that is missing now. Then calculate again.",
+        "fallback": "Some data about you is missing. Ask the organisation that keeps it to send it. Then calculate again."
+      }
+    },
+    "bereken-later-opnieuw": {
+      "title": "Calculate again later",
+      "text": "New source data can change your forecast. Come back when you receive a new payment statement."
+    }
+  },
+  "rules": {
+    "F01": {
+      "description": "Determine applicable tax liability",
+      "legalBasis": "Wet IB 2001, art. 2.1 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F02": {
+      "description": "Determine age situation and rate group",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a; AOW",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "The first bracket goes up to {eersteSchijfGrens}.",
+        "fallback": "Not calculated."
+      }
+    },
+    "F03": {
+      "description": "Classify and categorise income streams",
+      "legalBasis": "Wet IB 2001, art. 3.1 en 3.100 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F04": {
+      "description": "Determine taxable income and total income",
+      "legalBasis": "Wet IB 2001, art. 2.17 en 3.1",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Total income {verzamelinkomen}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F05": {
+      "description": "Calculate tax due in box 1",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Tax and contributions {belastingEnPremies}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F06": {
+      "description": "Calculate general tax credit",
+      "legalBasis": "Wet IB 2001, art. 8.10",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "General tax credit {ahk}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F07": {
+      "description": "Calculate tax credit for older people",
+      "legalBasis": "Wet IB 2001, art. 8.17",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Tax credit for older people {ok}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F08": {
+      "description": "Assess tax credit for single older people",
+      "legalBasis": "Wet IB 2001, art. 8.18",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Tax credit for single older people {aok}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F09": {
+      "description": "Add up deducted payroll tax and Zvw contribution",
+      "legalBasis": "Wet IB 2001, Wet LB 1964 en Zvw",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "Payroll tax {ingehoudenLh} and Zvw contribution {ingehoudenZvw}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F10": {
+      "description": "Calculate expected balance",
+      "legalBasis": "Wet IB 2001 en Zvw",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "{saldoSoortA} {saldoA}",
+        "fallback": "Not calculated."
+      }
+    },
+    "F11": {
+      "description": "Detect loonheffingskorting at more than one organisation",
+      "legalBasis": "Wet LB 1964, art. 22/23",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "The loonheffingskorting (payroll tax credit) is switched on at {aantalJa} organisations.",
+        "fallback": "Not calculated."
+      }
+    },
+    "F12": {
+      "description": "Check whether the data is complete and reliable",
+      "legalBasis": "Functional quality rule",
+      "outcome": {
+        "text": "{status}",
+        "fallback": "Not calculated."
+      }
+    }
+  },
+  "inputLabels": {
+    "D02": "Date of birth",
+    "D03": "Tax residence status",
+    "D04": "AOW status",
+    "D06": "Type of income source",
+    "D07": "Start date of income source",
+    "D08": "End date of income source",
+    "D09": "Withholding agent",
+    "D10": "Loonheffingskorting status",
+    "D11": "Gross income received",
+    "D12": "Gross income expected",
+    "D13": "Special payments",
+    "D14": "Payroll tax deducted",
+    "D15": "Zvw contribution deducted",
+    "D17": "Income box 2",
+    "D18": "Income box 3",
+    "D19": "Deductible expenses",
+    "D20": "Tax partner status",
+    "D21": "Tax credit for single older people",
+    "D22": "Voorlopige aanslag",
+    "verwachtLh": "Expected payroll tax for the rest of the year",
+    "verwachtZvw": "Expected Zvw contribution for the rest of the year",
+    "belastingjaar": "Tax year",
+    "peildatum": "Reference date",
+    "compleetBevestigd": "List of income confirmed as complete",
+    "scenarioBInstantie": "Organisation with loonheffingskorting in scenario B"
+  },
+  "parameterLabels": {
+    "eersteSchijfGrens": "First bracket limit, born in or after 1946",
+    "eersteSchijfGrensVoor1946": "First bracket limit, born before 1946",
+    "tweedeSchijfGrens": "Second bracket limit",
+    "tariefSchijf1Aow": "First bracket rate, AOW age",
+    "tariefSchijf1Belasting": "Of which tax",
+    "premieAnw": "Of which Anw contribution",
+    "premieWlz": "Of which Wlz contribution",
+    "premieAow": "Of which AOW contribution",
+    "tariefSchijf2": "Second bracket rate",
+    "tariefSchijf3": "Third bracket rate",
+    "maximumPremieInkomen": "Maximum income for national insurance contributions",
+    "ahkMaximum": "General tax credit, maximum",
+    "ahkAfbouwgrens": "General tax credit, reduced from",
+    "ahkAfbouw": "General tax credit, reduction percentage",
+    "okMaximum": "Tax credit for older people, maximum",
+    "okAfbouwgrens": "Tax credit for older people, reduced from",
+    "okAfbouw": "Tax credit for older people, reduction percentage",
+    "aokBedrag": "Tax credit for single older people",
+    "akGrens1": "Employment tax credit, limit first part",
+    "akPercentage1": "Employment tax credit, percentage first part",
+    "akGrens2": "Employment tax credit, limit second part",
+    "akBasis2": "Employment tax credit, base amount second part",
+    "akPercentage2": "Employment tax credit, percentage second part",
+    "akGrens3": "Employment tax credit, limit third part",
+    "akBasis3": "Employment tax credit, base amount third part",
+    "akPercentage3": "Employment tax credit, percentage third part",
+    "akBasis4": "Employment tax credit, base amount fourth part",
+    "akPercentage4": "Employment tax credit, reduction percentage fourth part",
+    "akGrens4": "Employment tax credit, zero from",
+    "zvwTarief": "Zvw contribution, percentage",
+    "zvwMaximum": "Zvw contribution, maximum contribution income"
+  }
+}

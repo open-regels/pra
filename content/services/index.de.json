@@ -1,0 +1,35 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.de",
+  "type": "cprmv:ServiceCatalog",
+  "language": "de",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Einkommensteuer 2026: nachzahlen oder zurückbekommen?",
+      "description": "Bekommen Sie AOW (staatliche Rente) und auch eine Betriebsrente oder Leibrente? Dann behält jede Stelle die Steuer getrennt ein. Diese Berechnung zählt alle Ihre Einkünfte zusammen. Sie zeigt, ob Sie für 2026 wahrscheinlich nachzahlen müssen oder etwas zurückbekommen. Und was Sie jetzt schon tun können.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "Steuern",
+        "Rente"
+      ],
+      "lifeEvents": [
+        "In Rente gehen"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    }
+  ]
+}

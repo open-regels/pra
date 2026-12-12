@@ -52,6 +52,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "postinstall": "node scripts/gen-fixtures.mjs && node scripts/sync-assets.mjs",
+    "content:seed": "node scripts/gen-content-seed.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:live": "LIVE=1 vitest run test/live"

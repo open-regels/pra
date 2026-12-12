@@ -1,0 +1,512 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026/explanation.fr",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "language": "fr",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 3,
+  "sections": [
+    {
+      "id": "waarom",
+      "title": "Pourquoi devrez-vous peut-être payer un complément ?",
+      "body": "Vous recevez l’AOW (pension de l’État) et aussi une pension ou une rente viagère ? Alors chaque organisme retient lui-même l’impôt à la source. Chaque organisme voit seulement sa propre prestation. Il applique le taux bas et souvent la réduction d’impôt complète. Mais au total, votre revenu est plus élevé. C’est pourquoi on retient souvent trop peu sur l’année entière. Vous le remarquez seulement quand vous recevez votre avis d’imposition."
+    },
+    {
+      "id": "hoe",
+      "title": "Comment fonctionne ce calcul ?",
+      "body": "Nous additionnons tous vos revenus de 2026. Sur ce total, nous calculons l’impôt et les cotisations, ainsi que les réductions d’impôt qui correspondent à votre revenu. Ensuite, nous retirons ce que les organismes ont déjà retenu ou vont encore retenir. Ce qui reste est le montant que vous devrez probablement payer en plus ou qui vous sera remboursé."
+    },
+    {
+      "id": "gegevens",
+      "title": "Quelles données utilisons-nous ?",
+      "body": "Nous utilisons seulement les données de Mes données sur ce téléphone. Vos données ne sont pas envoyées sur Internet. Nous téléchargeons une seule fois les règles du calcul et nous les gardons sur votre téléphone. Vous avez vous-même ajouté ou modifié quelque chose ? Alors le résultat est une indication."
+    },
+    {
+      "id": "geen-besluit",
+      "title": "Ceci n’est pas une décision",
+      "body": "Ce calcul est une aide. La Belastingdienst (administration fiscale néerlandaise) fixe votre impôt dans l’avis d’imposition. Le montant peut être différent, par exemple si vos revenus changent. Les montants et pourcentages pour 2026 ne sont pas encore tous confirmés."
+    }
+  ],
+  "values": {
+    "eersteSchijfGrens": {
+      "output": "F02.eersteSchijfGrens",
+      "format": "euro"
+    },
+    "aantalJa": {
+      "output": "F11.aantalJa",
+      "format": "number"
+    },
+    "lhkJaPayers": {
+      "payers": "F11.ja"
+    },
+    "lhkOnbekendPayers": {
+      "payers": "F11.onbekend"
+    },
+    "missingPayers": {
+      "payers": "missing"
+    },
+    "payer": {
+      "payer": "item"
+    },
+    "totaalBruto": {
+      "output": "F04.totaalBruto",
+      "format": "euro"
+    },
+    "verzamelinkomen": {
+      "output": "F04.verzamelinkomen",
+      "format": "euroCents"
+    },
+    "belastingEnPremies": {
+      "output": "F05.belastingEnPremies",
+      "format": "euroCents"
+    },
+    "ahk": {
+      "output": "F06.nominaal",
+      "format": "euroCents"
+    },
+    "ok": {
+      "output": "F07.nominaal",
+      "format": "euroCents"
+    },
+    "aok": {
+      "output": "F08.nominaal",
+      "format": "euroCents"
+    },
+    "ingehoudenLh": {
+      "output": "F09.A.totaalLh",
+      "format": "euroCents"
+    },
+    "ingehoudenZvw": {
+      "output": "F09.A.totaalZvw",
+      "format": "euroCents"
+    },
+    "ingehouden": {
+      "output": "scenarios.A.ingehouden",
+      "format": "euroCents"
+    },
+    "tarief1": {
+      "parameter": "tariefSchijf1Aow",
+      "format": "percent"
+    },
+    "tarief2": {
+      "parameter": "tariefSchijf2",
+      "format": "percent"
+    },
+    "saldoSoortA": {
+      "output": "scenarios.A.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoA": {
+      "output": "scenarios.A.saldoBedrag",
+      "format": "euroCents"
+    },
+    "saldoSoortB": {
+      "output": "scenarios.B.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoB": {
+      "output": "scenarios.B.saldoBedrag",
+      "format": "euroCents"
+    },
+    "extraPerMaand": {
+      "output": "scenarios.B.extraInhoudingBedrag",
+      "format": "euro"
+    },
+    "instantieB": {
+      "payers": "scenarios.B.instantie"
+    },
+    "termijnen": {
+      "output": "scenarios.C.termijnen",
+      "format": "number"
+    },
+    "termijnbedrag": {
+      "output": "scenarios.C.termijnbedrag",
+      "format": "euroCents"
+    },
+    "voorlopigeAanslag": {
+      "output": "scenarios.C.voorlopigeAanslag",
+      "format": "euroCents"
+    },
+    "maandNaPeildatum": {
+      "system": "monthAfterPeildatum"
+    },
+    "status": {
+      "output": "F12.status",
+      "format": "code",
+      "codes": "status"
+    }
+  },
+  "codes": {
+    "saldoSoort": {
+      "BIJBETALEN": "Payer un complément",
+      "TERUGKRIJGEN": "Être remboursé",
+      "NIHIL": "Rien à payer ni à recevoir"
+    },
+    "status": {
+      "BEREKEND": "Calculé",
+      "INDICATIEF": "Indicatif",
+      "NIET_BEREKENBAAR": "Impossible à calculer"
+    },
+    "lhk": {
+      "JA": "Oui",
+      "NEE": "Non",
+      "ONBEKEND": "Inconnu"
+    },
+    "inkomenSoort": {
+      "AOW": "AOW",
+      "PENSIOEN": "Pension",
+      "LIJFRENTE": "Rente viagère",
+      "LOON": "Salaire"
+    }
+  },
+  "status": {
+    "computed": {
+      "title": "Calculé",
+      "body": "Nous avons toutes les données nécessaires. Le résultat est aussi exact que possible pour le moment."
+    },
+    "indicative": {
+      "title": "Indication",
+      "body": "Nous avons un résultat, mais il n’est pas certain. Vous trouverez la raison ci-dessous."
+    },
+    "missingData": {
+      "title": "Des données manquent",
+      "body": "Avec les données actuelles, nous ne pouvons pas calculer le montant. Vous trouverez ci-dessous ce qui manque."
+    },
+    "notApplicable": {
+      "title": "Ce calcul ne correspond pas à votre situation",
+      "body": "Votre situation dépasse ce que ce calcul peut faire. Vous trouverez la raison ci-dessous."
+    },
+    "error": {
+      "title": "Le calcul a échoué",
+      "body": "Un problème est survenu pendant le calcul. Veuillez réessayer plus tard."
+    },
+    "rulesUnavailable": {
+      "title": "Le calcul n’est pas disponible pour le moment",
+      "body": "Nous n’avons pas pu télécharger les règles de ce calcul. Vérifiez votre connexion Internet et réessayez dans quelques minutes."
+    }
+  },
+  "scope": {
+    "inScope": "Ce calcul s’applique à vous. Vous habitez aux Pays-Bas et vous avez des revenus de l’AOW (pension de l’État), d’une pension ou d’une rente viagère.",
+    "NIET_IN_NEDERLAND": "Selon la Belastingdienst (administration fiscale néerlandaise), vous n’habitez pas aux Pays-Bas. Dans ce cas, nous ne pouvons pas calculer votre impôt ici.",
+    "BELASTINGJAAR_NIET_2026": "Ce calcul concerne uniquement l’année 2026. Nous ne pouvons pas calculer ici votre impôt pour une autre année.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "Vous avez des revenus que ce calcul ne connaît pas. Dans ce cas, nous ne pouvons pas calculer votre impôt ici."
+  },
+  "reasons": {
+    "PARAMETERS_TE_BEVESTIGEN": "La Belastingdienst (administration fiscale néerlandaise) doit encore confirmer les montants et pourcentages pour 2026.",
+    "BURGEROPGAVE": "Vous avez indiqué vous-même la rente viagère. Ces données ne viennent pas de l’organisme payeur.",
+    "LHK_ONBEKEND": {
+      "text": "Nous ne savons pas si la loonheffingskorting (réduction d’impôt sur le salaire) est activée chez {payer}.",
+      "fallback": "Pour un organisme, nous ne savons pas si la loonheffingskorting (réduction d’impôt sur le salaire) est activée."
+    },
+    "COMPLEETHEID_NIET_BEVESTIGD": "Vous n’avez pas encore confirmé que ce sont tous vos revenus.",
+    "NIET_IN_NEDERLAND": "Selon la Belastingdienst (administration fiscale néerlandaise), vous n’habitez pas aux Pays-Bas. Dans ce cas, nous ne pouvons pas calculer votre impôt ici.",
+    "BELASTINGJAAR_NIET_2026": "Ce calcul concerne uniquement l’année 2026. Nous ne pouvons pas calculer ici votre impôt pour une autre année.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "Vous avez des revenus que ce calcul ne connaît pas. Dans ce cas, nous ne pouvons pas calculer votre impôt ici.",
+    "AOW_NIET_HEEL_JAAR": "Vous n’avez pas l’âge de l’AOW (pension de l’État) pendant toute l’année 2026. Pour cette situation, nous ne pouvons pas encore calculer votre impôt ici.",
+    "UITKOMST_ONVOLLEDIG": "Avec les données actuelles, nous ne pouvons pas tout calculer."
+  },
+  "missing": {
+    "D14": {
+      "text": "{payer} n’a pas indiqué combien d’impôt a été retenu à la source.",
+      "fallback": "Un organisme n’a pas indiqué combien d’impôt a été retenu à la source."
+    },
+    "D06": {
+      "text": "{payer} n’a pas indiqué de quel type de revenu il s’agit.",
+      "fallback": "Un organisme n’a pas indiqué de quel type de revenu il s’agit."
+    },
+    "D07": {
+      "text": "{payer} n’a pas indiqué quand la prestation a commencé.",
+      "fallback": "Un organisme n’a pas indiqué quand la prestation a commencé."
+    },
+    "D09": {
+      "text": "{payer} n’a pas indiqué qui retient l’impôt à la source.",
+      "fallback": "Un organisme n’a pas indiqué qui retient l’impôt à la source."
+    },
+    "D10": {
+      "text": "{payer} n’a pas indiqué si la loonheffingskorting (réduction d’impôt sur le salaire) est appliquée.",
+      "fallback": "Un organisme n’a pas indiqué si la loonheffingskorting (réduction d’impôt sur le salaire) est appliquée."
+    },
+    "D11": {
+      "text": "{payer} n’a pas indiqué combien vous avez déjà reçu.",
+      "fallback": "Un organisme n’a pas indiqué combien vous avez déjà reçu."
+    },
+    "D12": {
+      "text": "{payer} n’a pas indiqué combien vous allez encore recevoir cette année.",
+      "fallback": "Un organisme n’a pas indiqué combien vous allez encore recevoir cette année."
+    },
+    "D15": {
+      "text": "{payer} n’a pas indiqué combien de Zvw (cotisation à l’assurance maladie) a été retenu.",
+      "fallback": "Un organisme n’a pas indiqué combien de Zvw (cotisation à l’assurance maladie) a été retenu."
+    },
+    "BELASTINGJAAR": "Nous ne savons pas pour quelle année nous devons calculer.",
+    "PEILDATUM": "Nous ne savons pas jusqu’à quelle date vont les données.",
+    "D02": "Votre date de naissance manque.",
+    "D03": "Nous ne savons pas dans quel pays vous habitez pour les impôts.",
+    "D04": "Nous ne savons pas depuis quand vous recevez l’AOW (pension de l’État).",
+    "D05": "Nous n’avons trouvé aucun revenu pour vous.",
+    "D17": "Votre revenu du box 2 (participation substantielle) manque. Nous ne l’avons pas compté.",
+    "D18": "Votre revenu de l’épargne et des placements (box 3) manque. Nous ne l’avons pas compté.",
+    "D19": "Vos déductions manquent. Nous ne les avons pas comptées.",
+    "D21": "Nous ne savons pas si vous recevez l’AOW (pension de l’État) comme personne seule. Nous n’avons pas compté la réduction d’impôt pour personnes âgées seules.",
+    "D22": "Nous ne savons pas si vous payez déjà une voorlopige aanslag (avis d’imposition provisoire). Nous ne l’avons pas comptée."
+  },
+  "steps": [
+    {
+      "id": "SAMENVOEGEN",
+      "title": "Tous les revenus ensemble",
+      "text": {
+        "text": "Le calcul prend tous vos revenus ensemble : {totaalBruto} en 2026. Chaque organisme voit seulement sa propre prestation.",
+        "fallback": "Le calcul prend tous vos revenus ensemble. Chaque organisme voit seulement sa propre prestation."
+      }
+    },
+    {
+      "id": "TARIEVEN",
+      "title": "Deux taux",
+      "text": {
+        "text": "Sur les premiers {eersteSchijfGrens}, vous payez {tarief1}. Sur ce que vous gagnez au-delà, vous payez {tarief2}. Chaque organisme applique seulement le taux bas, car il ne voit pas vos autres revenus.",
+        "fallback": "Sur la première partie de votre revenu, vous payez un taux bas. Sur ce que vous gagnez au-delà, vous payez un taux plus élevé. Chaque organisme applique seulement le taux bas, car il ne voit pas vos autres revenus."
+      }
+    },
+    {
+      "id": "HEFFINGSKORTINGEN",
+      "title": "Moins de réduction avec un revenu plus élevé",
+      "text": {
+        "text": "Plus votre revenu est élevé, moins vous avez de réduction. Votre réduction d’impôt générale est de {ahk} et votre réduction pour personnes âgées de {ok}. Les organismes partent de la réduction complète.",
+        "fallback": "Plus votre revenu est élevé, moins vous avez de réduction. Les organismes partent de la réduction complète."
+      }
+    },
+    {
+      "id": "VOORHEFFINGEN",
+      "title": "Ce qui a déjà été retenu",
+      "text": {
+        "text": "Nous retirons ce que les organismes ont déjà retenu de ce que vous devez payer. Cela fait {ingehouden}.",
+        "fallback": "Nous retirons ce que les organismes ont déjà retenu de ce que vous devez payer."
+      }
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "title": "Situation actuelle",
+      "text": {
+        "text": "{saldoSoortA} : {saldoA}. La loonheffingskorting (réduction d’impôt sur le salaire) est activée chez {aantalJa} organismes.",
+        "fallback": "Comme c’est maintenant."
+      }
+    },
+    "B": {
+      "title": "Réduction chez un seul organisme",
+      "text": {
+        "text": "Gardez la réduction activée seulement chez {instantieB}. À partir de {maandNaPeildatum}, environ {extraPerMaand} de plus seront retenus chaque mois. À l’avis d’imposition : {saldoSoortB} {saldoB}.",
+        "fallback": "Gardez la loonheffingskorting (réduction d’impôt sur le salaire) activée chez un seul organisme. Alors on retiendra plus chaque mois."
+      }
+    },
+    "C": {
+      "title": "Voorlopige aanslag (avis d’imposition provisoire)",
+      "text": {
+        "text": "Demandez une voorlopige aanslag (avis d’imposition provisoire) de {voorlopigeAanslag}. Vous payez alors {termijnen} versements d’environ {termijnbedrag}, au lieu de tout en une fois.",
+        "fallback": "Avec une voorlopige aanslag (avis d’imposition provisoire), vous payez en plusieurs versements au lieu d’une seule fois."
+      }
+    }
+  },
+  "actions": {
+    "vraag-advies-belastingdienst": {
+      "title": "Demandez conseil à la Belastingdienst (administration fiscale néerlandaise)",
+      "text": "Votre situation ne correspond pas à ce calcul. La Belastingdienst peut vous dire ce qui s’applique à vous."
+    },
+    "inkomsten-toevoegen": {
+      "title": "Recevez-vous une autre prestation, par exemple une rente viagère ?",
+      "text": "Une rente viagère d’une banque ou d’un assureur ne figure pas dans les données que nous pouvons récupérer. Ajoutez-la vous-même. Le calcul sera alors plus juste.",
+      "linkText": "Ajouter des revenus",
+      "href": "pra:mydata/income/new"
+    },
+    "controleer-loonheffingskorting": {
+      "title": "Vérifiez votre loonheffingskorting (réduction d’impôt sur le salaire)",
+      "text": {
+        "text": "Votre loonheffingskorting (réduction d’impôt sur le salaire) est activée chez {lhkJaPayers}. Gardez-la activée chez un seul organisme. Contactez les autres organismes et demandez-leur de désactiver la réduction.",
+        "fallback": "Votre loonheffingskorting (réduction d’impôt sur le salaire) est activée chez plus d’un organisme. Gardez-la activée chez un seul organisme. Contactez les autres organismes et demandez-leur de désactiver la réduction."
+      },
+      "linkText": "En savoir plus sur la loonheffingskorting",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens"
+    },
+    "overweeg-voorlopige-aanslag": {
+      "title": "Pensez à une voorlopige aanslag (avis d’imposition provisoire)",
+      "text": "Vérifiez auprès de la Belastingdienst (administration fiscale néerlandaise) s’il est utile d’en demander une ou de la modifier. Vous payez alors en plusieurs versements au lieu d’une seule fois.",
+      "linkText": "Aller sur le site de la Belastingdienst",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag"
+    },
+    "vraag-ontbrekende-gegevens-op": {
+      "title": "Demandez les données manquantes",
+      "text": {
+        "text": "Demandez à {missingPayers} un relevé de prestation. Il contient les données qui manquent maintenant. Ensuite, refaites le calcul.",
+        "fallback": "Il manque des données sur vous. Demandez à l’organisme qui les gère de les transmettre. Ensuite, refaites le calcul."
+      }
+    },
+    "bereken-later-opnieuw": {
+      "title": "Refaites le calcul plus tard",
+      "text": "De nouvelles données peuvent changer votre prévision. Revenez quand vous recevez un nouveau relevé de prestation."
+    }
+  },
+  "rules": {
+    "F01": {
+      "description": "Déterminer l’assujettissement à l’impôt applicable",
+      "legalBasis": "Wet IB 2001, art. 2.1 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F02": {
+      "description": "Déterminer la situation d’âge et le groupe de taux",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a; AOW",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "La première tranche va jusqu’à {eersteSchijfGrens}.",
+        "fallback": "Non calculé."
+      }
+    },
+    "F03": {
+      "description": "Classer et ranger les flux de revenus",
+      "legalBasis": "Wet IB 2001, art. 3.1 en 3.100 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F04": {
+      "description": "Déterminer le revenu imposable et le revenu global",
+      "legalBasis": "Wet IB 2001, art. 2.17 en 3.1",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Revenu global {verzamelinkomen}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F05": {
+      "description": "Calculer l’impôt dû dans le box 1",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Impôt et cotisations {belastingEnPremies}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F06": {
+      "description": "Calculer la réduction d’impôt générale",
+      "legalBasis": "Wet IB 2001, art. 8.10",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Réduction d’impôt générale {ahk}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F07": {
+      "description": "Calculer la réduction pour personnes âgées",
+      "legalBasis": "Wet IB 2001, art. 8.17",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Réduction pour personnes âgées {ok}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F08": {
+      "description": "Évaluer la réduction pour personnes âgées seules",
+      "legalBasis": "Wet IB 2001, art. 8.18",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Réduction pour personnes âgées seules {aok}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F09": {
+      "description": "Additionner l’impôt retenu à la source et la cotisation Zvw",
+      "legalBasis": "Wet IB 2001, Wet LB 1964 en Zvw",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "Impôt retenu {ingehoudenLh} et cotisation Zvw {ingehoudenZvw}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F10": {
+      "description": "Calculer le solde attendu",
+      "legalBasis": "Wet IB 2001 en Zvw",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "{saldoSoortA} {saldoA}",
+        "fallback": "Non calculé."
+      }
+    },
+    "F11": {
+      "description": "Détecter la loonheffingskorting chez plusieurs organismes",
+      "legalBasis": "Wet LB 1964, art. 22/23",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "La loonheffingskorting (réduction d’impôt sur le salaire) est activée chez {aantalJa} organismes.",
+        "fallback": "Non calculé."
+      }
+    },
+    "F12": {
+      "description": "Vérifier si les données sont complètes et fiables",
+      "legalBasis": "Règle de qualité fonctionnelle",
+      "outcome": {
+        "text": "{status}",
+        "fallback": "Non calculé."
+      }
+    }
+  },
+  "inputLabels": {
+    "D02": "Date de naissance",
+    "D03": "Résidence fiscale",
+    "D04": "Situation AOW",
+    "D06": "Type de source de revenus",
+    "D07": "Date de début de la source de revenus",
+    "D08": "Date de fin de la source de revenus",
+    "D09": "Organisme qui retient l’impôt",
+    "D10": "Situation de la loonheffingskorting",
+    "D11": "Revenu brut déjà reçu",
+    "D12": "Revenu brut attendu",
+    "D13": "Prestations exceptionnelles",
+    "D14": "Impôt retenu à la source",
+    "D15": "Cotisation Zvw retenue",
+    "D17": "Revenu du box 2",
+    "D18": "Revenu du box 3",
+    "D19": "Déductions",
+    "D20": "Situation de partenaire fiscal",
+    "D21": "Réduction pour personnes âgées seules",
+    "D22": "Voorlopige aanslag",
+    "verwachtLh": "Impôt retenu attendu pour le reste de l’année",
+    "verwachtZvw": "Cotisation Zvw attendue pour le reste de l’année",
+    "belastingjaar": "Année fiscale",
+    "peildatum": "Date de référence",
+    "compleetBevestigd": "Liste des revenus confirmée comme complète",
+    "scenarioBInstantie": "Organisme avec la loonheffingskorting dans le scénario B"
+  },
+  "parameterLabels": {
+    "eersteSchijfGrens": "Limite de la première tranche, né en 1946 ou après",
+    "eersteSchijfGrensVoor1946": "Limite de la première tranche, né avant 1946",
+    "tweedeSchijfGrens": "Limite de la deuxième tranche",
+    "tariefSchijf1Aow": "Taux de la première tranche, âge de l’AOW",
+    "tariefSchijf1Belasting": "Dont impôt",
+    "premieAnw": "Dont cotisation Anw",
+    "premieWlz": "Dont cotisation Wlz",
+    "premieAow": "Dont cotisation AOW",
+    "tariefSchijf2": "Taux de la deuxième tranche",
+    "tariefSchijf3": "Taux de la troisième tranche",
+    "maximumPremieInkomen": "Revenu maximal soumis aux cotisations d’assurances nationales",
+    "ahkMaximum": "Réduction d’impôt générale, maximum",
+    "ahkAfbouwgrens": "Réduction d’impôt générale, diminue à partir de",
+    "ahkAfbouw": "Réduction d’impôt générale, pourcentage de diminution",
+    "okMaximum": "Réduction pour personnes âgées, maximum",
+    "okAfbouwgrens": "Réduction pour personnes âgées, diminue à partir de",
+    "okAfbouw": "Réduction pour personnes âgées, pourcentage de diminution",
+    "aokBedrag": "Réduction pour personnes âgées seules",
+    "akGrens1": "Réduction pour revenus du travail, limite de la première partie",
+    "akPercentage1": "Réduction pour revenus du travail, pourcentage de la première partie",
+    "akGrens2": "Réduction pour revenus du travail, limite de la deuxième partie",
+    "akBasis2": "Réduction pour revenus du travail, montant de base de la deuxième partie",
+    "akPercentage2": "Réduction pour revenus du travail, pourcentage de la deuxième partie",
+    "akGrens3": "Réduction pour revenus du travail, limite de la troisième partie",
+    "akBasis3": "Réduction pour revenus du travail, montant de base de la troisième partie",
+    "akPercentage3": "Réduction pour revenus du travail, pourcentage de la troisième partie",
+    "akBasis4": "Réduction pour revenus du travail, montant de base de la quatrième partie",
+    "akPercentage4": "Réduction pour revenus du travail, pourcentage de diminution de la quatrième partie",
+    "akGrens4": "Réduction pour revenus du travail, nulle à partir de",
+    "zvwTarief": "Cotisation Zvw, pourcentage",
+    "zvwMaximum": "Cotisation Zvw, revenu maximal soumis à cotisation"
+  }
+}

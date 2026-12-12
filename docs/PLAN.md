@@ -333,9 +333,10 @@ ids, valid-on dates):
 
 | Endpoint | Returns |
 | --- | --- |
-| `GET /services?lang=nl&valid-on=2026-12-12` | the service catalogue: `cpsv:PublicService` summaries |
-| `GET /services/{id}?lang=…` | one service: description, `cv:hasCompetentAuthority`, `cv:hasContactPoint`, legal resources, and the `cprmv:isOutputOf` link to its DMN publication |
-| `GET /services/{id}/explanation?lang=…` | `cprmv:Explanation` content and the decision binding |
+| `GET /services?_language=nl&valid-on=2026-12-12` | the service catalogue: `cpsv:PublicService` summaries |
+| `GET /services/{id}?_language=…` | one service: description, `cv:hasCompetentAuthority`, `cv:hasContactPoint`, legal resources, and the `cprmv:isOutputOf` link to its DMN publication |
+| `GET /services/{id}/explanation?_language=…` | `cprmv:Explanation` content |
+| `GET /services/{id}/binding` | the decision binding (no language) |
 | `GET /raw/{publication id}` | unchanged: the DMN |
 
 A short proposal (`docs/cprmv-service-register-proposal.md`) will contain this contract, a
@@ -536,6 +537,9 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
   in six languages; GitHub Pages publication of `content/`.
 - `docs/cprmv-service-register-proposal.md` with the endpoint contract, examples and SHACL.
 - **Exit:** content updates published to Pages show up in the app without a new build.
+- Built (December 2026): the proposal uses CPRMV's own `_language` parameter rather than
+  `lang`, and serves the binding at its own path; `acc` content is published under
+  `/pra/acc/content/` for builds with `EXPO_PUBLIC_CONTENT_CHANNEL=acc`.
 
 ### Phase 6 — Mijn Regelingen, check and result
 

@@ -1,0 +1,72 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "type": "cpsv:PublicService",
+  "identifier": "pa-prognose-inkomstenbelasting-2026",
+  "language": "en",
+  "reviewStatus": "machine-translated",
+  "title": "Income tax 2026: pay extra or get money back?",
+  "description": "Do you receive AOW (state pension) and also a pension or annuity? Then each organisation deducts tax separately. This calculation adds up all your income. It shows whether you will probably have to pay extra or get money back for 2026. And what you can already do now.",
+  "competentAuthority": {
+    "name": "Belastingdienst"
+  },
+  "publisher": {
+    "name": "Open Regels (demonstratie)"
+  },
+  "validFrom": "2026-01-01",
+  "validUntil": "2028-01-01",
+  "thematicAreas": [
+    "Taxes",
+    "Pension"
+  ],
+  "lifeEvents": [
+    "Retiring"
+  ],
+  "output": {
+    "type": "cprmv:DecisionModel",
+    "decisionKey": "pa_prognose_2026"
+  },
+  "contactPoints": [
+    {
+      "name": "BelastingTelefoon",
+      "telephone": "0800-0543",
+      "telephoneAbroad": "+31 555 385 385",
+      "openingHours": [
+        {
+          "days": "Monday to Thursday",
+          "opens": "08:00",
+          "closes": "20:00"
+        },
+        {
+          "days": "Friday",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "contactPage": "https://www.belastingdienst.nl/wps/wcm/connect/nl/contact/content/belastingdienst-bellen",
+      "description": "Free of charge. For questions about your income tax and your voorlopige aanslag (provisional assessment)."
+    }
+  ],
+  "legalResources": [
+    {
+      "title": "Wet inkomstenbelasting 2001",
+      "bwb": "BWBR0011353",
+      "uri": "https://wetten.overheid.nl/BWBR0011353/"
+    },
+    {
+      "title": "Wet op de loonbelasting 1964",
+      "bwb": "BWBR0002471",
+      "uri": "https://wetten.overheid.nl/BWBR0002471/"
+    },
+    {
+      "title": "Zorgverzekeringswet",
+      "bwb": "BWBR0018450",
+      "uri": "https://wetten.overheid.nl/BWBR0018450/"
+    },
+    {
+      "title": "Algemene Ouderdomswet",
+      "bwb": "BWBR0002221",
+      "uri": "https://wetten.overheid.nl/BWBR0002221/"
+    }
+  ]
+}

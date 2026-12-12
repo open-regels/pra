@@ -1,0 +1,512 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026/explanation.de",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "language": "de",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 3,
+  "sections": [
+    {
+      "id": "waarom",
+      "title": "Warum müssen Sie vielleicht nachzahlen?",
+      "body": "Bekommen Sie AOW (staatliche Rente) und auch eine Betriebsrente oder Leibrente? Dann behält jede Stelle selbst Lohnsteuer ein. Jede Stelle sieht nur ihre eigene Zahlung. Sie rechnet mit dem niedrigen Steuersatz und oft mit der vollen Steuerermäßigung. Zusammen ist Ihr Einkommen aber höher. Deshalb wird über das ganze Jahr oft zu wenig einbehalten. Das merken Sie erst, wenn Sie den Steuerbescheid bekommen."
+    },
+    {
+      "id": "hoe",
+      "title": "Wie funktioniert diese Berechnung?",
+      "body": "Wir zählen alle Ihre Einkünfte für 2026 zusammen. Darauf berechnen wir die Steuer und die Beiträge sowie die Steuerermäßigungen, die zu Ihrem Einkommen passen. Danach ziehen wir ab, was die Stellen schon einbehalten haben oder noch einbehalten werden. Was übrig bleibt, ist der Betrag, den Sie wahrscheinlich nachzahlen müssen oder zurückbekommen."
+    },
+    {
+      "id": "gegevens",
+      "title": "Welche Daten verwenden wir?",
+      "body": "Wir verwenden nur die Daten in Meine Daten auf diesem Telefon. Ihre Daten gehen nicht ins Internet. Die Regeln für die Berechnung laden wir einmal herunter und speichern sie auf Ihrem Telefon. Haben Sie selbst etwas ergänzt oder geändert? Dann nennen wir das Ergebnis eine Schätzung."
+    },
+    {
+      "id": "geen-besluit",
+      "title": "Dies ist keine Entscheidung",
+      "body": "Diese Berechnung ist eine Hilfe. Der Belastingdienst (niederländische Steuerverwaltung) legt Ihre Steuer im Steuerbescheid fest. Dort kann ein anderer Betrag herauskommen, zum Beispiel wenn sich Ihre Einkünfte ändern. Die Beträge und Prozentsätze für 2026 sind noch nicht alle bestätigt."
+    }
+  ],
+  "values": {
+    "eersteSchijfGrens": {
+      "output": "F02.eersteSchijfGrens",
+      "format": "euro"
+    },
+    "aantalJa": {
+      "output": "F11.aantalJa",
+      "format": "number"
+    },
+    "lhkJaPayers": {
+      "payers": "F11.ja"
+    },
+    "lhkOnbekendPayers": {
+      "payers": "F11.onbekend"
+    },
+    "missingPayers": {
+      "payers": "missing"
+    },
+    "payer": {
+      "payer": "item"
+    },
+    "totaalBruto": {
+      "output": "F04.totaalBruto",
+      "format": "euro"
+    },
+    "verzamelinkomen": {
+      "output": "F04.verzamelinkomen",
+      "format": "euroCents"
+    },
+    "belastingEnPremies": {
+      "output": "F05.belastingEnPremies",
+      "format": "euroCents"
+    },
+    "ahk": {
+      "output": "F06.nominaal",
+      "format": "euroCents"
+    },
+    "ok": {
+      "output": "F07.nominaal",
+      "format": "euroCents"
+    },
+    "aok": {
+      "output": "F08.nominaal",
+      "format": "euroCents"
+    },
+    "ingehoudenLh": {
+      "output": "F09.A.totaalLh",
+      "format": "euroCents"
+    },
+    "ingehoudenZvw": {
+      "output": "F09.A.totaalZvw",
+      "format": "euroCents"
+    },
+    "ingehouden": {
+      "output": "scenarios.A.ingehouden",
+      "format": "euroCents"
+    },
+    "tarief1": {
+      "parameter": "tariefSchijf1Aow",
+      "format": "percent"
+    },
+    "tarief2": {
+      "parameter": "tariefSchijf2",
+      "format": "percent"
+    },
+    "saldoSoortA": {
+      "output": "scenarios.A.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoA": {
+      "output": "scenarios.A.saldoBedrag",
+      "format": "euroCents"
+    },
+    "saldoSoortB": {
+      "output": "scenarios.B.soort",
+      "format": "code",
+      "codes": "saldoSoort"
+    },
+    "saldoB": {
+      "output": "scenarios.B.saldoBedrag",
+      "format": "euroCents"
+    },
+    "extraPerMaand": {
+      "output": "scenarios.B.extraInhoudingBedrag",
+      "format": "euro"
+    },
+    "instantieB": {
+      "payers": "scenarios.B.instantie"
+    },
+    "termijnen": {
+      "output": "scenarios.C.termijnen",
+      "format": "number"
+    },
+    "termijnbedrag": {
+      "output": "scenarios.C.termijnbedrag",
+      "format": "euroCents"
+    },
+    "voorlopigeAanslag": {
+      "output": "scenarios.C.voorlopigeAanslag",
+      "format": "euroCents"
+    },
+    "maandNaPeildatum": {
+      "system": "monthAfterPeildatum"
+    },
+    "status": {
+      "output": "F12.status",
+      "format": "code",
+      "codes": "status"
+    }
+  },
+  "codes": {
+    "saldoSoort": {
+      "BIJBETALEN": "Nachzahlen",
+      "TERUGKRIJGEN": "Zurückbekommen",
+      "NIHIL": "Nichts nachzahlen oder zurückbekommen"
+    },
+    "status": {
+      "BEREKEND": "Berechnet",
+      "INDICATIEF": "Geschätzt",
+      "NIET_BEREKENBAAR": "Nicht berechenbar"
+    },
+    "lhk": {
+      "JA": "Ja",
+      "NEE": "Nein",
+      "ONBEKEND": "Unbekannt"
+    },
+    "inkomenSoort": {
+      "AOW": "AOW",
+      "PENSIOEN": "Betriebsrente",
+      "LIJFRENTE": "Leibrente",
+      "LOON": "Lohn"
+    }
+  },
+  "status": {
+    "computed": {
+      "title": "Berechnet",
+      "body": "Alle Daten, die wir brauchen, sind da. Das Ergebnis ist so genau, wie wir es jetzt berechnen können."
+    },
+    "indicative": {
+      "title": "Schätzung",
+      "body": "Wir haben ein Ergebnis, aber es ist nicht sicher. Unten steht, warum."
+    },
+    "missingData": {
+      "title": "Es fehlen Daten",
+      "body": "Mit den Daten, die jetzt da sind, können wir den Betrag nicht berechnen. Unten steht, was fehlt."
+    },
+    "notApplicable": {
+      "title": "Diese Berechnung passt nicht zu Ihrer Situation",
+      "body": "Ihre Situation liegt außerhalb dessen, was diese Berechnung kann. Unten steht, warum."
+    },
+    "error": {
+      "title": "Die Berechnung ist fehlgeschlagen",
+      "body": "Beim Rechnen ist etwas schiefgegangen. Bitte versuchen Sie es später noch einmal."
+    },
+    "rulesUnavailable": {
+      "title": "Die Berechnung ist gerade nicht verfügbar",
+      "body": "Wir konnten die Regeln für diese Berechnung nicht herunterladen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es in ein paar Minuten noch einmal."
+    }
+  },
+  "scope": {
+    "inScope": "Diese Berechnung gilt für Sie. Sie wohnen in den Niederlanden und haben Einkünfte aus AOW (staatliche Rente), Betriebsrente oder Leibrente.",
+    "NIET_IN_NEDERLAND": "Laut dem Belastingdienst (niederländische Steuerverwaltung) wohnen Sie nicht in den Niederlanden. Dann können wir Ihre Steuer hier nicht berechnen.",
+    "BELASTINGJAAR_NIET_2026": "Diese Berechnung gilt nur für das Jahr 2026. Für ein anderes Jahr können wir Ihre Steuer hier nicht berechnen.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "Sie haben Einkünfte, die diese Berechnung nicht kennt. Dann können wir Ihre Steuer hier nicht berechnen."
+  },
+  "reasons": {
+    "PARAMETERS_TE_BEVESTIGEN": "Der Belastingdienst (niederländische Steuerverwaltung) muss die Beträge und Prozentsätze für 2026 noch bestätigen.",
+    "BURGEROPGAVE": "Sie haben die Leibrente selbst angegeben. Diese Daten kommen nicht von der auszahlenden Stelle.",
+    "LHK_ONBEKEND": {
+      "text": "Bei {payer} wissen wir nicht, ob die loonheffingskorting (Lohnsteuerermäßigung) eingeschaltet ist.",
+      "fallback": "Bei einer Stelle wissen wir nicht, ob die loonheffingskorting (Lohnsteuerermäßigung) eingeschaltet ist."
+    },
+    "COMPLEETHEID_NIET_BEVESTIGD": "Sie haben noch nicht bestätigt, dass dies alle Ihre Einkünfte sind.",
+    "NIET_IN_NEDERLAND": "Laut dem Belastingdienst (niederländische Steuerverwaltung) wohnen Sie nicht in den Niederlanden. Dann können wir Ihre Steuer hier nicht berechnen.",
+    "BELASTINGJAAR_NIET_2026": "Diese Berechnung gilt nur für das Jahr 2026. Für ein anderes Jahr können wir Ihre Steuer hier nicht berechnen.",
+    "INKOMSTENBRON_BUITEN_SCOPE": "Sie haben Einkünfte, die diese Berechnung nicht kennt. Dann können wir Ihre Steuer hier nicht berechnen.",
+    "AOW_NIET_HEEL_JAAR": "Sie haben nicht das ganze Jahr 2026 das AOW-Alter (Alter für die staatliche Rente). Für diese Situation können wir Ihre Steuer hier noch nicht berechnen.",
+    "UITKOMST_ONVOLLEDIG": "Mit den Daten, die jetzt da sind, können wir nicht alles berechnen."
+  },
+  "missing": {
+    "D14": {
+      "text": "{payer} hat nicht mitgeteilt, wie viel Lohnsteuer einbehalten wurde.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wie viel Lohnsteuer einbehalten wurde."
+    },
+    "D06": {
+      "text": "{payer} hat nicht mitgeteilt, um welche Art von Einkünften es sich handelt.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, um welche Art von Einkünften es sich handelt."
+    },
+    "D07": {
+      "text": "{payer} hat nicht mitgeteilt, wann die Zahlung begonnen hat.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wann die Zahlung begonnen hat."
+    },
+    "D09": {
+      "text": "{payer} hat nicht mitgeteilt, wer die Lohnsteuer einbehält.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wer die Lohnsteuer einbehält."
+    },
+    "D10": {
+      "text": "{payer} hat nicht mitgeteilt, ob die loonheffingskorting (Lohnsteuerermäßigung) angewendet wird.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, ob die loonheffingskorting (Lohnsteuerermäßigung) angewendet wird."
+    },
+    "D11": {
+      "text": "{payer} hat nicht mitgeteilt, wie viel Sie schon bekommen haben.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wie viel Sie schon bekommen haben."
+    },
+    "D12": {
+      "text": "{payer} hat nicht mitgeteilt, wie viel Sie dieses Jahr noch bekommen.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wie viel Sie dieses Jahr noch bekommen."
+    },
+    "D15": {
+      "text": "{payer} hat nicht mitgeteilt, wie viel Zvw (Beitrag zur Krankenversicherung) einbehalten wurde.",
+      "fallback": "Eine Stelle hat nicht mitgeteilt, wie viel Zvw (Beitrag zur Krankenversicherung) einbehalten wurde."
+    },
+    "BELASTINGJAAR": "Wir wissen nicht, für welches Jahr wir rechnen sollen.",
+    "PEILDATUM": "Wir wissen nicht, bis zu welchem Datum die Daten reichen.",
+    "D02": "Ihr Geburtsdatum fehlt.",
+    "D03": "Wir wissen nicht, in welchem Land Sie steuerlich wohnen.",
+    "D04": "Wir wissen nicht, seit wann Sie AOW (staatliche Rente) bekommen.",
+    "D05": "Wir haben keine Einkünfte von Ihnen gefunden.",
+    "D17": "Ihr Einkommen aus box 2 (wesentliche Beteiligung) fehlt. Wir haben es nicht mitgezählt.",
+    "D18": "Ihr Einkommen aus Sparen und Anlegen (box 3) fehlt. Wir haben es nicht mitgezählt.",
+    "D19": "Ihre Abzugsposten fehlen. Wir haben sie nicht mitgezählt.",
+    "D21": "Wir wissen nicht, ob Sie AOW (staatliche Rente) als alleinstehende Person bekommen. Die Ermäßigung für alleinstehende Senioren haben wir nicht mitgezählt.",
+    "D22": "Wir wissen nicht, ob Sie schon eine voorlopige aanslag (vorläufiger Steuerbescheid) bezahlen. Diese haben wir nicht mitgezählt."
+  },
+  "steps": [
+    {
+      "id": "SAMENVOEGEN",
+      "title": "Alle Einkünfte zusammen",
+      "text": {
+        "text": "Die Berechnung betrachtet alle Ihre Einkünfte zusammen: {totaalBruto} im Jahr 2026. Jede Stelle sieht nur ihre eigene Zahlung.",
+        "fallback": "Die Berechnung betrachtet alle Ihre Einkünfte zusammen. Jede Stelle sieht nur ihre eigene Zahlung."
+      }
+    },
+    {
+      "id": "TARIEVEN",
+      "title": "Zwei Steuersätze",
+      "text": {
+        "text": "Auf die ersten {eersteSchijfGrens} zahlen Sie {tarief1}. Auf alles, was Sie darüber verdienen, zahlen Sie {tarief2}. Jede Stelle rechnet nur mit dem niedrigen Steuersatz, weil sie Ihre anderen Einkünfte nicht sieht.",
+        "fallback": "Auf den ersten Teil Ihres Einkommens zahlen Sie einen niedrigen Steuersatz. Auf alles, was Sie darüber verdienen, zahlen Sie einen höheren Steuersatz. Jede Stelle rechnet nur mit dem niedrigen Steuersatz, weil sie Ihre anderen Einkünfte nicht sieht."
+      }
+    },
+    {
+      "id": "HEFFINGSKORTINGEN",
+      "title": "Weniger Ermäßigung bei höherem Einkommen",
+      "text": {
+        "text": "Je höher Ihr Einkommen, desto weniger Ermäßigung bekommen Sie. Ihre allgemeine Steuerermäßigung beträgt {ahk} und Ihre Seniorenermäßigung {ok}. Die Stellen gehen von der vollen Ermäßigung aus.",
+        "fallback": "Je höher Ihr Einkommen, desto weniger Ermäßigung bekommen Sie. Die Stellen gehen von der vollen Ermäßigung aus."
+      }
+    },
+    {
+      "id": "VOORHEFFINGEN",
+      "title": "Was schon einbehalten wurde",
+      "text": {
+        "text": "Was die Stellen schon einbehalten haben, ziehen wir von dem ab, was Sie zahlen müssen. Das sind {ingehouden}.",
+        "fallback": "Was die Stellen schon einbehalten haben, ziehen wir von dem ab, was Sie zahlen müssen."
+      }
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "title": "Aktuelle Situation",
+      "text": {
+        "text": "{saldoSoortA}: {saldoA}. Die loonheffingskorting (Lohnsteuerermäßigung) ist bei {aantalJa} Stellen eingeschaltet.",
+        "fallback": "So, wie es jetzt ist."
+      }
+    },
+    "B": {
+      "title": "Ermäßigung bei nur einer Stelle",
+      "text": {
+        "text": "Lassen Sie die Ermäßigung nur bei {instantieB} eingeschaltet. Ab {maandNaPeildatum} wird pro Monat etwa {extraPerMaand} mehr einbehalten. Beim Steuerbescheid: {saldoSoortB} {saldoB}.",
+        "fallback": "Lassen Sie die loonheffingskorting (Lohnsteuerermäßigung) nur bei einer Stelle eingeschaltet. Dann wird pro Monat mehr einbehalten."
+      }
+    },
+    "C": {
+      "title": "Voorlopige aanslag (vorläufiger Steuerbescheid)",
+      "text": {
+        "text": "Beantragen Sie eine voorlopige aanslag (vorläufiger Steuerbescheid) über {voorlopigeAanslag}. Sie zahlen dann {termijnen} Raten von etwa {termijnbedrag}, statt alles auf einmal.",
+        "fallback": "Mit einer voorlopige aanslag (vorläufiger Steuerbescheid) zahlen Sie in Raten statt auf einmal."
+      }
+    }
+  },
+  "actions": {
+    "vraag-advies-belastingdienst": {
+      "title": "Fragen Sie den Belastingdienst (niederländische Steuerverwaltung) um Rat",
+      "text": "Ihre Situation passt nicht zu dieser Berechnung. Der Belastingdienst kann Ihnen sagen, was für Sie gilt."
+    },
+    "inkomsten-toevoegen": {
+      "title": "Bekommen Sie noch eine andere Zahlung, zum Beispiel eine Leibrente?",
+      "text": "Eine Leibrente von einer Bank oder Versicherung steht nicht in den Daten, die wir abrufen können. Ergänzen Sie sie selbst. Dann ist die Berechnung genauer.",
+      "linkText": "Einkünfte hinzufügen",
+      "href": "pra:mydata/income/new"
+    },
+    "controleer-loonheffingskorting": {
+      "title": "Prüfen Sie Ihre loonheffingskorting (Lohnsteuerermäßigung)",
+      "text": {
+        "text": "Ihre loonheffingskorting (Lohnsteuerermäßigung) ist bei {lhkJaPayers} eingeschaltet. Lassen Sie sie nur bei einer Stelle eingeschaltet. Wenden Sie sich an die anderen Stellen und bitten Sie sie, die Ermäßigung auszuschalten.",
+        "fallback": "Ihre loonheffingskorting (Lohnsteuerermäßigung) ist bei mehr als einer Stelle eingeschaltet. Lassen Sie sie nur bei einer Stelle eingeschaltet. Wenden Sie sich an die anderen Stellen und bitten Sie sie, die Ermäßigung auszuschalten."
+      },
+      "linkText": "Mehr über die loonheffingskorting",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/loonheffingskorting-meerdere-inkomens"
+    },
+    "overweeg-voorlopige-aanslag": {
+      "title": "Denken Sie über eine voorlopige aanslag (vorläufiger Steuerbescheid) nach",
+      "text": "Prüfen Sie beim Belastingdienst (niederländische Steuerverwaltung), ob ein Antrag oder eine Änderung sinnvoll ist. Dann zahlen Sie in Raten statt auf einmal.",
+      "linkText": "Zum Belastingdienst",
+      "href": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/voorlopige-aanslag"
+    },
+    "vraag-ontbrekende-gegevens-op": {
+      "title": "Fordern Sie die fehlenden Daten an",
+      "text": {
+        "text": "Bitten Sie {missingPayers} um eine Leistungsabrechnung. Darauf stehen die Daten, die jetzt fehlen. Berechnen Sie danach neu.",
+        "fallback": "Es fehlen Daten über Sie. Bitten Sie die Stelle, die sie verwaltet, sie zu übermitteln. Berechnen Sie danach neu."
+      }
+    },
+    "bereken-later-opnieuw": {
+      "title": "Berechnen Sie später neu",
+      "text": "Neue Quelldaten können Ihre Prognose ändern. Kommen Sie zurück, wenn Sie eine neue Leistungsabrechnung bekommen."
+    }
+  },
+  "rules": {
+    "F01": {
+      "description": "Anwendbare Steuerpflicht bestimmen",
+      "legalBasis": "Wet IB 2001, art. 2.1 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F02": {
+      "description": "Alterssituation und Tarifgruppe bestimmen",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a; AOW",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Die erste Tarifstufe reicht bis {eersteSchijfGrens}.",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F03": {
+      "description": "Einkommensströme klassifizieren und einordnen",
+      "legalBasis": "Wet IB 2001, art. 3.1 en 3.100 e.v.",
+      "legalResource": "BWBR0011353"
+    },
+    "F04": {
+      "description": "Zu versteuerndes Einkommen und Gesamteinkommen bestimmen",
+      "legalBasis": "Wet IB 2001, art. 2.17 en 3.1",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Gesamteinkommen {verzamelinkomen}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F05": {
+      "description": "Geschuldete Steuer in box 1 berechnen",
+      "legalBasis": "Wet IB 2001, art. 2.10/2.10a",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Steuer und Beiträge {belastingEnPremies}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F06": {
+      "description": "Allgemeine Steuerermäßigung berechnen",
+      "legalBasis": "Wet IB 2001, art. 8.10",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Allgemeine Steuerermäßigung {ahk}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F07": {
+      "description": "Seniorenermäßigung berechnen",
+      "legalBasis": "Wet IB 2001, art. 8.17",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Seniorenermäßigung {ok}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F08": {
+      "description": "Ermäßigung für alleinstehende Senioren prüfen",
+      "legalBasis": "Wet IB 2001, art. 8.18",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "Ermäßigung für alleinstehende Senioren {aok}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F09": {
+      "description": "Einbehaltene Lohnsteuer und Zvw-Beitrag addieren",
+      "legalBasis": "Wet IB 2001, Wet LB 1964 en Zvw",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "Lohnsteuer {ingehoudenLh} und Zvw-Beitrag {ingehoudenZvw}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F10": {
+      "description": "Erwarteten Saldo berechnen",
+      "legalBasis": "Wet IB 2001 en Zvw",
+      "legalResource": "BWBR0011353",
+      "outcome": {
+        "text": "{saldoSoortA} {saldoA}",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F11": {
+      "description": "loonheffingskorting bei mehreren Stellen erkennen",
+      "legalBasis": "Wet LB 1964, art. 22/23",
+      "legalResource": "BWBR0002471",
+      "outcome": {
+        "text": "Die loonheffingskorting (Lohnsteuerermäßigung) ist bei {aantalJa} Stellen eingeschaltet.",
+        "fallback": "Nicht berechnet."
+      }
+    },
+    "F12": {
+      "description": "Prüfen, ob die Daten vollständig und zuverlässig sind",
+      "legalBasis": "Funktionale Qualitätsregel",
+      "outcome": {
+        "text": "{status}",
+        "fallback": "Nicht berechnet."
+      }
+    }
+  },
+  "inputLabels": {
+    "D02": "Geburtsdatum",
+    "D03": "Steuerlicher Wohnsitz",
+    "D04": "AOW-Status",
+    "D06": "Art der Einkommensquelle",
+    "D07": "Beginn der Einkommensquelle",
+    "D08": "Ende der Einkommensquelle",
+    "D09": "Einbehaltende Stelle",
+    "D10": "Status der loonheffingskorting",
+    "D11": "Bruttoeinkommen erhalten",
+    "D12": "Bruttoeinkommen erwartet",
+    "D13": "Sonderzahlungen",
+    "D14": "Einbehaltene Lohnsteuer",
+    "D15": "Einbehaltener Zvw-Beitrag",
+    "D17": "Einkommen box 2",
+    "D18": "Einkommen box 3",
+    "D19": "Abzugsposten",
+    "D20": "Steuerlicher Partnerstatus",
+    "D21": "Ermäßigung für alleinstehende Senioren",
+    "D22": "Voorlopige aanslag",
+    "verwachtLh": "Erwartete Lohnsteuer für den Rest des Jahres",
+    "verwachtZvw": "Erwarteter Zvw-Beitrag für den Rest des Jahres",
+    "belastingjaar": "Steuerjahr",
+    "peildatum": "Stichtag",
+    "compleetBevestigd": "Liste der Einkünfte als vollständig bestätigt",
+    "scenarioBInstantie": "Stelle mit loonheffingskorting in Szenario B"
+  },
+  "parameterLabels": {
+    "eersteSchijfGrens": "Grenze erste Tarifstufe, geboren 1946 oder später",
+    "eersteSchijfGrensVoor1946": "Grenze erste Tarifstufe, geboren vor 1946",
+    "tweedeSchijfGrens": "Grenze zweite Tarifstufe",
+    "tariefSchijf1Aow": "Steuersatz erste Tarifstufe, AOW-Alter",
+    "tariefSchijf1Belasting": "Davon Steuer",
+    "premieAnw": "Davon Anw-Beitrag",
+    "premieWlz": "Davon Wlz-Beitrag",
+    "premieAow": "Davon AOW-Beitrag",
+    "tariefSchijf2": "Steuersatz zweite Tarifstufe",
+    "tariefSchijf3": "Steuersatz dritte Tarifstufe",
+    "maximumPremieInkomen": "Höchstes beitragspflichtiges Einkommen Volksversicherungen",
+    "ahkMaximum": "Allgemeine Steuerermäßigung, Höchstbetrag",
+    "ahkAfbouwgrens": "Allgemeine Steuerermäßigung, Abbau ab",
+    "ahkAfbouw": "Allgemeine Steuerermäßigung, Abbauprozentsatz",
+    "okMaximum": "Seniorenermäßigung, Höchstbetrag",
+    "okAfbouwgrens": "Seniorenermäßigung, Abbau ab",
+    "okAfbouw": "Seniorenermäßigung, Abbauprozentsatz",
+    "aokBedrag": "Ermäßigung für alleinstehende Senioren",
+    "akGrens1": "Arbeitnehmerermäßigung, Grenze erster Teil",
+    "akPercentage1": "Arbeitnehmerermäßigung, Prozentsatz erster Teil",
+    "akGrens2": "Arbeitnehmerermäßigung, Grenze zweiter Teil",
+    "akBasis2": "Arbeitnehmerermäßigung, Grundbetrag zweiter Teil",
+    "akPercentage2": "Arbeitnehmerermäßigung, Prozentsatz zweiter Teil",
+    "akGrens3": "Arbeitnehmerermäßigung, Grenze dritter Teil",
+    "akBasis3": "Arbeitnehmerermäßigung, Grundbetrag dritter Teil",
+    "akPercentage3": "Arbeitnehmerermäßigung, Prozentsatz dritter Teil",
+    "akBasis4": "Arbeitnehmerermäßigung, Grundbetrag vierter Teil",
+    "akPercentage4": "Arbeitnehmerermäßigung, Abbauprozentsatz vierter Teil",
+    "akGrens4": "Arbeitnehmerermäßigung, null ab",
+    "zvwTarief": "Zvw-Beitrag, Prozentsatz",
+    "zvwMaximum": "Zvw-Beitrag, höchstes beitragspflichtiges Einkommen"
+  }
+}

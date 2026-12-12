@@ -1,7 +1,7 @@
 // The app's only way out to the network (plan §8): known hosts only, a timeout, no cookies.
 // No request carries personal data; the hosts serve public rules and content.
 
-export const ALLOWED_HOSTS = ['operaton.open-regels.nl', 'acc.cprmv.open-regels.nl'] as const;
+export const ALLOWED_HOSTS = ['operaton.open-regels.nl', 'acc.cprmv.open-regels.nl', 'open-regels.github.io'] as const;
 
 export class HostNotAllowedError extends Error {}
 

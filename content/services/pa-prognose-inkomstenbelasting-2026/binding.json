@@ -1,0 +1,134 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026/binding",
+  "type": "pra:DecisionBinding",
+  "explains": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+  "decisionKey": "pa_prognose_2026",
+  "inputs": {
+    "persoon": {
+      "geboortedatum": {
+        "field": "D02"
+      },
+      "aowIngangsdatum": {
+        "field": "D04"
+      },
+      "fiscaleWoonplaats": {
+        "field": "D03"
+      },
+      "fiscalePartner": {
+        "field": "D20"
+      },
+      "aowNormAlleenstaande": {
+        "field": "D21"
+      }
+    },
+    "bronnen": {
+      "collection": "incomeSources",
+      "item": {
+        "bronId": {
+          "source": "id"
+        },
+        "inhoudingsplichtigeId": {
+          "field": "D09",
+          "transform": "payerAlias"
+        },
+        "type": {
+          "field": "D06"
+        },
+        "herkomst": {
+          "source": "herkomst"
+        },
+        "peildatum": {
+          "system": "peildatum"
+        },
+        "ingangsdatum": {
+          "field": "D07"
+        },
+        "einddatum": {
+          "field": "D08"
+        },
+        "lhkStatus": {
+          "field": "D10"
+        },
+        "brutoGerealiseerd": {
+          "field": "D11"
+        },
+        "brutoVerwacht": {
+          "field": "D12"
+        },
+        "bijzondereUitkeringen": {
+          "field": "D13"
+        },
+        "ingehoudenLh": {
+          "field": "D14"
+        },
+        "ingehoudenZvw": {
+          "field": "D15"
+        },
+        "verwachtLh": {
+          "field": "verwachtLh"
+        },
+        "verwachtZvw": {
+          "field": "verwachtZvw"
+        }
+      }
+    },
+    "aanslag": {
+      "box2": {
+        "field": "D17"
+      },
+      "box3": {
+        "field": "D18"
+      },
+      "aftrekposten": {
+        "field": "D19"
+      },
+      "voorlopigeAanslag": {
+        "field": "D22"
+      }
+    },
+    "context": {
+      "belastingjaar": {
+        "system": "taxYear"
+      },
+      "peildatum": {
+        "system": "peildatum"
+      },
+      "compleetBevestigd": {
+        "confirmation": "incomeList"
+      },
+      "scenarioBInstantie": {
+        "option": "scenarioBInstantie"
+      }
+    }
+  },
+  "outputs": {
+    "status": "F12.status",
+    "statusMap": {
+      "BEREKEND": "computed",
+      "INDICATIEF": "computed",
+      "NIET_BEREKENBAAR": "missingData"
+    },
+    "indicative": [
+      "INDICATIEF"
+    ],
+    "missing": "F12.ontbrekend",
+    "reasons": "F12.redenen",
+    "inScope": "F01.binnenScope",
+    "scopeReason": "F01.reden",
+    "actions": "acties",
+    "trace": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F11",
+      "F12"
+    ]
+  }
+}
