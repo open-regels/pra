@@ -12,9 +12,16 @@ export type ModelAvailability = {
   languages: string[];
 };
 
-export type AskResult = {
+/** The intent the model chose from the given list. */
+export type Classification = { intent: string; ms: number };
+
+/** The model's structured answer: the text and the facts it says it used. */
+export type PhrasedAnswer = {
   text: string;
-  /** Topics the model looked up with the lookupServiceFact tool, in order. */
-  toolCalls: string[];
+  /** Empty when the model found that the facts do not answer the question. */
+  usedFacts: string[];
   ms: number;
 };
+
+/** The sentence model's embedding of a question (normalised), and how long it took. */
+export type Embedding = { embedding: number[]; ms: number };

@@ -56,7 +56,7 @@ const FACTS: Record<string, string> = {
 };
 
 const INSTRUCTIONS =
-  'Je bent de assistent van de PRA-app van de overheid. Antwoord kort, in eenvoudig Nederlands (B1), en gebruik voor elk feit de tool lookupServiceFact. Bedenk zelf geen bedragen.';
+  'Je bent de assistent van de PRA-app van de overheid. Antwoord kort, in eenvoudig Nederlands (B1), alleen met de gegeven feiten. Bedenk zelf geen bedragen.';
 
 async function assistantProbe(): Promise<Line> {
   let a;
@@ -68,8 +68,10 @@ async function assistantProbe(): Promise<Line> {
   const langs = `${a.languages.length} languages; nl: ${a.languages.some((l) => l.startsWith('nl'))}, el: ${a.languages.some((l) => l.startsWith('el'))}`;
   if (a.status !== 'available') return { label: 'On-device model', ok: false, detail: `unavailable: ${a.reason}\n${langs}` };
   try {
-    const r = await PraAssistant.ask('Hoeveel moet Bram bijbetalen, en wat kan hij doen?', INSTRUCTIONS, FACTS);
-    return { label: 'On-device model', ok: r.toolCalls.length > 0, detail: `${r.text}\n\ntools: ${r.toolCalls.join(', ') || 'none'} · ${r.ms} ms\n${langs}` };
+    // Since phase 7 the facts go in the prompt and the model names those it used.
+    const prompt = `Feiten:\n${Object.entries(FACTS).map(([k, v]) => `[${k}] ${v}`).join('\n')}\n\nVraag: Hoeveel moet Bram bijbetalen, en wat kan hij doen?`;
+    const r = await PraAssistant.phrase(prompt, INSTRUCTIONS, 20);
+    return { label: 'On-device model', ok: r.usedFacts.length > 0, detail: `${r.text}\n\nfacts: ${r.usedFacts.join(', ') || 'none'} · ${r.ms} ms\n${langs}` };
   } catch (e) {
     return { label: 'On-device model', ok: false, detail: `${String(e)}\n${langs}` };
   }

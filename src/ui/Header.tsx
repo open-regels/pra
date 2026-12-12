@@ -13,10 +13,11 @@ import { color, layout, role } from './tokens';
  * somewhere to go back to), a small centred title, and the assistant's face on the right.
  * On the dashboard the face carries a "Hulp nodig?" bubble.
  */
-export function Header({ title, back, helpBubble }: { title: string; back?: boolean; helpBubble?: boolean }) {
+export function Header({ title, back, helpBubble, assistantFocus }: { title: string; back?: boolean; helpBubble?: boolean; assistantFocus?: string }) {
   const { t } = useT();
   const insets = useSafeAreaInsets();
-  const openAssistant = () => router.push('/assistant');
+  // On a regulation's pages the assistant talks about that regulation.
+  const openAssistant = () => router.push(assistantFocus ? { pathname: '/assistant', params: { focus: assistantFocus } } : '/assistant');
 
   return (
     <View style={[styles.wrap, { paddingTop: insets.top }]}>

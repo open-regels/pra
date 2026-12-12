@@ -9,18 +9,21 @@ export function Screen({
   title,
   back,
   helpBubble,
+  assistantFocus,
   children,
   scroll = true,
 }: {
   title: string;
   back?: boolean;
   helpBubble?: boolean;
+  /** The regulation the assistant should talk about when opened from this page. */
+  assistantFocus?: string;
   children: ReactNode;
   scroll?: boolean;
 }) {
   return (
     <View style={styles.page}>
-      <Header title={title} back={back} helpBubble={helpBubble} />
+      <Header title={title} back={back} helpBubble={helpBubble} assistantFocus={assistantFocus} />
       {scroll ? (
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" automaticallyAdjustKeyboardInsets>
           {children}

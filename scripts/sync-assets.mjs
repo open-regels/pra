@@ -22,7 +22,7 @@ const TABLER = [
   'lock', 'shield-lock', 'info-circle', 'alert-triangle', 'x', 'check', 'arrow-right', 'home-2',
   'school', 'coin', 'car', 'heart-handshake', 'briefcase', 'scale', 'receipt-tax', 'device-mobile',
   'id', 'code', 'circle', 'circle-check', 'pencil', 'plus', 'trash', 'building-bank', 'user-check',
-  'map-2', 'cash', 'users',
+  'map-2', 'cash', 'users', 'send', 'external-link', 'messages',
 ];
 const TABLER_FILLED = ['bookmark'];
 

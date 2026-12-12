@@ -51,7 +51,12 @@ export function useT() {
   const context = formOfAddress === 'formal' ? 'formal' : undefined;
   const tt = (key: string, options?: Record<string, unknown>) =>
     t(key, { context, ...options }) as string;
-  return { t: tt, tObj: <T,>(key: string) => t(key, { returnObjects: true }) as T, language: inst.language as Language };
+  /** `t` in another language, with the same form of address (the assistant's evaluation). */
+  const tFor = (lng: string) => {
+    const fixed = inst.getFixedT(lng);
+    return (key: string, options?: Record<string, unknown>) => fixed(key, { context, ...options }) as string;
+  };
+  return { t: tt, tFor, tObj: <T,>(key: string) => t(key, { returnObjects: true }) as T, language: inst.language as Language };
 }
 
 export default i18n;

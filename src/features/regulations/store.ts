@@ -69,3 +69,6 @@ export function useRegulations(appLanguage: string): RegulationsState {
 }
 
 export const findRegulation = (s: RegulationsState, id: string) => s.items.find((i) => i.service.identifier === id) ?? null;
+
+/** The current run, outside React (the assistant reads it per question). */
+export const regulationsState = () => state;

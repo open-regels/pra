@@ -55,7 +55,7 @@ export default function ResultScreen() {
   const headline = computed ? render(e.summary.texts[String(at(result.outcome, e.summary.output))], env) : null;
 
   return (
-    <Screen title={t('result.title')} back>
+    <Screen title={t('result.title')} back assistantFocus={id}>
       <Gutter gap={24}>
         <View style={{ gap: 4 }}>
           <Text variant="smallBold" color={tokens.role.accent}>
@@ -146,6 +146,11 @@ export default function ResultScreen() {
         {result.outcome && (
           <TextLink label={t('result.basis')} icon="scale" onPress={() => router.push({ pathname: '/regeling/[id]/onderbouwing', params: { id } })} />
         )}
+        <TextLink
+          label={t('common.openAssistant')}
+          icon="message-circle"
+          onPress={() => router.push({ pathname: '/assistant', params: { focus: id, q: t('assistant.suggest.why') } })}
+        />
 
         <Button label={t('result.recheck')} appearance="secondary" disabled={state.status === 'loading'} onPress={() => runChecks(language)} />
 

@@ -2,8 +2,8 @@ Pod::Spec.new do |s|
   s.name           = 'PraAssistant'
   s.version        = '0.1.0'
   s.license        = 'EUPL-1.2'
-  s.summary        = 'On-device language model bridge for the PRA assistant'
-  s.description    = 'Bridges Apple Foundation Models (on-device only) to the PRA app.'
+  s.summary        = 'On-device models for the PRA assistant'
+  s.description    = 'Bridges Apple Foundation Models (on-device only) and the sentence model (Core ML) that recognises questions.'
   s.author         = 'open-regels'
   s.homepage       = 'https://github.com/open-regels/pra'
   s.platforms      = {
@@ -21,4 +21,6 @@ Pod::Spec.new do |s|
   }
 
   s.source_files = "**/*.{h,m,mm,swift,hpp,cpp}"
+  # The sentence model, compiled by scripts/intent-model/build.py.
+  s.resource_bundles = { 'PraAssistantModels' => ['models/IntentModel.mlmodelc'] }
 end

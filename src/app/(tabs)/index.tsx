@@ -48,7 +48,10 @@ export default function Dashboard() {
         <Text variant="h1" style={{ paddingRight: 120 }}>
           {name ? t('dashboard.greetingWithName', { greeting: t(greetingKey(new Date().getHours())), name }) : t(greetingKey(new Date().getHours()))}
         </Text>
-        <SearchField placeholder={t('dashboard.search')} onSubmitEditing={openAssistant} />
+        <SearchField
+          placeholder={t('dashboard.search')}
+          onSubmitEditing={(e) => router.push({ pathname: '/assistant', params: { q: e.nativeEvent.text } })}
+        />
       </Gutter>
 
       {empty && (

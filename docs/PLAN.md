@@ -400,40 +400,48 @@ The 2024 design names three roles; the first release delivers them as follows:
 
 ### 7.2 How it runs
 
+Changed after the phase 7 evaluation (docs/spikes.md §5): the on-device language model
+neither writes answers nor recognises questions. A small sentence model recognises them
+(§5.2), with keywords as the fallback.
+
 ```
 AssistantService (TypeScript, one interface)
- ├─ AppleFoundationModelProvider   iOS 26+, Apple Intelligence on: on-device LLM + tool calling
- ├─ GeminiNanoProvider             Android, supported devices (later phase)
- └─ ScriptedProvider               everywhere else: intents + content search, no generative text
+ ├─ recognise   the sentence model (MiniLM, 66 MB, in the app: Core ML on iOS, ONNX Runtime
+ │              on Android) and a classifier over
+ │              the fixed intents; keywords when it cannot run or is unsure, and a question
+ │              back when nothing fits. Developer option: the on-device language model
+ │              choosing one of the fixed intents (guided generation)
+ ├─ retrieve    the app selects the facts and links for that intent: service content,
+ │              the user's latest TestResult, contact points, My Data screens
+ └─ answer      the scripted text built from those facts, with link chips and suggested
+                next questions. Developer option, off: the model rewording it.
 ```
 
-- **Tools the model may call:**
-  - `searchServices(query)`
-  - `getServiceExplanation(id)`
-  - `getContact(id)`
-  - `runCheck(id)`, which goes through the engine and returns the `TestResult`
-  - `getMissingData(id)`
-  - `navigate(route)`
-  - `summariseMyData()`, which returns field names and whether each is filled in, **never
-    values unless the user asks**
-- **Grounding by retrieval, not by trust.** The phase 0 spike showed the on-device model
-  skipping its lookup tool and inventing an outcome (docs/spikes.md §3). So the app retrieves
-  the relevant content and the user's latest result itself and places them in the prompt; the
-  model only phrases. Answers come back as structured output naming the facts they used, and
-  every amount and date is checked against those facts before display, falling back to the
-  scripted answer when the check fails. Tools are kept for actions (navigate, run the check).
-- **Grounding.** The system prompt (in the active language) limits the assistant to the app's
-  services and content, makes it refuse personal tax advice beyond the engine's outcome, and
-  makes it state where its information comes from. Every answer that uses a tool result shows
-  a "source" chip linking to the screen it came from.
+- **The language model is not used.** The phase 0 spike showed it skipping its lookup tool
+  and inventing an outcome; the phase 7 evaluation showed it rewording correct facts into
+  wrong statements about half the time, and its safety guardrail blocking the instructions
+  for recognising questions (docs/spikes.md §5 and §5.1).
+- **The sentence model only chooses.** It can pick the wrong intent, but it cannot write
+  anything: the answer is still the app's text. It recognised 223 (iOS) and 224 (Android) of
+  240 evaluation questions it was not trained on, against 37-50% for keywords on new
+  phrasing (§5.2). It runs on every phone the app supports and needs no network.
+- **Back to one runtime.** iOS uses Core ML only because ONNX Runtime's iOS library cannot
+  be downloaded (microsoft/onnxruntime#34408). When that is fixed, iOS moves to ONNX
+  Runtime, so both platforms run the same model file.
+- **No tools.** Navigation is done by link chips under each answer, which the citizen taps;
+  running the check stays with the app. The tool list in earlier versions of this plan is
+  dropped.
+- **Refusals are scripted.** Personal tax advice is refused with the number to call;
+  questions outside the app's services get the list of what it does cover.
 - **Privacy.** Everything stays on the device. There is no cloud fallback, which is a
   deliberate choice matching the 2024 principle. Phones without an on-device model get the
   scripted assistant, which the 2024 design already described.
-- **Languages.** Apple Foundation Models covers many EU languages, but probably not Greek
-  (verified in phase 0). Where the model does not support the active language, the
-  assistant falls back to the scripted provider and says why.
-- **Device reach.** Apple Intelligence needs an iPhone 15 Pro or newer. The simulator uses
-  the Mac's model (Apple Intelligence must be on in macOS).
+- **Languages.** The sentence model's training phrasings, the keywords and the evaluation
+  questions exist for all six languages. (Apple Foundation Models does not support Greek,
+  verified in phase 0.)
+- **Device reach.** The sentence model runs on any phone the app supports. The developer
+  options need Apple Intelligence: an iPhone 15 Pro or newer, and on the simulator the Mac's
+  model (Apple Intelligence must be on in macOS).
 
 ---
 
@@ -564,6 +572,31 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
   run on the simulator.
 - **Exit:** the assistant guides a new user from "what is this?" to Bram's result and
   explains it, with no network.
+- Built (December 2026):
+  - One `AssistantService`: keywords recognise the question, the app retrieves the facts and
+    links, and the answer is the scripted text built from them. Two developer options, off:
+    the on-device model recognising the question, and the model rewording the answer with
+    the checks from the evaluation (numbers from the facts, no added negation, the outcome's
+    amount kept).
+  - Overlay: Vragen (conversation with suggestion chips and link chips), PRAatjes (encrypted
+    in the vault, newest 30) and Meldingen (read-only, from the latest checks). Opened from a
+    regulation, it talks about that regulation; the dashboard search asks its question
+    straight away.
+  - Evaluation set: 40 questions in each of the six languages, in natural phrasing per
+    language. In `npm test` every question must get its intent from the keywords; they were
+    tuned on this set, so that score overstates how well new phrasing is recognised.
+    `/dev/assistant` runs the set on the device, compares keywords with the model per
+    question when that switch is on, and shares its results as text.
+  - Findings, and the decisions not to use the model for answers or for recognition:
+    docs/spikes.md §5 and §5.1.
+  - Recognition by a sentence model (MiniLM in the app's Expo module: Core ML on iOS, ONNX
+    Runtime on Android), built by `scripts/intent-model/build.py` from phrasings in
+    `scripts/intent-model/train/`; keywords as the fallback; a question back when it is unsure and the content has
+    nothing. `/dev/assistant` compares it with keywords and the language model. Findings:
+    docs/spikes.md §5.2.
+  - Content gap: the explanation names the peildatum but never defines it, so "what is a
+    peildatum?" gets "I don't know". A glossary belongs in the service register's
+    explanation document.
 
 ### Phase 8 — Distribution to testers
 
@@ -588,6 +621,30 @@ Wallets (OpenID4VP; the 2024 EUDI work), applying with signing, background notif
 (2024 issue #487), Kijk vooruit, more services and life events, the remaining EU languages,
 and the business variant.
 
+### Ideas to explore (after phase 9)
+
+Recorded in December 2026, after the phase 7 evaluation. None of these is planned yet.
+
+- **App Intents (iOS) and AppFunctions (Android), without AI first.** Actions such as "Toon
+  mijn belastingprognose" in Shortcuts or Spotlight, which open the app at the result after
+  the PIN. Private and useful by themselves, and the base for any later integration with
+  Siri or Gemini.
+- **Letting Siri or Gemini use those actions.** Constraints to settle first:
+  - the vault key is derived from the PIN, so an action run in the background cannot read
+    personal data; every action that touches it must open the app and ask for the PIN;
+  - the user's own assistant processes what the app exposes, under the user's agreement with
+    Apple or Google, but the government decides what it exposes: a DPIA is needed;
+  - Apple's Private Cloud Compute promises privacy but, as far as known, not processing in
+    Europe; Gemini processes in Google's cloud. A policy decision, not a test;
+  - whatever Siri or Gemini says is read as the app's answer;
+  - both platforms were still changing at the time (Siri's use of app actions was delayed;
+    AppFunctions was experimental).
+- **An optional cloud model chosen by the government.** Hosted in the EU under a processing
+  agreement, switched on explicitly by the citizen, and given only the engine's facts for one
+  question. Control, location and contracts stay with the government. Needs a DPIA and a
+  check against the government's rules for generative AI; its answers would need the same
+  checks against the facts, and the evaluation set to measure them.
+
 ---
 
 ## 11. Decisions
@@ -600,6 +657,7 @@ Taken on 12 December 2026:
 | D2 | Font | **Rijksoverheid Sans** (Text and Serif), converted from `.woff` to `.ttf`. Greek (and any other script it lacks) falls back to an open font with matching metrics, chosen in phase 1. |
 | D6 | Branching | **`acc` + `main` with pull requests**, as in the other open-regels repositories: feature branch → PR into `acc`; release → PR `acc` → `main`. |
 | D7 | `design2024/` | **Commit the three PDFs and the README only.** The `.fig` files (proprietary assets, including a stock photo of a real celebrity) stay local and are ignored by git. |
+| D8 | What the on-device model does in the assistant | **Only recognising the question, with a sentence model.** MiniLM (in the app; Core ML on iOS until ONNX Runtime's iOS library can be downloaded again, ONNX Runtime on Android) chooses the intent, with keywords as the fallback; the answers are the app's scripted texts. Recognising and rewording by Apple's language model stay developer options, off. Taken after the phase 7 evaluation (docs/spikes.md §5, §5.1, §5.2). |
 
 Still open, with the recommendation we follow unless you say otherwise:
 
