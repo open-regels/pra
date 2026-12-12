@@ -1,0 +1,6 @@
+.DS_Store
+
+# Local design input: keep only the PDFs and README in git (proprietary assets in the .fig files)
+*.fig
+
+node_modules/
