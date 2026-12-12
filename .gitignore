@@ -4,3 +4,47 @@
 *.fig
 
 node_modules/
+
+# --- Expo template ---
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# Generated on postinstall from test/fixtures/pa
+src/spikes/fixtures.generated.ts
