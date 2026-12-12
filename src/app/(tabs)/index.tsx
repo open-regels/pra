@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { RegulationCard } from '@/features/regulations/RegulationCard';
+import { useRegulations } from '@/features/regulations/store';
 import { useT } from '@/i18n';
 import { useMyData } from '@/infra/mydata-store';
 import { useProfile } from '@/infra/profile';
@@ -32,11 +34,12 @@ function greetingKey(hour: number) {
 }
 
 export default function Dashboard() {
-  const { t, tObj } = useT();
+  const { t, tObj, language } = useT();
   const { name } = useProfile();
   const data = useMyData();
   const empty = Object.keys(data.fields).length === 0 && data.incomeSources.length === 0;
   const openAssistant = () => router.push('/assistant');
+  const regulations = useRegulations(language);
 
   return (
     <Screen title={t('dashboard.title')} helpBubble>
@@ -54,6 +57,15 @@ export default function Dashboard() {
             {t('mydata.fillTitle')}. {t('mydata.fillBody')}
           </Notice>
           <Button label={t('mydata.fillAction')} appearance="secondary" onPress={() => router.push('/mydata')} />
+        </Gutter>
+      )}
+
+      {!empty && regulations.items.length > 0 && (
+        <Gutter gap={12}>
+          <SectionHeader title={t('regulations.title')} linkLabel={t('common.viewPage')} onLink={() => router.push('/regelingen')} />
+          {regulations.items.slice(0, 3).map((r) => (
+            <RegulationCard key={r.service.identifier} regulation={r} />
+          ))}
         </Gutter>
       )}
 

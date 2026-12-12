@@ -6,6 +6,21 @@
   "language": "en",
   "reviewStatus": "machine-translated",
   "readingTimeMinutes": 3,
+  "resultTitle": "Your tax forecast 2026",
+  "summary": {
+    "output": "scenarios.A.soort",
+    "texts": {
+      "BIJBETALEN": {
+        "text": "For 2026 you will probably have to pay {saldoA} extra.",
+        "fallback": "For 2026 you will probably have to pay extra tax."
+      },
+      "TERUGKRIJGEN": {
+        "text": "For 2026 you will probably get {saldoA} back.",
+        "fallback": "For 2026 you will probably get tax back."
+      },
+      "NIHIL": "For 2026 you will probably not have to pay extra, and you will get nothing back."
+    }
+  },
   "sections": [
     {
       "id": "waarom",

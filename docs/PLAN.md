@@ -549,6 +549,11 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
   steps, actions with links, status INDICATIEF explained, a legal-basis sheet per rule, and
   the DMN version used.
 - **Exit:** the complete Bram walkthrough in all six languages.
+- Built (December 2026): Mijn Regelingen with the card status (red when the binding's
+  `attention` output says the citizen should act), the explanation page, the result screen
+  and the legal-basis sheet, a top-3 preview on the dashboard, bookmarks in the vault, and
+  the Dutch text one tap away from a machine translation. Left for later: "Aanvragen" (the
+  request function), the "Kijk vooruit" tab, and the "In afwachting" and "Geactiveerd" tabs.
 
 ### Phase 7 — Assistant
 

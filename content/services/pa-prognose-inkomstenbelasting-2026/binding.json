@@ -117,6 +117,12 @@
     "inScope": "F01.binnenScope",
     "scopeReason": "F01.reden",
     "actions": "acties",
+    "attention": {
+      "path": "scenarios.A.soort",
+      "values": [
+        "BIJBETALEN"
+      ]
+    },
     "trace": [
       "F01",
       "F02",

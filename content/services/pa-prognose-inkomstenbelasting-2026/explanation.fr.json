@@ -6,6 +6,21 @@
   "language": "fr",
   "reviewStatus": "machine-translated",
   "readingTimeMinutes": 3,
+  "resultTitle": "Votre prévision d'impôt 2026",
+  "summary": {
+    "output": "scenarios.A.soort",
+    "texts": {
+      "BIJBETALEN": {
+        "text": "Pour 2026, vous devrez probablement payer {saldoA} de plus.",
+        "fallback": "Pour 2026, vous devrez probablement payer un supplément d'impôt."
+      },
+      "TERUGKRIJGEN": {
+        "text": "Pour 2026, vous serez probablement remboursé de {saldoA}.",
+        "fallback": "Pour 2026, vous serez probablement remboursé d'une partie de l'impôt."
+      },
+      "NIHIL": "Pour 2026, vous n'aurez probablement rien à payer de plus et rien ne vous sera remboursé."
+    }
+  },
   "sections": [
     {
       "id": "waarom",

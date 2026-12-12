@@ -1,5 +1,7 @@
+export { AssistantBubble } from './Bubble';
 export { Button, IconButton, TextLink } from './Button';
 export { Carousel, LifeEventCard, MenuItem, NewsCard, SectionHeader } from './Cards';
+export { Disclosure } from './Disclosure';
 export { useAppFonts, useFontFamilies } from './fonts';
 export { ChoiceChips, SearchField, TextField } from './Form';
 export { PinPad, StepProgress } from './PinPad';

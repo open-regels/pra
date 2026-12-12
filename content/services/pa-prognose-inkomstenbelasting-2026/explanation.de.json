@@ -6,6 +6,21 @@
   "language": "de",
   "reviewStatus": "machine-translated",
   "readingTimeMinutes": 3,
+  "resultTitle": "Ihre Steuerprognose 2026",
+  "summary": {
+    "output": "scenarios.A.soort",
+    "texts": {
+      "BIJBETALEN": {
+        "text": "Für 2026 müssen Sie wahrscheinlich {saldoA} nachzahlen.",
+        "fallback": "Für 2026 müssen Sie wahrscheinlich Steuern nachzahlen."
+      },
+      "TERUGKRIJGEN": {
+        "text": "Für 2026 bekommen Sie wahrscheinlich {saldoA} zurück.",
+        "fallback": "Für 2026 bekommen Sie wahrscheinlich Steuern zurück."
+      },
+      "NIHIL": "Für 2026 müssen Sie wahrscheinlich nichts nachzahlen und bekommen nichts zurück."
+    }
+  },
   "sections": [
     {
       "id": "waarom",

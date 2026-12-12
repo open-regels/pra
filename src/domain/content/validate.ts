@@ -84,6 +84,10 @@ export function checkExplanation(doc: unknown, language: string): string[] {
     for (const [k, v] of Object.entries(t)) each(v, `${key}.${k}`);
   };
 
+  c.str(doc, 'resultTitle', 'explanation');
+  if (isObj(doc.summary) && isStr(doc.summary.output) && isObj(doc.summary.texts))
+    for (const [k, v] of Object.entries(doc.summary.texts)) template(v, `summary.texts.${k}`);
+  else c.need(false, 'summary: output and texts expected');
   if (c.need(Array.isArray(doc.sections), 'sections: list expected'))
     (doc.sections as unknown[]).forEach((s, i) => c.need(isObj(s) && isStr(s.id) && isStr(s.title) && isStr(s.body), `sections[${i}]: id, title and body expected`));
   table('status', (v, at) => c.need(isObj(v) && isStr(v.title) && isStr(v.body), `${at}: title and body expected`));
