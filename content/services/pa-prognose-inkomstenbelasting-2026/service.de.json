@@ -16,11 +16,11 @@
   "validFrom": "2026-01-01",
   "validUntil": "2028-01-01",
   "thematicAreas": [
-    "Steuern",
-    "Rente"
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
   ],
   "lifeEvents": [
-    "In Rente gehen"
+    "https://open-regels.github.io/pra/content/life-events/met-pensioen"
   ],
   "output": {
     "type": "cprmv:DecisionModel",

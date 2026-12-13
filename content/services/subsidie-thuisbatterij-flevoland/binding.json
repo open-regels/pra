@@ -1,0 +1,69 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/binding",
+  "type": "pra:DecisionBinding",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "decisionKey": "RechtOpSubsidieThuisbatterij",
+  "decisions": [
+    "RechtOpSubsidieThuisbatterij",
+    "BehaalbareHoogteSubsidie"
+  ],
+  "fields": [
+    { "id": "woning.relatie", "type": "code", "options": ["EIGENAAR", "HUURDER", "ANDERS"] },
+    { "id": "woning.toestemmingVerhuurder", "type": "boolean" },
+    { "id": "energie.rekeningOpEigenNaam", "type": "boolean" },
+    { "id": "persoon.failliet", "type": "boolean" },
+    { "id": "thuisbatterij.kosten", "type": "euro" }
+  ],
+  "appliesWhen": [
+    { "input": "provincieWoning", "equals": "Flevoland", "reason": "Woning ligt niet in Flevoland" }
+  ],
+  "inputs": {
+    "provincieWoning": {
+      "field": "A04",
+      "required": true,
+      "map": {
+        "Almere": "Flevoland",
+        "Lelystad": "Flevoland",
+        "Dronten": "Flevoland",
+        "Biddinghuizen": "Flevoland",
+        "Swifterbant": "Flevoland",
+        "Zeewolde": "Flevoland",
+        "Urk": "Flevoland",
+        "Emmeloord": "Flevoland",
+        "Ens": "Flevoland",
+        "Marknesse": "Flevoland",
+        "Kraggenburg": "Flevoland",
+        "Bant": "Flevoland",
+        "Creil": "Flevoland",
+        "Espel": "Flevoland",
+        "Luttelgeest": "Flevoland",
+        "Nagele": "Flevoland",
+        "Rutten": "Flevoland",
+        "Tollebeek": "Flevoland"
+      },
+      "default": "buiten Flevoland"
+    },
+    "relatieTotWoning": {
+      "field": "woning.relatie",
+      "required": true,
+      "map": { "EIGENAAR": "eigenaar", "HUURDER": "huurder", "ANDERS": "anders" }
+    },
+    "aanvragerType": {
+      "field": "woning.relatie",
+      "map": { "EIGENAAR": "eigenaar", "HUURDER": "huurder", "ANDERS": "anders" }
+    },
+    "toestemmingEigenaar": { "field": "woning.toestemmingVerhuurder" },
+    "rekeningNaamKomtOvereen": { "field": "energie.rekeningOpEigenNaam", "required": true },
+    "aanvragerFailliet": { "field": "persoon.failliet", "required": true },
+    "gemaakteKosten": { "field": "thuisbatterij.kosten", "required": true },
+    "aanvraagDatum": { "system": "today" },
+    "reedsGesubsidieerdEigenaren": { "constant": 0 },
+    "reedsGesubsidieerdHuurders": { "constant": 0 }
+  },
+  "outputs": {
+    "inScope": "rechtOpSubsidie",
+    "scopeReason": "reden",
+    "trace": ["rechtOpSubsidie", "reden", "hoogteSubsidie"]
+  }
+}

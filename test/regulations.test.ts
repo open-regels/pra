@@ -73,6 +73,11 @@ describe('missing data leads to the right My Data screen', () => {
     [{ code: 'D05' }, { pathname: '/mydata/income/[id]', params: { id: 'new' } }],
     [{ code: 'PEILDATUM' }, null],
   ])('%j', (item, target) => expect(missingTarget(item)).toEqual(target));
+
+  it('a field a service declares has its own screen', () => {
+    expect(missingTarget({ code: 'thuisbatterij.kosten' }, ['thuisbatterij.kosten'])).toBe('/mydata/regelingen');
+    expect(missingTarget({ code: 'thuisbatterij.kosten' })).toBeNull();
+  });
 });
 
 describe('result texts', () => {

@@ -20,15 +20,39 @@
       "validFrom": "2026-01-01",
       "validUntil": "2028-01-01",
       "thematicAreas": [
-        "Steuern",
-        "Rente"
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
       ],
       "lifeEvents": [
-        "In Rente gehen"
+        "https://open-regels.github.io/pra/content/life-events/met-pensioen"
       ],
       "output": {
         "type": "cprmv:DecisionModel",
         "decisionKey": "pa_prognose_2026"
+      }
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+      "type": "cpsv:PublicService",
+      "identifier": "subsidie-thuisbatterij-flevoland",
+      "title": "Zuschuss für Heimspeicher, Flevoland",
+      "description": "Wohnen Sie in Flevoland und haben Sie Solarmodule? Die Provinz erstattet 25 % der Kosten eines Heimspeichers, mindestens 750 € und höchstens 1.250 €. Das Budget für 2026 ist ausgeschöpft; Anfang 2027 können Sie wieder einen Antrag stellen.",
+      "competentAuthority": {
+        "name": "Provincie Flevoland"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-12",
+      "validUntil": "2027-10-02",
+      "thematicAreas": [
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      ],
+      "lifeEvents": [],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "RechtOpSubsidieThuisbatterij"
       }
     }
   ]

@@ -29,6 +29,24 @@ const de: Translation = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'Neuigkeiten und Tipps',
   },
+  catalogue: {
+    themesIntro: 'Regelungen nach Thema, gemäß der Themenliste der niederländischen Verwaltung.',
+    lifeEventsIntro: 'In wichtigen Momenten Ihres Lebens ändert sich vieles. Sehen Sie, was Sie regeln müssen.',
+    lifeEventsIntro_formal: 'In wichtigen Momenten Ihres Lebens ändert sich vieles. Sehen Sie, was Sie regeln müssen.',
+    services: 'Regelungen in der App',
+    serviceCount_one: '{{count}} Regelung',
+    serviceCount_other: '{{count}} Regelungen',
+    noServices: 'Hier gibt es noch keine Regelungen in der App.',
+    partOf: 'Gehört zu: {{title}}',
+    narrower: 'Dazu gehört',
+    others: 'Weitere Lebensereignisse',
+    othersIntro: 'Diese fallen unter kein europäisches Lebensereignis.',
+    readMore: 'Checkliste auf rijksoverheid.nl ansehen (auf Niederländisch)',
+    euSource: 'Lebensereignis aus der europäischen Liste (CPSV-AP).',
+    loadError: 'Das konnte nicht geladen werden.',
+    notFound: 'Dieses Thema gibt es nicht (mehr).',
+    machineTranslated: 'Automatisch aus dem Niederländischen übersetzt.',
+  },
   regulations: {
     title: 'Meine Leistungen',
     emptyTitle: 'Noch keine Leistungen',
@@ -204,15 +222,19 @@ const de: Translation = {
       "person": "Persönliche Daten",
       "address": "Adresse",
       "income": "Einkommen",
-      "assessment": "Steuerbescheid"
+      "assessment": "Steuerbescheid",
+      "service": "Für Leistungen"
     },
     "sectionHints": {
       "person": "Geburtsdatum, Wohnsitzland, Partner und staatliche Rente",
       "address": "Straße, Postleitzahl und Ort",
       "income_one": "{{count}} Einkommensquelle",
       "income_other": "{{count}} Einkommensquellen",
-      "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid"
+      "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid",
+      "service": "Fragen, die eine Leistung stellt. Fragt eine andere Leistung dasselbe, nutzt sie Ihre Antwort auch."
     },
+    "usedBy": "Verwendet von: {{services}}",
+    "serviceFieldsEmpty": "Noch keine Leistung fragt nach etwas Zusätzlichem.",
     "notFilled": "Noch nicht ausgefüllt",
     "fields": {
       "D02": "Geburtsdatum",
@@ -334,30 +356,6 @@ const de: Translation = {
     "fillAction": "Zu Meine Daten"
   },
   demo: {
-    themes: {
-      taxes: 'Steuern',
-      income: 'Arbeit und Einkommen',
-      housing: 'Wohnen',
-      family: 'Familie',
-      care: 'Gesundheit',
-      education: 'Bildung',
-      traffic: 'Verkehr',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'In Rente gehen: Was muss ich regeln?',
-        description:
-          'Du bekommst die staatliche Rente (AOW) und eine Betriebsrente. Prüfe, ob die richtige Steuer einbehalten wird, damit du später nichts nachzahlen musst.',
-      },
-      turning18: {
-        title: '18 werden: Was muss ich regeln?',
-        description: 'Du bist gerade 18 geworden. Es gibt ein paar wichtige Dinge, die du regeln musst.',
-      },
-      baby: {
-        title: 'Ein Kind bekommen: Was muss ich regeln?',
-        description: 'Geburt anmelden, Kindergeld beantragen und Urlaub regeln: Das gehört dazu.',
-      },
-    },
     news: [
       'Steuer 2026: Musst du nachzahlen?',
       'Mehrere Leistungen oder Renten? Achte auf die Lohnsteuerermäßigung',

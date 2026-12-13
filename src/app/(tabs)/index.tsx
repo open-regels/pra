@@ -1,30 +1,14 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { featuredLifeEvents, servicesOfTheme } from '@/domain/content/catalogue';
+import { conceptIcon, illustrationOf, useCatalogue } from '@/features/catalogue/store';
 import { RegulationCard } from '@/features/regulations/RegulationCard';
 import { useRegulations } from '@/features/regulations/store';
 import { useT } from '@/i18n';
 import { useMyData } from '@/infra/mydata-store';
 import { useProfile } from '@/infra/profile';
-import { Button, Carousel, Gutter, Notice, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text, type IconName } from '@/ui';
-
-// Phase 1 placeholder content. From phase 5 themes, life events and news come from the
-// service register (plan §6); the labels here are UI strings until then.
-const THEMES: { key: string; pictogram: string; fallback: IconName }[] = [
-  { key: 'taxes', pictogram: 'Belastingen', fallback: 'receipt-tax' },
-  { key: 'income', pictogram: 'EconomieWerkInkomen', fallback: 'briefcase' },
-  { key: 'housing', pictogram: 'Huis', fallback: 'home-2' },
-  { key: 'family', pictogram: 'KindEnFamilie', fallback: 'heart-handshake' },
-  { key: 'care', pictogram: 'SociaalZorgWelzijn', fallback: 'heart-handshake' },
-  { key: 'education', pictogram: 'Onderwijs', fallback: 'school' },
-  { key: 'traffic', pictogram: 'Mobiliteit', fallback: 'car' },
-];
-
-const LIFE_EVENTS = [
-  { key: 'retirement', illustration: 'retirement-check' },
-  { key: 'turning18', illustration: 'birthday-party' },
-  { key: 'baby', illustration: 'pregnancy' },
-];
+import { Button, Carousel, Gutter, Notice, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text } from '@/ui';
 
 function greetingKey(hour: number) {
   if (hour < 6) return 'dashboard.greetingNight';
@@ -40,6 +24,10 @@ export default function Dashboard() {
   const empty = Object.keys(data.fields).length === 0 && data.incomeSources.length === 0;
   const openAssistant = () => router.push('/assistant');
   const regulations = useRegulations(language);
+  const catalogue = useCatalogue(language).data;
+  // Themes with services in the app first; the rest keep the list's order.
+  const themes = catalogue ? [...catalogue.themes].sort((a, b) => Number(servicesOfTheme(catalogue.services, b).length > 0) - Number(servicesOfTheme(catalogue.services, a).length > 0)) : [];
+  const featured = catalogue ? featuredLifeEvents(catalogue.lifeEvents) : [];
 
   return (
     <Screen title={t('dashboard.title')} helpBubble>
@@ -74,28 +62,28 @@ export default function Dashboard() {
 
       <View style={{ gap: 12 }}>
         <Gutter>
-          <SectionHeader title={t('dashboard.themes')} linkLabel={t('common.viewPage')} onLink={openAssistant} />
+          <SectionHeader title={t('dashboard.themes')} linkLabel={t('common.viewPage')} onLink={() => router.push('/themas')} />
         </Gutter>
         <Carousel gap={8}>
-          {THEMES.map((th) => (
-            <MenuItem key={th.key} label={t(`demo.themes.${th.key}`)} pictogram={th.pictogram} fallback={th.fallback} onPress={openAssistant} />
+          {themes.map((th) => (
+            <MenuItem key={th.identifier} label={th.title} {...conceptIcon(th.icon)} onPress={() => router.push(`/themas/${th.identifier}`)} />
           ))}
         </Carousel>
       </View>
 
       <View style={{ gap: 4 }}>
         <Gutter>
-          <SectionHeader title={t('dashboard.lifeEvents')} linkLabel={t('common.viewPage')} onLink={openAssistant} />
+          <SectionHeader title={t('dashboard.lifeEvents')} linkLabel={t('common.viewPage')} onLink={() => router.push('/levensgebeurtenissen')} />
         </Gutter>
         <Carousel gap={16}>
-          {LIFE_EVENTS.map((le) => (
+          {featured.map((le) => (
             <LifeEventCard
-              key={le.key}
-              title={t(`demo.lifeEvents.${le.key}.title`)}
-              description={t(`demo.lifeEvents.${le.key}.description`)}
-              illustration={le.illustration}
+              key={le.identifier}
+              title={le.title}
+              description={le.description ?? ''}
+              illustration={illustrationOf(le.identifier)}
               linkLabel={t('dashboard.viewLifeEvent')}
-              onPress={openAssistant}
+              onPress={() => router.push(`/levensgebeurtenissen/${le.identifier}`)}
             />
           ))}
         </Carousel>

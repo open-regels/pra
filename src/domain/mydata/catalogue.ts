@@ -5,7 +5,8 @@
 // `mydata.fields.<id>`.
 
 export type FieldType = 'date' | 'boolean' | 'euro' | 'code' | 'text' | 'postcode';
-export type FieldGroup = 'person' | 'address' | 'assessment' | 'income';
+/** 'service': declared by a service's binding (service-fields.ts), not in FIELDS. */
+export type FieldGroup = 'person' | 'address' | 'assessment' | 'income' | 'service';
 
 export type FieldDef = {
   id: string;

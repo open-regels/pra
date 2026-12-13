@@ -1,0 +1,133 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/explanation.de",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "language": "de",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 2,
+  "resultTitle": "Ihr Zuschuss für einen Heimspeicher",
+  "summary": {
+    "output": "rechtOpSubsidie",
+    "texts": {
+      "true": {
+        "text": "Sie können für Ihren Heimspeicher wahrscheinlich {hoogte} Zuschuss bekommen.",
+        "fallback": "Sie können für Ihren Heimspeicher wahrscheinlich einen Zuschuss bekommen."
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "wat",
+      "title": "Was ist der Zuschuss?",
+      "body": "Die Provinz Flevoland erstattet 25 % der Kosten eines Heimspeichers ohne Mehrwertsteuer. Sie erhalten mindestens 750 € und höchstens 1.250 €. Kostet der Speicher weniger als 3.000 €, sind 25 % weniger als 750 € und Sie erhalten keinen Zuschuss. Die Regelung gilt für Eigentümer und Mieter in Flevoland."
+    },
+    {
+      "id": "voorwaarden",
+      "title": "Wichtigste Bedingungen",
+      "body": "Der Speicher fasst 5 bis 20 kWh, trägt das CE-Zeichen und wird innerhalb von 6 Monaten nach der Bewilligung installiert. Sie haben Solarmodule oder haben sie kürzlich gekauft. Sie registrieren den Speicher auf energieleveren.nl. Wohnen Sie zur Miete? Dann brauchen Sie die schriftliche Zustimmung Ihres Vermieters."
+    },
+    {
+      "id": "budget",
+      "title": "Neue Anträge ab 2027",
+      "body": "Die Höchstzahl der Anträge für 2026 ist erreicht. Ab Anfang 2027 können Sie wieder einen Antrag stellen, bis zum 1. Oktober 2027 oder bis das Budget ausgeschöpft ist. Diese Berechnung zeigt, was Sie bekommen können, wenn noch Budget da ist: Die App weiß nicht, wie viel schon bewilligt wurde."
+    }
+  ],
+  "values": {
+    "hoogte": {
+      "output": "hoogteSubsidie",
+      "format": "euro"
+    }
+  },
+  "codes": {},
+  "status": {
+    "computed": {
+      "title": "Berechnet",
+      "body": "Alle nötigen Daten liegen vor."
+    },
+    "indicative": {
+      "title": "Schätzung",
+      "body": "Das Ergebnis ist nicht sicher."
+    },
+    "missingData": {
+      "title": "Es fehlen Daten",
+      "body": "Beantworten Sie ein paar Fragen, dann rechnet die App es aus."
+    },
+    "notApplicable": {
+      "title": "Passt nicht zu Ihrer Situation",
+      "body": "Nach Ihren Daten können Sie diesen Zuschuss nicht bekommen."
+    },
+    "error": {
+      "title": "Nicht gelungen",
+      "body": "Die Berechnung ist nicht gelungen. Versuchen Sie es später erneut."
+    },
+    "rulesUnavailable": {
+      "title": "Regeln nicht verfügbar",
+      "body": "Die Regeln dieses Zuschusses konnten nicht abgerufen werden. Versuchen Sie es später erneut."
+    }
+  },
+  "scope": {
+    "Aanvrager heeft recht op subsidie": "Sie wohnen in Flevoland und sind Eigentümer Ihrer Wohnung.",
+    "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "Sie wohnen in Flevoland zur Miete, mit Zustimmung des Vermieters.",
+    "Woning ligt niet in Flevoland": "Der Zuschuss gilt nur für Wohnungen in Flevoland.",
+    "Aanvrager is failliet": "Bei Insolvenz können Sie diesen Zuschuss nicht bekommen.",
+    "Aanvrager is geen eigenaar of huurder": "Der Zuschuss ist für Eigentümer und Mieter einer Wohnung.",
+    "Huurder heeft geen toestemming van eigenaar": "Als Mieter brauchen Sie die schriftliche Zustimmung des Vermieters.",
+    "Aanvrager staat niet op de energierekening": "Die Energierechnung muss auf Ihren Namen laufen.",
+    "Niet alle voorwaarden zijn vervuld": "Nicht alle Bedingungen sind erfüllt."
+  },
+  "reasons": {},
+  "missing": {
+    "A04": "Wohnort",
+    "woning.relatie": "Eigentum oder Miete",
+    "woning.toestemmingVerhuurder": "Zustimmung des Vermieters",
+    "energie.rekeningOpEigenNaam": "Energierechnung auf eigenen Namen",
+    "persoon.failliet": "Insolvenz",
+    "thuisbatterij.kosten": "Kosten des Heimspeichers"
+  },
+  "steps": [
+    {
+      "id": "recht",
+      "title": "Können Sie den Zuschuss bekommen?",
+      "text": "Die Provinz prüft, ob Ihre Wohnung in Flevoland liegt, ob Sie Eigentümer sind oder mit Zustimmung mieten, ob die Energierechnung auf Ihren Namen läuft und ob keine Insolvenz vorliegt."
+    },
+    {
+      "id": "bedrag",
+      "title": "Wie viel?",
+      "text": {
+        "text": "Sie erhalten 25 % der Kosten ohne Mehrwertsteuer, mindestens 750 € und höchstens 1.250 €. Für Sie sind das {hoogte}.",
+        "fallback": "Sie erhalten 25 % der Kosten ohne Mehrwertsteuer, mindestens 750 € und höchstens 1.250 €."
+      }
+    },
+    {
+      "id": "budget",
+      "title": "Gibt es noch Budget?",
+      "text": "Es gibt eine Obergrenze pro Jahr, getrennt für Eigentümer und Mieter. Die App weiß nicht, wie viel schon bewilligt wurde, und rechnet so, als gäbe es noch Budget."
+    }
+  ],
+  "scenarios": {},
+  "actions": {},
+  "rules": {
+    "rechtOpSubsidie": {
+      "description": "Anspruch auf den Heimspeicher-Zuschuss",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "reden": {
+      "description": "Grund des Ergebnisses",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "hoogteSubsidie": {
+      "description": "Erreichbare Höhe des Zuschusses",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    }
+  },
+  "inputLabels": {
+    "A04": "Wohnort",
+    "woning.relatie": "Eigentum oder Miete",
+    "woning.toestemmingVerhuurder": "Zustimmung des Vermieters",
+    "energie.rekeningOpEigenNaam": "Energierechnung auf eigenen Namen",
+    "persoon.failliet": "Insolvenz",
+    "thuisbatterij.kosten": "Kosten des Heimspeichers"
+  },
+  "parameterLabels": {}
+}

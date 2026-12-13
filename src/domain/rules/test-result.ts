@@ -72,7 +72,8 @@ export function interpret(
   let status: TestStatus;
   if (out === null) status = 'error';
   else if (at(out, spec.inScope) === false) status = 'notApplicable';
-  else if (dmnStatus && spec.statusMap[dmnStatus]) status = spec.statusMap[dmnStatus];
+  else if (dmnStatus && spec.statusMap?.[dmnStatus]) status = spec.statusMap[dmnStatus];
+  else if (!spec.status && spec.inScope && at(out, spec.inScope) === true) status = 'computed';
   else status = missing.length > 0 ? 'missingData' : 'error';
   if (status === 'computed' && missing.length > 0) status = 'missingData';
 

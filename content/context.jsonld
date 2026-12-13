@@ -8,6 +8,7 @@
     "eli": "http://data.europa.eu/eli/ontology#",
     "schema": "http://schema.org/",
     "skos": "http://www.w3.org/2004/02/skos/core#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
     "pra": "https://open-regels.github.io/pra/vocab#",
 
@@ -24,8 +25,8 @@
     "competentAuthority": "cv:hasCompetentAuthority",
     "validFrom": { "@id": "cprmv:validFrom", "@type": "xsd:date" },
     "validUntil": { "@id": "cprmv:validUntil", "@type": "xsd:date" },
-    "thematicAreas": { "@id": "cv:thematicArea", "@container": "@set" },
-    "lifeEvents": { "@id": "cv:isGroupedBy", "@container": "@set" },
+    "thematicAreas": { "@id": "cv:thematicArea", "@type": "@id", "@container": "@set" },
+    "lifeEvents": { "@id": "cv:isGroupedBy", "@type": "@id", "@container": "@set" },
     "output": "cpsv:produces",
     "decisionKey": { "@id": "pra:decisionKey", "@language": null },
     "reviewStatus": { "@id": "pra:reviewStatus", "@language": null },
@@ -68,6 +69,14 @@
 
     "inputs": { "@id": "pra:inputMapping", "@type": "@json" },
     "outputs": { "@id": "pra:outputMapping", "@type": "@json" },
-    "version": { "@id": "pra:pinnedVersion", "@type": "xsd:integer" }
+    "version": { "@id": "pra:pinnedVersion", "@type": "xsd:integer" },
+
+    "concepts": { "@id": "skos:hasTopConcept", "@type": "@id", "@container": "@set" },
+    "icon": { "@id": "pra:icon", "@language": null },
+    "sector": { "@id": "cv:sector", "@type": "@id" },
+    "broader": { "@id": "skos:broader", "@type": "@id" },
+    "featured": { "@id": "pra:featured", "@type": "xsd:boolean" },
+    "page": { "@id": "foaf:page", "@type": "@id" },
+    "source": { "@id": "dct:source", "@type": "@id" }
   }
 }

@@ -74,15 +74,26 @@ const PERSON: [ProfileFieldId, Value, string][] = [
   ['D20', true, BD],
   ['D04', '2025-05-12', SVB],
   ['D21', false, SVB],
-  // A fictional address.
+  // A fictional street in a real place: Almere, so the Flevoland home-battery subsidy applies.
   ['A01', 'Voorbeeldlaan', BRP],
   ['A02', '12', BRP],
-  ['A03', '1234 AB', BRP],
-  ['A04', 'Voorbeeldstad', BRP],
+  ['A03', '1300 AB', BRP],
+  ['A04', 'Almere', BRP],
   ['D17', 0, BD],
   ['D18', 0, BD],
   ['D19', 0, BD],
   ['D22', 0, BD],
+];
+
+/**
+ * Bram owns his home and has solar panels (decided 13 December 2026), so the home-battery
+ * subsidy is worth a look. These are the fields that subsidy declares; the battery's cost is
+ * left out, so the check asks for it.
+ */
+const BRAM_SERVICE_FIELDS: [string, Value, string][] = [
+  ['woning.relatie', 'EIGENAAR', 'Kadaster'],
+  ['energie.rekeningOpEigenNaam', true, 'Burgeropgave'],
+  ['persoon.failliet', false, 'Centraal Insolventieregister'],
 ];
 
 export function demoProfile(id: DemoProfileId, now = new Date()): MyData {
@@ -93,7 +104,7 @@ export function demoProfile(id: DemoProfileId, now = new Date()): MyData {
     version: 1,
     demoProfile: id,
     asOf: DEMO_AS_OF,
-    fields: Object.fromEntries(PERSON.map(([f, v, r]) => [f, demo(v, r)])),
+    fields: Object.fromEntries([...PERSON, ...(id === 'bram' ? BRAM_SERVICE_FIELDS : [])].map(([f, v, r]) => [f, demo(v, r)])),
     incomeSources: sources.map(
       (s): IncomeSource => ({
         id: s.id,

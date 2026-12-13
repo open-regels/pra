@@ -29,6 +29,24 @@ const es: Translation = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'Noticias y consejos',
   },
+  catalogue: {
+    themesIntro: 'Ayudas y trámites por tema, según la lista de temas de la administración neerlandesa.',
+    lifeEventsIntro: 'En los momentos importantes de su vida cambian muchas cosas. Vea lo que tiene que gestionar.',
+    lifeEventsIntro_formal: 'En los momentos importantes de su vida cambian muchas cosas. Vea lo que tiene que gestionar.',
+    services: 'Ayudas en la aplicación',
+    serviceCount_one: '{{count}} ayuda',
+    serviceCount_other: '{{count}} ayudas',
+    noServices: 'Aquí todavía no hay ayudas en la aplicación.',
+    partOf: 'Forma parte de: {{title}}',
+    narrower: 'Incluye',
+    others: 'Más hechos vitales',
+    othersIntro: 'Estos no se incluyen en ningún hecho vital europeo.',
+    readMore: 'Ver la lista en rijksoverheid.nl (en neerlandés)',
+    euSource: 'Hecho vital de la lista europea (CPSV-AP).',
+    loadError: 'No se ha podido cargar.',
+    notFound: 'Este tema no existe (o ya no existe).',
+    machineTranslated: 'Traducido automáticamente del neerlandés.',
+  },
   regulations: {
     title: 'Mis prestaciones',
     emptyTitle: 'Aún no hay prestaciones',
@@ -204,15 +222,19 @@ const es: Translation = {
       "person": "Datos personales",
       "address": "Dirección",
       "income": "Ingresos",
-      "assessment": "Liquidación de impuestos"
+      "assessment": "Liquidación de impuestos",
+      "service": "Para ayudas"
     },
     "sectionHints": {
       "person": "Fecha de nacimiento, país de residencia, pareja y pensión estatal",
       "address": "Calle, código postal y localidad",
       "income_one": "{{count}} fuente de ingresos",
       "income_other": "{{count}} fuentes de ingresos",
-      "assessment": "Box 2, box 3, deducciones y liquidación provisional"
+      "assessment": "Box 2, box 3, deducciones y liquidación provisional",
+      "service": "Preguntas que hace una ayuda. Si otra ayuda pregunta lo mismo, también usa su respuesta."
     },
+    "usedBy": "Lo usa: {{services}}",
+    "serviceFieldsEmpty": "Ninguna ayuda pide nada más por ahora.",
     "notFilled": "Aún sin rellenar",
     "fields": {
       "D02": "Fecha de nacimiento",
@@ -334,30 +356,6 @@ const es: Translation = {
     "fillAction": "Ir a Mis datos"
   },
   demo: {
-    themes: {
-      taxes: 'Impuestos',
-      income: 'Trabajo e ingresos',
-      housing: 'Vivienda',
-      family: 'Familia',
-      care: 'Salud',
-      education: 'Educación',
-      traffic: 'Transporte',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'Jubilarse: ¿qué debo organizar?',
-        description:
-          'Recibes la pensión estatal (AOW) y una pensión. Comprueba que se retiene el impuesto correcto, para no tener que pagar después.',
-      },
-      turning18: {
-        title: 'Cumplir 18: ¿qué debo organizar?',
-        description: 'Acabas de cumplir 18 años. Hay algunas cosas importantes que debes organizar.',
-      },
-      baby: {
-        title: 'Tener un hijo: ¿qué debo organizar?',
-        description: 'Inscribir el nacimiento, solicitar la prestación por hijo y organizar el permiso.',
-      },
-    },
     news: [
       'Impuestos 2026: ¿tendrás que pagar más?',
       '¿Varias prestaciones o pensiones? Atención a la deducción en nómina',

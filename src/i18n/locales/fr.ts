@@ -29,6 +29,24 @@ const fr: Translation = {
     greetingWithName: "{{greeting}} {{name}}",
     news: 'Actualités et conseils',
   },
+  catalogue: {
+    themesIntro: 'Les dispositifs par thème, selon la liste de thèmes de l’administration néerlandaise.',
+    lifeEventsIntro: 'Beaucoup de choses changent aux moments importants de votre vie. Voyez ce que vous devez régler.',
+    lifeEventsIntro_formal: 'Beaucoup de choses changent aux moments importants de votre vie. Voyez ce que vous devez régler.',
+    services: 'Dispositifs dans l’application',
+    serviceCount_one: '{{count}} dispositif',
+    serviceCount_other: '{{count}} dispositifs',
+    noServices: 'Il n’y a pas encore de dispositif dans l’application ici.',
+    partOf: 'Fait partie de : {{title}}',
+    narrower: 'Comprend',
+    others: 'Autres événements de vie',
+    othersIntro: 'Ceux-ci ne relèvent d’aucun événement de vie européen.',
+    readMore: 'Voir la liste sur rijksoverheid.nl (en néerlandais)',
+    euSource: 'Événement de vie de la liste européenne (CPSV-AP).',
+    loadError: 'Impossible de charger ceci.',
+    notFound: 'Ce sujet n’existe pas (ou plus).',
+    machineTranslated: 'Traduit automatiquement du néerlandais.',
+  },
   regulations: {
     title: 'Mes dispositifs',
     emptyTitle: 'Pas encore de dispositifs',
@@ -204,15 +222,19 @@ const fr: Translation = {
       "person": "Données personnelles",
       "address": "Adresse",
       "income": "Revenus",
-      "assessment": "Avis d’imposition"
+      "assessment": "Avis d’imposition",
+      "service": "Pour les dispositifs"
     },
     "sectionHints": {
       "person": "Date de naissance, pays de résidence, partenaire et pension d’État",
       "address": "Rue, code postal et ville",
       "income_one": "{{count}} source de revenus",
       "income_other": "{{count}} sources de revenus",
-      "assessment": "Box 2, box 3, déductions et avis provisoire"
+      "assessment": "Box 2, box 3, déductions et avis provisoire",
+      "service": "Questions posées par un dispositif. Si un autre dispositif pose la même question, il utilise aussi votre réponse."
     },
+    "usedBy": "Utilisé par : {{services}}",
+    "serviceFieldsEmpty": "Aucun dispositif ne demande encore d’information supplémentaire.",
     "notFilled": "Pas encore rempli",
     "fields": {
       "D02": "Date de naissance",
@@ -334,30 +356,6 @@ const fr: Translation = {
     "fillAction": "Aller à Mes données"
   },
   demo: {
-    themes: {
-      taxes: 'Impôts',
-      income: 'Travail et revenus',
-      housing: 'Logement',
-      family: 'Famille',
-      care: 'Santé',
-      education: 'Enseignement',
-      traffic: 'Transports',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'La retraite : que dois-je organiser ?',
-        description:
-          'Tu touches la pension de l’État (AOW) et une retraite. Vérifie que l’impôt retenu est correct, pour ne pas devoir payer un complément plus tard.',
-      },
-      turning18: {
-        title: 'Avoir 18 ans : que dois-je organiser ?',
-        description: 'Tu viens d’avoir 18 ans. Il y a quelques démarches importantes à faire.',
-      },
-      baby: {
-        title: 'Avoir un enfant : que dois-je organiser ?',
-        description: 'Déclarer la naissance, demander les allocations familiales et organiser le congé.',
-      },
-    },
     news: [
       'Impôt 2026 : devras-tu payer un complément ?',
       'Plusieurs prestations ou retraites ? Attention au crédit d’impôt sur le salaire',

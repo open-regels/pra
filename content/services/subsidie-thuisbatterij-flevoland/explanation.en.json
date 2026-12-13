@@ -1,0 +1,133 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/explanation.en",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "language": "en",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 2,
+  "resultTitle": "Your home battery subsidy",
+  "summary": {
+    "output": "rechtOpSubsidie",
+    "texts": {
+      "true": {
+        "text": "You can probably get {hoogte} towards your home battery.",
+        "fallback": "You can probably get a subsidy for your home battery."
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "wat",
+      "title": "What is the subsidy?",
+      "body": "The Province of Flevoland pays 25% of the cost of a home battery, excluding VAT. You get at least €750 and at most €1,250. If the battery costs less than €3,000, 25% is less than €750 and you get no subsidy. The scheme is for homeowners and tenants in Flevoland."
+    },
+    {
+      "id": "voorwaarden",
+      "title": "Main conditions",
+      "body": "The battery stores 5 to 20 kWh, has a CE mark and is installed within 6 months of the grant. You have solar panels, or bought them recently. You register the battery on energieleveren.nl. Do you rent? Then you need written permission from your landlord."
+    },
+    {
+      "id": "budget",
+      "title": "You can apply again in 2027",
+      "body": "The maximum number of applications for 2026 has been reached. From early 2027 you can apply again, until 1 October 2027 or until the budget runs out. This calculation shows what you can get if there is budget left: the app does not know how much has already been granted."
+    }
+  ],
+  "values": {
+    "hoogte": {
+      "output": "hoogteSubsidie",
+      "format": "euro"
+    }
+  },
+  "codes": {},
+  "status": {
+    "computed": {
+      "title": "Calculated",
+      "body": "All the data needed is there."
+    },
+    "indicative": {
+      "title": "Indication",
+      "body": "The outcome is not certain."
+    },
+    "missingData": {
+      "title": "Some data is missing",
+      "body": "Answer a few questions and the app will calculate it."
+    },
+    "notApplicable": {
+      "title": "Does not fit your situation",
+      "body": "According to your data you cannot get this subsidy."
+    },
+    "error": {
+      "title": "Did not work",
+      "body": "The calculation did not work. Please try again later."
+    },
+    "rulesUnavailable": {
+      "title": "Rules not available",
+      "body": "The rules of this subsidy could not be retrieved. Please try again later."
+    }
+  },
+  "scope": {
+    "Aanvrager heeft recht op subsidie": "You live in Flevoland and own your home.",
+    "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "You live in Flevoland and rent with your landlord’s permission.",
+    "Woning ligt niet in Flevoland": "The subsidy is only for homes in Flevoland.",
+    "Aanvrager is failliet": "If you have been declared bankrupt, you cannot get this subsidy.",
+    "Aanvrager is geen eigenaar of huurder": "The subsidy is for owners and tenants of a home.",
+    "Huurder heeft geen toestemming van eigenaar": "As a tenant you need written permission from your landlord.",
+    "Aanvrager staat niet op de energierekening": "The energy bill must be in your name.",
+    "Niet alle voorwaarden zijn vervuld": "Not all conditions are met."
+  },
+  "reasons": {},
+  "missing": {
+    "A04": "Place of residence",
+    "woning.relatie": "Owned or rented home",
+    "woning.toestemmingVerhuurder": "Landlord’s permission",
+    "energie.rekeningOpEigenNaam": "Energy bill in own name",
+    "persoon.failliet": "Declared bankrupt",
+    "thuisbatterij.kosten": "Cost of the home battery"
+  },
+  "steps": [
+    {
+      "id": "recht",
+      "title": "Can you get the subsidy?",
+      "text": "The province checks whether your home is in Flevoland, whether you own it or rent with permission, whether the energy bill is in your name and whether you are not bankrupt."
+    },
+    {
+      "id": "bedrag",
+      "title": "How much?",
+      "text": {
+        "text": "You get 25% of the cost excluding VAT, at least €750 and at most €1,250. For you that is {hoogte}.",
+        "fallback": "You get 25% of the cost excluding VAT, at least €750 and at most €1,250."
+      }
+    },
+    {
+      "id": "budget",
+      "title": "Is there budget?",
+      "text": "There is a ceiling per year, separately for owners and tenants. The app does not know how much has already been granted and calculates as if there is budget."
+    }
+  ],
+  "scenarios": {},
+  "actions": {},
+  "rules": {
+    "rechtOpSubsidie": {
+      "description": "Right to the home battery subsidy",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "reden": {
+      "description": "Reason for the outcome",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "hoogteSubsidie": {
+      "description": "Achievable amount of the subsidy",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    }
+  },
+  "inputLabels": {
+    "A04": "Place of residence",
+    "woning.relatie": "Owned or rented home",
+    "woning.toestemmingVerhuurder": "Landlord’s permission",
+    "energie.rekeningOpEigenNaam": "Energy bill in own name",
+    "persoon.failliet": "Declared bankrupt",
+    "thuisbatterij.kosten": "Cost of the home battery"
+  },
+  "parameterLabels": {}
+}

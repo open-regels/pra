@@ -6,6 +6,7 @@ import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { fieldsIn, type ProfileFieldId } from '@/domain/mydata/catalogue';
 import { confirmIncomeList, sourceValue, type MyData } from '@/domain/mydata/mydata';
 import { formatEuro } from '@/features/mydata/format';
+import { useServiceFields } from '@/features/mydata/service-fields';
 import { useT } from '@/i18n';
 import { myData, useMyData } from '@/infra/mydata-store';
 import { Button, Gutter, Icon, ListGroup, ListRow, Notice, Screen, Text } from '@/ui';
@@ -17,6 +18,8 @@ const filled = (d: MyData, group: 'person' | 'address' | 'assessment') =>
 export default function MyDataOverview() {
   const { t, language } = useT();
   const d = useMyData();
+  const serviceFields = useServiceFields(language).fields;
+  const serviceFilled = serviceFields.filter((f) => (d.fields[f.id]?.value ?? null) !== null).length;
 
   const sectionValue = (group: 'person' | 'address' | 'assessment') => {
     const n = filled(d, group);
@@ -41,7 +44,16 @@ export default function MyDataOverview() {
         <ListGroup>
           <ListRow icon="id" label={t('mydata.sections.person')} value={sectionValue('person')} onPress={() => router.push('/mydata/person')} />
           <ListRow icon="map-2" label={t('mydata.sections.address')} value={sectionValue('address')} onPress={() => router.push('/mydata/address')} />
-          <ListRow icon="receipt-tax" label={t('mydata.sections.assessment')} value={sectionValue('assessment')} onPress={() => router.push('/mydata/assessment')} last />
+          <ListRow icon="receipt-tax" label={t('mydata.sections.assessment')} value={sectionValue('assessment')} onPress={() => router.push('/mydata/assessment')} last={serviceFields.length === 0} />
+          {serviceFields.length > 0 && (
+            <ListRow
+              icon="list-check"
+              label={t('mydata.sections.service')}
+              value={serviceFilled === 0 ? t('mydata.notFilled') : `${serviceFilled}/${serviceFields.length}`}
+              onPress={() => router.push('/mydata/regelingen')}
+              last
+            />
+          )}
         </ListGroup>
       </Gutter>
 

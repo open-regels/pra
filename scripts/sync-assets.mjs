@@ -23,6 +23,9 @@ const TABLER = [
   'school', 'coin', 'car', 'heart-handshake', 'briefcase', 'scale', 'receipt-tax', 'device-mobile',
   'id', 'code', 'circle', 'circle-check', 'pencil', 'plus', 'trash', 'building-bank', 'user-check',
   'map-2', 'cash', 'users', 'send', 'external-link', 'messages',
+  // Themes and life events (content/themes, content/life-events).
+  'stethoscope', 'coins', 'leaf', 'palette', 'shield', 'world', 'baby-carriage', 'heart', 'flag',
+  'home-move', 'old',
 ];
 const TABLER_FILLED = ['bookmark'];
 

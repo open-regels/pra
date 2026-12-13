@@ -14,6 +14,7 @@ import { StatusLine } from '@/features/regulations/RegulationCard';
 import { statusKey } from '@/features/regulations/status';
 import { findRegulation, runChecks, useRegulations } from '@/features/regulations/store';
 import { formatDate } from '@/features/mydata/format';
+import { useServiceFields } from '@/features/mydata/service-fields';
 import { useT } from '@/i18n';
 import { useMyData } from '@/infra/mydata-store';
 import { Button, Carousel, EmptyState, Gutter, Screen, Text, TextLink, tokens } from '@/ui';
@@ -89,7 +90,7 @@ export default function ResultScreen() {
         )}
       </Gutter>
 
-      {computed && (
+      {computed && Object.keys(e.scenarios).length > 0 && (
         <View style={{ gap: 12 }}>
           <Gutter>
             <Text variant="h3">{t('result.scenariosTitle')}</Text>
@@ -109,7 +110,7 @@ export default function ResultScreen() {
       )}
 
       <Gutter gap={24}>
-        {computed && (
+        {computed && e.steps.length > 0 && (
           <Section title={t('result.whyTitle')}>
             {e.steps.map((step, i) => (
               <View key={step.id} style={styles.step}>
@@ -170,12 +171,13 @@ export default function ResultScreen() {
 }
 
 function Missing({ result, doc, env }: { result: TestResult; doc: ExplanationDocument; env: RenderEnv }) {
-  const { t } = useT();
+  const { t, language } = useT();
+  const serviceFields = useServiceFields(language).fields.map((f) => f.id);
   return (
     <Section title={t('result.missingTitle')}>
       <Text variant="body">{t('result.missingIntro')}</Text>
       {result.missing.map((m) => {
-        const target = missingTarget(m);
+        const target = missingTarget(m, serviceFields);
         return (
           <View key={`${m.code}-${m.sourceId ?? ''}`} style={styles.missing}>
             <Text variant="body" style={{ flex: 1 }}>

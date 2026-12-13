@@ -1,0 +1,133 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/explanation.es",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 2,
+  "resultTitle": "Su subvención para batería doméstica",
+  "summary": {
+    "output": "rechtOpSubsidie",
+    "texts": {
+      "true": {
+        "text": "Probablemente puede recibir {hoogte} de subvención para su batería doméstica.",
+        "fallback": "Probablemente puede recibir una subvención para su batería doméstica."
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "wat",
+      "title": "¿Qué es la subvención?",
+      "body": "La provincia de Flevoland paga el 25 % del coste de una batería doméstica, sin IVA. Recibe como mínimo 750 € y como máximo 1.250 €. Si la batería cuesta menos de 3.000 €, el 25 % es menos de 750 € y no recibe subvención. La ayuda es para propietarios e inquilinos de Flevoland."
+    },
+    {
+      "id": "voorwaarden",
+      "title": "Condiciones principales",
+      "body": "La batería almacena de 5 a 20 kWh, tiene marcado CE y se instala en los 6 meses siguientes a la concesión. Tiene paneles solares o los ha comprado hace poco. Registra la batería en energieleveren.nl. ¿Vive de alquiler? Entonces necesita el permiso por escrito del arrendador."
+    },
+    {
+      "id": "budget",
+      "title": "Nuevas solicitudes en 2027",
+      "body": "Se ha alcanzado el número máximo de solicitudes para 2026. A principios de 2027 podrá volver a solicitarla, hasta el 1 de octubre de 2027 o hasta que se agote el presupuesto. Este cálculo muestra lo que puede recibir si queda presupuesto: la aplicación no sabe cuánto se ha concedido ya."
+    }
+  ],
+  "values": {
+    "hoogte": {
+      "output": "hoogteSubsidie",
+      "format": "euro"
+    }
+  },
+  "codes": {},
+  "status": {
+    "computed": {
+      "title": "Calculado",
+      "body": "Están todos los datos necesarios."
+    },
+    "indicative": {
+      "title": "Indicación",
+      "body": "El resultado no es seguro."
+    },
+    "missingData": {
+      "title": "Faltan datos",
+      "body": "Responda a unas preguntas y la aplicación lo calculará."
+    },
+    "notApplicable": {
+      "title": "No corresponde a su situación",
+      "body": "Según sus datos no puede recibir esta subvención."
+    },
+    "error": {
+      "title": "No ha funcionado",
+      "body": "El cálculo no ha funcionado. Inténtelo más tarde."
+    },
+    "rulesUnavailable": {
+      "title": "Reglas no disponibles",
+      "body": "No se han podido obtener las reglas de esta subvención. Inténtelo más tarde."
+    }
+  },
+  "scope": {
+    "Aanvrager heeft recht op subsidie": "Vive en Flevoland y es propietario de su vivienda.",
+    "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "Vive en Flevoland y alquila con permiso del arrendador.",
+    "Woning ligt niet in Flevoland": "La subvención es solo para viviendas en Flevoland.",
+    "Aanvrager is failliet": "Si ha sido declarado en quiebra, no puede recibir esta subvención.",
+    "Aanvrager is geen eigenaar of huurder": "La subvención es para propietarios e inquilinos de una vivienda.",
+    "Huurder heeft geen toestemming van eigenaar": "Como inquilino necesita el permiso por escrito del arrendador.",
+    "Aanvrager staat niet op de energierekening": "La factura de energía debe estar a su nombre.",
+    "Niet alle voorwaarden zijn vervuld": "No se cumplen todas las condiciones."
+  },
+  "reasons": {},
+  "missing": {
+    "A04": "Lugar de residencia",
+    "woning.relatie": "Vivienda en propiedad o alquiler",
+    "woning.toestemmingVerhuurder": "Permiso del arrendador",
+    "energie.rekeningOpEigenNaam": "Factura de energía a su nombre",
+    "persoon.failliet": "Declarado en quiebra",
+    "thuisbatterij.kosten": "Coste de la batería doméstica"
+  },
+  "steps": [
+    {
+      "id": "recht",
+      "title": "¿Puede recibir la subvención?",
+      "text": "La provincia comprueba si su vivienda está en Flevoland, si es propietario o inquilino con permiso, si la factura de energía está a su nombre y si no está en quiebra."
+    },
+    {
+      "id": "bedrag",
+      "title": "¿Cuánto?",
+      "text": {
+        "text": "Recibe el 25 % del coste sin IVA, como mínimo 750 € y como máximo 1.250 €. Para usted son {hoogte}.",
+        "fallback": "Recibe el 25 % del coste sin IVA, como mínimo 750 € y como máximo 1.250 €."
+      }
+    },
+    {
+      "id": "budget",
+      "title": "¿Queda presupuesto?",
+      "text": "Hay un tope por año, separado para propietarios e inquilinos. La aplicación no sabe cuánto se ha concedido ya y calcula como si quedara presupuesto."
+    }
+  ],
+  "scenarios": {},
+  "actions": {},
+  "rules": {
+    "rechtOpSubsidie": {
+      "description": "Derecho a la subvención para batería doméstica",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "reden": {
+      "description": "Motivo del resultado",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "hoogteSubsidie": {
+      "description": "Importe alcanzable de la subvención",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    }
+  },
+  "inputLabels": {
+    "A04": "Lugar de residencia",
+    "woning.relatie": "Vivienda en propiedad o alquiler",
+    "woning.toestemmingVerhuurder": "Permiso del arrendador",
+    "energie.rekeningOpEigenNaam": "Factura de energía a su nombre",
+    "persoon.failliet": "Declarado en quiebra",
+    "thuisbatterij.kosten": "Coste de la batería doméstica"
+  },
+  "parameterLabels": {}
+}

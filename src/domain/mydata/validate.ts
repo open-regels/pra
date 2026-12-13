@@ -2,7 +2,7 @@
 // (`mydata.errors.<code>`). Empty is allowed here: whether a value is needed is the
 // service's business (its binding and the DMN report missing data).
 
-import { fieldDef, type FieldId, type IncomeFieldId } from './catalogue';
+import { fieldDef, type FieldDef, type FieldId, type IncomeFieldId } from './catalogue';
 import type { Value } from './mydata';
 
 export type FieldError = 'date' | 'dateRange' | 'amount' | 'negative' | 'option' | 'postcode' | 'required';
@@ -17,9 +17,10 @@ export function isValidIsoDate(s: string): boolean {
   return date.getUTCFullYear() === y && date.getUTCMonth() === mo - 1 && date.getUTCDate() === d && y >= 1900 && y <= 2100;
 }
 
-export function validateField(id: FieldId, value: Value): FieldError | null {
+/** Checks a value against a catalogue field (by id) or any field definition. */
+export function validateField(field: FieldId | FieldDef, value: Value): FieldError | null {
   if (value === null || value === '') return null;
-  const def = fieldDef(id);
+  const def = typeof field === 'string' ? fieldDef(field) : field;
   switch (def.type) {
     case 'date':
       return typeof value === 'string' && isValidIsoDate(value) ? null : 'date';

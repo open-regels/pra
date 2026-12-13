@@ -25,6 +25,8 @@ export class PublishedContentServiceRegister extends DocumentRegister {
 
   protected urlOf({ kind, identifier, language }: DocRef): string {
     if (kind === 'catalog') return `${this.base}/services/index.${language}.json`;
+    if (kind === 'themes') return `${this.base}/themes/index.${language}.json`;
+    if (kind === 'lifeEvents') return `${this.base}/life-events/index.${language}.json`;
     if (kind === 'binding') return `${this.base}/services/${identifier}/binding.json`;
     return `${this.base}/services/${identifier}/${kind}.${language}.json`;
   }
@@ -52,6 +54,9 @@ export class CprmvServiceRegister extends DocumentRegister {
     const id = encodeURIComponent(identifier ?? '');
     const lang = `_language=${language}&format=pra-jsonld`;
     if (kind === 'catalog') return `${this.base}/services?${lang}`;
+    // Not in the proposal yet: where CPRMV would serve a publisher's themes and life events.
+    if (kind === 'themes') return `${this.base}/themes?${lang}`;
+    if (kind === 'lifeEvents') return `${this.base}/life-events?${lang}`;
     if (kind === 'service') return `${this.base}/services/${id}?${lang}`;
     if (kind === 'explanation') return `${this.base}/services/${id}/explanation?${lang}`;
     return `${this.base}/services/${id}/binding?format=pra-jsonld`;

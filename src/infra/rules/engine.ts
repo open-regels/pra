@@ -9,7 +9,7 @@ const now = () => (globalThis.performance?.now ? globalThis.performance.now() : 
 export class EdgeRuleEngine implements DecisionEngine {
   private parsed = new Map<string, DmnModel>();
 
-  evaluate(rules: LoadedRules, inputs: Record<string, unknown>): Evaluation {
+  evaluate(rules: LoadedRules, inputs: Record<string, unknown>, decisions?: string[]): Evaluation {
     const key = `${rules.publicationId}#${rules.xml.length}`;
     const t0 = now();
     let model = this.parsed.get(key);
@@ -20,13 +20,30 @@ export class EdgeRuleEngine implements DecisionEngine {
     }
     const t1 = now();
     // The engine may adjust what it is given; keep the caller's inputs untouched.
-    const result = model.evaluateDecision(rules.decisionKey, structuredClone(inputs) as never);
+    const run = (key: string) => model!.evaluateDecision(key, structuredClone(inputs) as never);
+    const failuresOf = (r: ReturnType<typeof run>) => r.failures.flatMap((f) => f.failures.map((x) => `${f.decision}: ${x.type} ${x.message}`));
+    let output: Record<string, unknown> | null;
+    const failures: string[] = [];
+    if (!decisions) {
+      const result = run(rules.decisionKey);
+      output = (result.singleEntry() as Record<string, unknown> | null) ?? null;
+      failures.push(...failuresOf(result));
+    } else {
+      // Several decisions: one output, by output name. A decision without a result leaves the
+      // whole output null, as a single decision without a result does.
+      output = {};
+      for (const key of decisions) {
+        const result = run(key);
+        failures.push(...failuresOf(result));
+        const entry = result.singleResult();
+        if (!entry) {
+          output = null;
+          break;
+        }
+        Object.assign(output, entry);
+      }
+    }
     const t2 = now();
-    return {
-      output: (result.singleEntry() as Record<string, unknown> | null) ?? null,
-      failures: result.failures.flatMap((f) => f.failures.map((x) => `${f.decision}: ${x.type} ${x.message}`)),
-      parseMs: t1 - t0,
-      evaluateMs: t2 - t1,
-    };
+    return { output, failures, parseMs: t1 - t0, evaluateMs: t2 - t1 };
   }
 }

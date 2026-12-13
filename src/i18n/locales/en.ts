@@ -29,6 +29,24 @@ const en: Translation = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'News and tips',
   },
+  catalogue: {
+    themesIntro: "Schemes by topic, following the government's topic list.",
+    lifeEventsIntro: 'A lot changes at important moments in your life. See what you need to arrange.',
+    lifeEventsIntro_formal: 'A lot changes at important moments in your life. See what you need to arrange.',
+    services: 'Schemes in the app',
+    serviceCount_one: '{{count}} scheme',
+    serviceCount_other: '{{count}} schemes',
+    noServices: 'There are no schemes in the app here yet.',
+    partOf: 'Part of: {{title}}',
+    narrower: 'Includes',
+    others: 'More life events',
+    othersIntro: 'These do not fall under a European life event.',
+    readMore: 'See the checklist on rijksoverheid.nl (in Dutch)',
+    euSource: 'Life event from the European list (CPSV-AP).',
+    loadError: 'This could not be loaded.',
+    notFound: 'This topic does not exist (any more).',
+    machineTranslated: 'Machine-translated from Dutch.',
+  },
   regulations: {
     title: 'My Regulations',
     emptyTitle: 'No regulations yet',
@@ -204,15 +222,19 @@ const en: Translation = {
       "person": "Personal details",
       "address": "Address",
       "income": "Income",
-      "assessment": "Tax assessment"
+      "assessment": "Tax assessment",
+      "service": "For schemes"
     },
     "sectionHints": {
       "person": "Date of birth, country of residence, partner and state pension",
       "address": "Street, postcode and town",
       "income_one": "{{count}} income source",
       "income_other": "{{count}} income sources",
-      "assessment": "Box 2, box 3, deductions and provisional assessment"
+      "assessment": "Box 2, box 3, deductions and provisional assessment",
+      "service": "Questions a scheme asks. If another scheme asks the same, it uses your answer too."
     },
+    "usedBy": "Used by: {{services}}",
+    "serviceFieldsEmpty": "No scheme asks for anything extra yet.",
     "notFilled": "Not filled in yet",
     "fields": {
       "D02": "Date of birth",
@@ -334,30 +356,6 @@ const en: Translation = {
     "fillAction": "Go to My data"
   },
   demo: {
-    themes: {
-      taxes: 'Taxes',
-      income: 'Work and income',
-      housing: 'Housing',
-      family: 'Family',
-      care: 'Care',
-      education: 'Education',
-      traffic: 'Transport',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'Retiring: what do I need to arrange?',
-        description:
-          'You receive a state pension and a pension. Check that the right tax is withheld, so you don’t have to pay back later.',
-      },
-      turning18: {
-        title: 'Turning 18: what do I need to arrange?',
-        description: 'You have just turned 18. There are a few important things you need to arrange.',
-      },
-      baby: {
-        title: 'Having a baby: what do I need to arrange?',
-        description: 'Registering the birth, applying for child benefit and arranging leave: here is what is involved.',
-      },
-    },
     news: [
       'Tax 2026: will you have to pay back?',
       'More than one benefit or pension? Watch the payroll tax credit',

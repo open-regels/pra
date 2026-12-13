@@ -1,0 +1,133 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/explanation.el",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "language": "el",
+  "reviewStatus": "machine-translated",
+  "readingTimeMinutes": 2,
+  "resultTitle": "Η επιδότησή σας για οικιακή μπαταρία",
+  "summary": {
+    "output": "rechtOpSubsidie",
+    "texts": {
+      "true": {
+        "text": "Πιθανότατα μπορείτε να λάβετε επιδότηση {hoogte} για την οικιακή σας μπαταρία.",
+        "fallback": "Πιθανότατα μπορείτε να λάβετε επιδότηση για την οικιακή σας μπαταρία."
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "wat",
+      "title": "Τι είναι η επιδότηση;",
+      "body": "Η επαρχία Φλέβολαντ καλύπτει το 25% του κόστους μιας οικιακής μπαταρίας, χωρίς ΦΠΑ. Λαμβάνετε τουλάχιστον 750 € και το πολύ 1.250 €. Αν η μπαταρία κοστίζει λιγότερο από 3.000 €, το 25% είναι κάτω από 750 € και δεν λαμβάνετε επιδότηση. Το πρόγραμμα απευθύνεται σε ιδιοκτήτες και ενοικιαστές στο Φλέβολαντ."
+    },
+    {
+      "id": "voorwaarden",
+      "title": "Βασικές προϋποθέσεις",
+      "body": "Η μπαταρία αποθηκεύει 5 έως 20 kWh, φέρει σήμανση CE και εγκαθίσταται εντός 6 μηνών από την έγκριση. Έχετε φωτοβολταϊκά ή τα αγοράσατε πρόσφατα. Καταχωρίζετε τη μπαταρία στο energieleveren.nl. Νοικιάζετε; Τότε χρειάζεστε γραπτή άδεια του εκμισθωτή."
+    },
+    {
+      "id": "budget",
+      "title": "Νέες αιτήσεις το 2027",
+      "body": "Ο μέγιστος αριθμός αιτήσεων για το 2026 έχει συμπληρωθεί. Από τις αρχές του 2027 μπορείτε να υποβάλετε ξανά αίτηση, έως την 1η Οκτωβρίου 2027 ή έως ότου εξαντληθεί ο προϋπολογισμός. Ο υπολογισμός δείχνει τι μπορείτε να λάβετε αν υπάρχει προϋπολογισμός: η εφαρμογή δεν γνωρίζει πόσα έχουν ήδη χορηγηθεί."
+    }
+  ],
+  "values": {
+    "hoogte": {
+      "output": "hoogteSubsidie",
+      "format": "euro"
+    }
+  },
+  "codes": {},
+  "status": {
+    "computed": {
+      "title": "Υπολογίστηκε",
+      "body": "Υπάρχουν όλα τα απαραίτητα στοιχεία."
+    },
+    "indicative": {
+      "title": "Ένδειξη",
+      "body": "Το αποτέλεσμα δεν είναι βέβαιο."
+    },
+    "missingData": {
+      "title": "Λείπουν στοιχεία",
+      "body": "Απαντήστε σε λίγες ερωτήσεις και η εφαρμογή θα κάνει τον υπολογισμό."
+    },
+    "notApplicable": {
+      "title": "Δεν αντιστοιχεί στην κατάστασή σας",
+      "body": "Σύμφωνα με τα στοιχεία σας δεν μπορείτε να λάβετε αυτή την επιδότηση."
+    },
+    "error": {
+      "title": "Απέτυχε",
+      "body": "Ο υπολογισμός απέτυχε. Δοκιμάστε ξανά αργότερα."
+    },
+    "rulesUnavailable": {
+      "title": "Οι κανόνες δεν είναι διαθέσιμοι",
+      "body": "Οι κανόνες αυτής της επιδότησης δεν ανακτήθηκαν. Δοκιμάστε ξανά αργότερα."
+    }
+  },
+  "scope": {
+    "Aanvrager heeft recht op subsidie": "Μένετε στο Φλέβολαντ και είστε ιδιοκτήτης της κατοικίας σας.",
+    "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "Μένετε στο Φλέβολαντ και νοικιάζετε με άδεια του εκμισθωτή.",
+    "Woning ligt niet in Flevoland": "Η επιδότηση αφορά μόνο κατοικίες στο Φλέβολαντ.",
+    "Aanvrager is failliet": "Όποιος έχει κηρυχθεί σε πτώχευση δεν μπορεί να λάβει αυτή την επιδότηση.",
+    "Aanvrager is geen eigenaar of huurder": "Η επιδότηση αφορά ιδιοκτήτες και ενοικιαστές κατοικίας.",
+    "Huurder heeft geen toestemming van eigenaar": "Ως ενοικιαστής χρειάζεστε γραπτή άδεια του εκμισθωτή.",
+    "Aanvrager staat niet op de energierekening": "Ο λογαριασμός ενέργειας πρέπει να είναι στο όνομά σας.",
+    "Niet alle voorwaarden zijn vervuld": "Δεν πληρούνται όλες οι προϋποθέσεις."
+  },
+  "reasons": {},
+  "missing": {
+    "A04": "Τόπος κατοικίας",
+    "woning.relatie": "Ιδιόκτητη ή ενοικιαζόμενη κατοικία",
+    "woning.toestemmingVerhuurder": "Άδεια του εκμισθωτή",
+    "energie.rekeningOpEigenNaam": "Λογαριασμός ενέργειας στο όνομά σας",
+    "persoon.failliet": "Κήρυξη σε πτώχευση",
+    "thuisbatterij.kosten": "Κόστος της οικιακής μπαταρίας"
+  },
+  "steps": [
+    {
+      "id": "recht",
+      "title": "Μπορείτε να λάβετε την επιδότηση;",
+      "text": "Η επαρχία ελέγχει αν η κατοικία σας βρίσκεται στο Φλέβολαντ, αν είστε ιδιοκτήτης ή ενοικιαστής με άδεια, αν ο λογαριασμός ενέργειας είναι στο όνομά σας και αν δεν έχετε πτωχεύσει."
+    },
+    {
+      "id": "bedrag",
+      "title": "Πόσο;",
+      "text": {
+        "text": "Λαμβάνετε το 25% του κόστους χωρίς ΦΠΑ, τουλάχιστον 750 € και το πολύ 1.250 €. Για εσάς αυτό είναι {hoogte}.",
+        "fallback": "Λαμβάνετε το 25% του κόστους χωρίς ΦΠΑ, τουλάχιστον 750 € και το πολύ 1.250 €."
+      }
+    },
+    {
+      "id": "budget",
+      "title": "Υπάρχει προϋπολογισμός;",
+      "text": "Υπάρχει ανώτατο όριο ανά έτος, χωριστά για ιδιοκτήτες και ενοικιαστές. Η εφαρμογή δεν γνωρίζει πόσα έχουν ήδη χορηγηθεί και υπολογίζει σαν να υπάρχει προϋπολογισμός."
+    }
+  ],
+  "scenarios": {},
+  "actions": {},
+  "rules": {
+    "rechtOpSubsidie": {
+      "description": "Δικαίωμα επιδότησης οικιακής μπαταρίας",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "reden": {
+      "description": "Αιτιολογία του αποτελέσματος",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    },
+    "hoogteSubsidie": {
+      "description": "Επιτεύξιμο ποσό της επιδότησης",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    }
+  },
+  "inputLabels": {
+    "A04": "Τόπος κατοικίας",
+    "woning.relatie": "Ιδιόκτητη ή ενοικιαζόμενη κατοικία",
+    "woning.toestemmingVerhuurder": "Άδεια του εκμισθωτή",
+    "energie.rekeningOpEigenNaam": "Λογαριασμός ενέργειας στο όνομά σας",
+    "persoon.failliet": "Κήρυξη σε πτώχευση",
+    "thuisbatterij.kosten": "Κόστος της οικιακής μπαταρίας"
+  },
+  "parameterLabels": {}
+}
