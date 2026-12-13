@@ -38,6 +38,7 @@ export default function RootLayout() {
           <Stack.Screen name="settings/security" />
           <Stack.Screen name="mydata/index" />
           <Stack.Screen name="mydata/regelingen" />
+          <Stack.Screen name="mydata/regeling/[id]" />
           <Stack.Screen name="mydata/[section]" />
           <Stack.Screen name="mydata/income/[id]" />
           <Stack.Screen name="mydata/demo" />

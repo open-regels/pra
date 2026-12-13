@@ -66,17 +66,18 @@ describe('regulation card status', () => {
 });
 
 describe('missing data leads to the right My Data screen', () => {
+  const page = { pathname: '/mydata/regeling/[id]', params: { id: 'pa', from: 'service' } };
   it.each([
-    [{ code: 'D02' }, { pathname: '/mydata/[section]', params: { section: 'person' } }],
-    [{ code: 'D22' }, { pathname: '/mydata/[section]', params: { section: 'assessment' } }],
+    [{ code: 'D02' }, page],
+    [{ code: 'D22' }, page],
     [{ code: 'D14', sourceId: 'b-7m2x' }, { pathname: '/mydata/income/[id]', params: { id: 'b-7m2x' } }],
     [{ code: 'D05' }, { pathname: '/mydata/income/[id]', params: { id: 'new' } }],
     [{ code: 'PEILDATUM' }, null],
-  ])('%j', (item, target) => expect(missingTarget(item)).toEqual(target));
+  ])('%j', (item, target) => expect(missingTarget(item, 'pa')).toEqual(target));
 
-  it('a field a service declares has its own screen', () => {
-    expect(missingTarget({ code: 'thuisbatterij.kosten' }, ['thuisbatterij.kosten'])).toBe('/mydata/regelingen');
-    expect(missingTarget({ code: 'thuisbatterij.kosten' })).toBeNull();
+  it('a field a service declares is on that service’s page too', () => {
+    expect(missingTarget({ code: 'thuisbatterij.kosten' }, 'accu', ['thuisbatterij.kosten'])).toEqual({ pathname: '/mydata/regeling/[id]', params: { id: 'accu', from: 'service' } });
+    expect(missingTarget({ code: 'thuisbatterij.kosten' }, 'accu')).toBeNull();
   });
 });
 

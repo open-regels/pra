@@ -79,6 +79,7 @@ const fr: Translation = {
     viewResult_formal: 'Voir le résultat',
   },
   regulation: {
+    "editData": "Vos données pour ce dispositif",
     checkTitle: 'Qu’est-ce que cela signifie pour toi ?',
     checkTitle_formal: 'Qu’est-ce que cela signifie pour vous ?',
     checkBody: 'La vérification utilise les données de Mes données. Tes données restent sur ton téléphone.',
@@ -222,19 +223,28 @@ const fr: Translation = {
       "person": "Données personnelles",
       "address": "Adresse",
       "income": "Revenus",
-      "assessment": "Avis d’imposition",
-      "service": "Pour les dispositifs"
+      "assessment": "Avis d’imposition"
     },
     "sectionHints": {
       "person": "Date de naissance, pays de résidence, partenaire et pension d’État",
       "address": "Rue, code postal et ville",
       "income_one": "{{count}} source de revenus",
       "income_other": "{{count}} sources de revenus",
-      "assessment": "Box 2, box 3, déductions et avis provisoire",
-      "service": "Questions posées par un dispositif. Si un autre dispositif pose la même question, il utilise aussi votre réponse."
+      "assessment": "Box 2, box 3, déductions et avis provisoire"
     },
-    "usedBy": "Utilisé par : {{services}}",
-    "serviceFieldsEmpty": "Aucun dispositif ne demande encore d’information supplémentaire.",
+    "perService": "Données par dispositif",
+    "perServiceHint": "Choisissez un dispositif pour voir les données qu’il utilise",
+    "perServiceIntro": "Choisissez un dispositif pour voir et compléter les données qu’il utilise. Si des dispositifs partagent une donnée, vous la modifiez une seule fois, et le changement s’applique à chaque dispositif qui l’utilise.",
+    "yourServices": "Vos dispositifs",
+    "otherServices": "Autres dispositifs",
+    "serviceDataTitle": "Données pour ce dispositif",
+    "serviceDataIntro": "{{service}} utilise ces données. Si vous modifiez une donnée utilisée aussi par d’autres dispositifs, ils sont recalculés eux aussi.",
+    "alsoUsedBy": "Utilisé aussi par : {{services}}",
+    "filledOf": "{{n}} sur {{total}} renseignés",
+    "saveAndBack": "Enregistrer et revenir au dispositif",
+    "viewResult": "Voir le résultat",
+    "noFields": "Ce dispositif n’utilise aucune donnée à renseigner ici.",
+    "groupService": "Pour ce dispositif uniquement",
     "notFilled": "Pas encore rempli",
     "fields": {
       "D02": "Date de naissance",

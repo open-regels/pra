@@ -64,7 +64,11 @@ export default function RegulationPage() {
         <ReviewNotice doc={explanation} dutch={dutch} onToggle={() => setDutch((d) => !d)} />
 
         {empty ? (
-          <AssistantBubble title={t('regulation.fillTitle')} linkLabel={t('regulation.fillAction')} onLink={() => router.push('/mydata')}>
+          <AssistantBubble
+            title={t('regulation.fillTitle')}
+            linkLabel={t('regulation.fillAction')}
+            onLink={() => router.push({ pathname: '/mydata/regeling/[id]', params: { id, from: 'service' } })}
+          >
             {t('regulation.fillBody')}
           </AssistantBubble>
         ) : (
@@ -77,6 +81,11 @@ export default function RegulationPage() {
           </AssistantBubble>
         )}
         {regulation && !empty && <StatusLine regulation={regulation} />}
+        <TextLink
+          label={t('regulation.editData')}
+          icon="user-circle"
+          onPress={() => router.push({ pathname: '/mydata/regeling/[id]', params: { id, from: 'service' } })}
+        />
 
         {e.sections.map((section) => (
           <Disclosure key={section.id} title={section.title}>

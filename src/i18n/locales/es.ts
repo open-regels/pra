@@ -79,6 +79,7 @@ const es: Translation = {
     viewResult_formal: 'Ver el resultado',
   },
   regulation: {
+    "editData": "Sus datos para esta ayuda",
     checkTitle: '¿Qué significa esto para ti?',
     checkTitle_formal: '¿Qué significa esto para usted?',
     checkBody: 'La comprobación usa los datos de Mis datos. Tus datos se quedan en tu teléfono.',
@@ -222,19 +223,28 @@ const es: Translation = {
       "person": "Datos personales",
       "address": "Dirección",
       "income": "Ingresos",
-      "assessment": "Liquidación de impuestos",
-      "service": "Para ayudas"
+      "assessment": "Liquidación de impuestos"
     },
     "sectionHints": {
       "person": "Fecha de nacimiento, país de residencia, pareja y pensión estatal",
       "address": "Calle, código postal y localidad",
       "income_one": "{{count}} fuente de ingresos",
       "income_other": "{{count}} fuentes de ingresos",
-      "assessment": "Box 2, box 3, deducciones y liquidación provisional",
-      "service": "Preguntas que hace una ayuda. Si otra ayuda pregunta lo mismo, también usa su respuesta."
+      "assessment": "Box 2, box 3, deducciones y liquidación provisional"
     },
-    "usedBy": "Lo usa: {{services}}",
-    "serviceFieldsEmpty": "Ninguna ayuda pide nada más por ahora.",
+    "perService": "Datos por ayuda",
+    "perServiceHint": "Elija una ayuda para ver qué datos usa",
+    "perServiceIntro": "Elija una ayuda para ver y completar los datos que usa. Si varias ayudas comparten un dato, lo cambia una sola vez, y el cambio se aplica a cada ayuda que lo usa.",
+    "yourServices": "Sus ayudas",
+    "otherServices": "Otras ayudas",
+    "serviceDataTitle": "Datos para esta ayuda",
+    "serviceDataIntro": "{{service}} usa estos datos. Si cambia un dato que también usan otras ayudas, también se vuelven a calcular.",
+    "alsoUsedBy": "También lo usa: {{services}}",
+    "filledOf": "{{n}} de {{total}} completados",
+    "saveAndBack": "Guardar y volver a la ayuda",
+    "viewResult": "Ver el resultado",
+    "noFields": "Esta ayuda no usa datos que se completen aquí.",
+    "groupService": "Solo para esta ayuda",
     "notFilled": "Aún sin rellenar",
     "fields": {
       "D02": "Fecha de nacimiento",

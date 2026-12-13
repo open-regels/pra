@@ -2,12 +2,13 @@
 // fields, a conversion from the place of residence to the province, and two decisions.
 import { describe, expect, it } from 'vitest';
 
+import paBinding from '../content/services/pa-prognose-inkomstenbelasting-2026/binding.json';
 import binding from '../content/services/subsidie-thuisbatterij-flevoland/binding.json';
 import { checkBinding } from '../src/domain/content/validate';
 import { Model, myDataContext } from '../src/domain/model';
 import { demoProfile } from '../src/domain/mydata/demo-profiles';
-import { emptyMyData, setField, type MyData, type Value } from '../src/domain/mydata/mydata';
-import { collectServiceFields } from '../src/domain/mydata/service-fields';
+import { emptyMyData, focusService, setField, type MyData, type Value } from '../src/domain/mydata/mydata';
+import { collectServiceFields, fieldsOfBinding, orderServices, ownFields, serviceData } from '../src/domain/mydata/service-fields';
 import { validateField } from '../src/domain/mydata/validate';
 import type { DecisionBinding } from '../src/domain/rules/binding';
 import { mapInputs } from '../src/domain/rules/mapper';
@@ -135,5 +136,49 @@ describe('fields services declare', () => {
     const [relatie] = collectServiceFields([decl('a', 'boolean')]);
     expect(validateField(relatie, 'EIGENAAR')).toBeNull();
     expect(validateField(relatie, 'KRAAKPAND')).toBe('option');
+  });
+});
+
+describe('My Data per service', () => {
+  const PA = paBinding as DecisionBinding;
+  const services = serviceData([
+    { service: { identifier: 'pa', title: 'Belastingprognose' }, binding: PA },
+    { service: { identifier: 'accu', title: 'Thuisbatterij' }, binding: BATTERY },
+  ]);
+  const [pa, accu] = services;
+
+  it('reads the fields a binding uses, and whether it reads the income list', () => {
+    expect(fieldsOfBinding(BATTERY)).toEqual({
+      fields: ['A04', 'woning.relatie', 'woning.toestemmingVerhuurder', 'energie.rekeningOpEigenNaam', 'persoon.failliet', 'thuisbatterij.kosten'],
+      usesIncome: false,
+    });
+    expect(fieldsOfBinding(PA).usesIncome).toBe(true);
+  });
+
+  it('the tax assessment belongs to the tax service, the battery’s questions to the battery', () => {
+    expect(ownFields(pa).map((f) => f.def.group)).toEqual(expect.arrayContaining(['assessment']));
+    expect(ownFields(pa).some((f) => f.def.group === 'service')).toBe(false);
+    expect(ownFields(accu).map((f) => f.def.id)).toEqual(['woning.relatie', 'woning.toestemmingVerhuurder', 'energie.rekeningOpEigenNaam', 'persoon.failliet', 'thuisbatterij.kosten']);
+    expect(pa.fields.some((f) => f.def.group === 'income')).toBe(false);
+  });
+
+  it('knows which services share a field', () => {
+    const shared = (s: typeof pa, id: string) => s.fields.find((f) => f.def.id === id)?.usedBy.map((x) => x.identifier);
+    expect(shared(accu, 'thuisbatterij.kosten')).toEqual(['accu']);
+    // The battery reads the place of residence; the tax service does not.
+    expect(shared(accu, 'A04')).toEqual(['accu']);
+  });
+
+  it('lists the services looked at first, then those with data, then the rest', () => {
+    const none = () => false;
+    expect(orderServices(services, [], none).map((s) => s.service.identifier)).toEqual(['pa', 'accu']);
+    expect(orderServices(services, ['accu'], none).map((s) => s.service.identifier)).toEqual(['accu', 'pa']);
+    expect(orderServices(services, [], (id) => id === 'thuisbatterij.kosten').map((s) => s.service.identifier)).toEqual(['accu', 'pa']);
+  });
+
+  it('remembers the services looked at, most recent first', () => {
+    const d = focusService(focusService(focusService(emptyMyData(), 'pa'), 'accu'), 'pa');
+    expect(d.focus).toEqual(['pa', 'accu']);
+    expect(focusService(d, 'pa')).toBe(d);
   });
 });

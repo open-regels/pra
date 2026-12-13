@@ -758,8 +758,7 @@ recorded in the service content.
   - `fields`: My Data fields the service declares (`woning.relatie`,
     `woning.toestemmingVerhuurder`, `energie.rekeningOpEigenNaam`, `persoon.failliet`,
     `thuisbatterij.kosten`). The service document gives their words. Services that declare
-    the same id share the answer. My Data shows them under "Voor regelingen", with the
-    services that use each field;
+    the same id share the answer;
   - `map` and `default` on a field leaf: a conversion table, here from the place of
     residence (A04) to the province, and from the owner/tenant code to the DMN's values;
   - `{ "system": "today" }` and `{ "constant": … }` leaves: today's date for the
@@ -770,6 +769,20 @@ recorded in the service content.
 - Bram lives at a fictional address in Almere. The demo profile records him as the owner
   (Kadaster), with the energy bill in his name and not bankrupt. The battery's cost is
   left empty, so the check asks for it.
+- **My Data per service** (decided by the user, 13 December 2026: one page of all extra
+  fields of all services would not scale to thousands of services):
+  - My Data keeps the general sections (person, address, income) and gets "Gegevens per
+    regeling": a list of services. Those the citizen looked at come first, most recent
+    first, then those with some of their own data filled in, then the rest.
+  - Each service has a data page (`/mydata/regeling/[id]`) with every field its binding
+    reads: the person and address fields it uses, its own fields (the tax assessment for
+    the tax prognosis, the declared fields for the home battery), and a link to the income
+    list when it reads that.
+  - A field other services read too says so ("Ook gebruikt door"). Changing it on one page
+    changes it for all, and they are checked again. That is meant: the citizen sees which
+    services a change affects.
+  - The service page and the result screen link to the service's data page. Missing data
+    links there too. Saving goes back to the service.
 - The DMN is a test fixture (`test/fixtures/flevoland/`), with tests for the conversions,
   the amounts and the not-applicable cases.
 

@@ -83,6 +83,7 @@ const nl = {
     viewResult_formal: 'Bekijk uitkomst',
   },
   regulation: {
+    "editData": "Uw gegevens voor deze regeling",
     checkTitle: 'Wat betekent dit voor jou?',
     checkTitle_formal: 'Wat betekent dit voor u?',
     checkBody: 'De check rekent met de gegevens in Mijn gegevens. Je gegevens blijven op je telefoon.',
@@ -227,19 +228,28 @@ const nl = {
       "person": "Persoonsgegevens",
       "address": "Adres",
       "income": "Inkomsten",
-      "assessment": "Belastingaanslag",
-      "service": "Voor regelingen"
+      "assessment": "Belastingaanslag"
     },
     "sectionHints": {
       "person": "Geboortedatum, woonland, partner en AOW",
       "address": "Straat, postcode en woonplaats",
       "income_one": "{{count}} inkomstenbron",
       "income_other": "{{count}} inkomstenbronnen",
-      "assessment": "Box 2, box 3, aftrekposten en voorlopige aanslag",
-      "service": "Vragen die een regeling stelt. Vraagt een andere regeling hetzelfde, dan gebruikt die uw antwoord ook."
+      "assessment": "Box 2, box 3, aftrekposten en voorlopige aanslag"
     },
-    "usedBy": "Gebruikt door: {{services}}",
-    "serviceFieldsEmpty": "Nog geen regeling vraagt iets extra.",
+    "perService": "Gegevens per regeling",
+    "perServiceHint": "Kies een regeling om te zien welke gegevens die gebruikt",
+    "perServiceIntro": "Kies een regeling om de gegevens te zien en aan te vullen die zij gebruikt. Delen regelingen een gegeven, dan past u het één keer aan. Dat werkt door in elke regeling die het gebruikt.",
+    "yourServices": "Uw regelingen",
+    "otherServices": "Andere regelingen",
+    "serviceDataTitle": "Gegevens voor deze regeling",
+    "serviceDataIntro": "Deze gegevens gebruikt {{service}}. Wijzigt u een gegeven dat ook andere regelingen gebruiken, dan rekenen die ook opnieuw.",
+    "alsoUsedBy": "Ook gebruikt door: {{services}}",
+    "filledOf": "{{n}} van {{total}} ingevuld",
+    "saveAndBack": "Opslaan en terug naar de regeling",
+    "viewResult": "Bekijk de uitkomst",
+    "noFields": "Deze regeling gebruikt geen gegevens die u hier invult.",
+    "groupService": "Alleen voor deze regeling",
     "notFilled": "Nog niet ingevuld",
     "fields": {
       "D02": "Geboortedatum",

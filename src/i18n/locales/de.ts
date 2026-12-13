@@ -79,6 +79,7 @@ const de: Translation = {
     viewResult_formal: 'Ergebnis ansehen',
   },
   regulation: {
+    "editData": "Ihre Daten für diese Leistung",
     checkTitle: 'Was bedeutet das für dich?',
     checkTitle_formal: 'Was bedeutet das für Sie?',
     checkBody: 'Die Prüfung rechnet mit den Daten in Meine Daten. Deine Daten bleiben auf deinem Telefon.',
@@ -222,19 +223,28 @@ const de: Translation = {
       "person": "Persönliche Daten",
       "address": "Adresse",
       "income": "Einkommen",
-      "assessment": "Steuerbescheid",
-      "service": "Für Leistungen"
+      "assessment": "Steuerbescheid"
     },
     "sectionHints": {
       "person": "Geburtsdatum, Wohnsitzland, Partner und staatliche Rente",
       "address": "Straße, Postleitzahl und Ort",
       "income_one": "{{count}} Einkommensquelle",
       "income_other": "{{count}} Einkommensquellen",
-      "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid",
-      "service": "Fragen, die eine Leistung stellt. Fragt eine andere Leistung dasselbe, nutzt sie Ihre Antwort auch."
+      "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid"
     },
-    "usedBy": "Verwendet von: {{services}}",
-    "serviceFieldsEmpty": "Noch keine Leistung fragt nach etwas Zusätzlichem.",
+    "perService": "Daten je Leistung",
+    "perServiceHint": "Wählen Sie eine Leistung, um zu sehen, welche Daten sie nutzt",
+    "perServiceIntro": "Wählen Sie eine Leistung, um die Daten zu sehen und zu ergänzen, die sie nutzt. Teilen sich Leistungen eine Angabe, ändern Sie sie einmal, und die Änderung gilt für jede Leistung, die sie nutzt.",
+    "yourServices": "Ihre Leistungen",
+    "otherServices": "Andere Leistungen",
+    "serviceDataTitle": "Daten für diese Leistung",
+    "serviceDataIntro": "{{service}} nutzt diese Daten. Ändern Sie eine Angabe, die auch andere Leistungen nutzen, werden diese ebenfalls neu berechnet.",
+    "alsoUsedBy": "Auch genutzt von: {{services}}",
+    "filledOf": "{{n}} von {{total}} ausgefüllt",
+    "saveAndBack": "Speichern und zurück zur Leistung",
+    "viewResult": "Ergebnis ansehen",
+    "noFields": "Diese Leistung nutzt keine Daten, die Sie hier ausfüllen.",
+    "groupService": "Nur für diese Leistung",
     "notFilled": "Noch nicht ausgefüllt",
     "fields": {
       "D02": "Geburtsdatum",

@@ -14,7 +14,7 @@ import { StatusLine } from '@/features/regulations/RegulationCard';
 import { statusKey } from '@/features/regulations/status';
 import { findRegulation, runChecks, useRegulations } from '@/features/regulations/store';
 import { formatDate } from '@/features/mydata/format';
-import { useServiceFields } from '@/features/mydata/service-fields';
+import { useServiceData } from '@/features/mydata/service-data';
 import { useT } from '@/i18n';
 import { useMyData } from '@/infra/mydata-store';
 import { Button, Carousel, EmptyState, Gutter, Screen, Text, TextLink, tokens } from '@/ui';
@@ -144,6 +144,11 @@ export default function ResultScreen() {
           </Section>
         )}
 
+        <TextLink
+          label={t('regulation.editData')}
+          icon="user-circle"
+          onPress={() => router.push({ pathname: '/mydata/regeling/[id]', params: { id, from: 'service' } })}
+        />
         {result.outcome && (
           <TextLink label={t('result.basis')} icon="scale" onPress={() => router.push({ pathname: '/regeling/[id]/onderbouwing', params: { id } })} />
         )}
@@ -172,12 +177,12 @@ export default function ResultScreen() {
 
 function Missing({ result, doc, env }: { result: TestResult; doc: ExplanationDocument; env: RenderEnv }) {
   const { t, language } = useT();
-  const serviceFields = useServiceFields(language).fields.map((f) => f.id);
+  const declared = useServiceData(language).services.flatMap((s) => s.fields.filter((f) => f.def.group === 'service').map((f) => f.def.id));
   return (
     <Section title={t('result.missingTitle')}>
       <Text variant="body">{t('result.missingIntro')}</Text>
       {result.missing.map((m) => {
-        const target = missingTarget(m, serviceFields);
+        const target = missingTarget(m, result.serviceId, declared);
         return (
           <View key={`${m.code}-${m.sourceId ?? ''}`} style={styles.missing}>
             <Text variant="body" style={{ flex: 1 }}>

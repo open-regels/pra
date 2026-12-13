@@ -36,6 +36,8 @@ export type MyData = {
    * registry extract. The rules use it as the reference date (peildatum).
    */
   asOf?: string;
+  /** The services whose data the citizen looked at, most recent first (the order of "per service"). */
+  focus?: string[];
   /** The app's own profile fields (ProfileFieldId) and the fields services declare. */
   fields: Partial<Record<string, FieldValue>>;
   incomeSources: IncomeSource[];
@@ -110,3 +112,9 @@ function newSourceId(d: MyData): string {
 }
 
 export const sourceValue = (s: IncomeSource, id: IncomeFieldId): Value => s.fields[id]?.value ?? null;
+
+/** Puts a service first in the "per service" list. */
+export function focusService(d: MyData, id: string): MyData {
+  if (d.focus?.[0] === id) return d;
+  return { ...d, focus: [id, ...(d.focus ?? []).filter((x) => x !== id)].slice(0, 20) };
+}

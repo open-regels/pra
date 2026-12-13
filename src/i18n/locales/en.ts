@@ -79,6 +79,7 @@ const en: Translation = {
     viewResult_formal: 'View outcome',
   },
   regulation: {
+    "editData": "Your data for this scheme",
     checkTitle: 'What does this mean for you?',
     checkTitle_formal: 'What does this mean for you?',
     checkBody: 'The check uses the data in My data. Your data stays on your phone.',
@@ -222,19 +223,28 @@ const en: Translation = {
       "person": "Personal details",
       "address": "Address",
       "income": "Income",
-      "assessment": "Tax assessment",
-      "service": "For schemes"
+      "assessment": "Tax assessment"
     },
     "sectionHints": {
       "person": "Date of birth, country of residence, partner and state pension",
       "address": "Street, postcode and town",
       "income_one": "{{count}} income source",
       "income_other": "{{count}} income sources",
-      "assessment": "Box 2, box 3, deductions and provisional assessment",
-      "service": "Questions a scheme asks. If another scheme asks the same, it uses your answer too."
+      "assessment": "Box 2, box 3, deductions and provisional assessment"
     },
-    "usedBy": "Used by: {{services}}",
-    "serviceFieldsEmpty": "No scheme asks for anything extra yet.",
+    "perService": "Data per scheme",
+    "perServiceHint": "Choose a scheme to see which data it uses",
+    "perServiceIntro": "Choose a scheme to see and complete the data it uses. If schemes share a piece of data, you change it once, and the change applies to every scheme that uses it.",
+    "yourServices": "Your schemes",
+    "otherServices": "Other schemes",
+    "serviceDataTitle": "Data for this scheme",
+    "serviceDataIntro": "{{service}} uses this data. If you change something other schemes also use, they are checked again too.",
+    "alsoUsedBy": "Also used by: {{services}}",
+    "filledOf": "{{n}} of {{total}} filled in",
+    "saveAndBack": "Save and go back to the scheme",
+    "viewResult": "View the outcome",
+    "noFields": "This scheme uses no data you fill in here.",
+    "groupService": "For this scheme only",
     "notFilled": "Not filled in yet",
     "fields": {
       "D02": "Date of birth",

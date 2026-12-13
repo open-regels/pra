@@ -1,4 +1,5 @@
-// Edit one My Data section: personal details, address or tax assessment.
+// Edit one general My Data section: personal details or address. The data of one service
+// (such as the tax assessment) is on that service's page, mydata/regeling/[id].
 import { router, useLocalSearchParams } from 'expo-router';
 import { View } from 'react-native';
 
@@ -10,7 +11,7 @@ import { useT } from '@/i18n';
 import { myData } from '@/infra/mydata-store';
 import { Button, Gutter, Screen, Text } from '@/ui';
 
-const SECTIONS = ['person', 'address', 'assessment'] as const;
+const SECTIONS = ['person', 'address'] as const;
 type Section = (typeof SECTIONS)[number];
 
 export default function SectionScreen() {
