@@ -626,9 +626,10 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
     (TestFlight and the Play internal track; build numbers kept by EAS, channel
     `production`). No `development` profile: local development uses `npx expo run:ios`.
   - **`docs/testing-guide.md`** in Dutch and English.
-- Still to do, once the accounts exist:
-  - `npx eas-cli login` and `npx eas-cli init` (Expo account), then `expo-updates` with
-    `npx eas-cli update:configure`, for the `preview` and `production` channels.
+  - **Expo project** `@bkaptijn/pra` (linked by `eas init`), and **EAS Update** with
+    `expo-updates`: runtime version from the app version, channels `preview` and
+    `production` from the build profiles.
+- Still to do:
   - The Apple Developer account (personal or ICTU, not decided): the App Store Connect app
     record for `nl.openregels.pra`, then `eas build --platform ios --profile production`
     and `eas submit`.
