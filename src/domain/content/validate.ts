@@ -71,6 +71,12 @@ export function checkExplanation(doc: unknown, language: string): string[] {
   c.str(doc, 'explains', 'explanation');
   const values: Obj = isObj(doc.values) ? doc.values : {};
   c.need(isObj(doc.values), 'values: object expected');
+  // A value with a code table shows its codes only with format 'code'; otherwise the raw code appears.
+  for (const [name, spec] of Object.entries(values))
+    if (isObj(spec) && spec.codes !== undefined) {
+      c.need(spec.format === 'code', `values.${name}: a code table needs format 'code'`);
+      c.need(isObj(doc.codes) && isObj((doc.codes as Obj)[spec.codes as string]), `values.${name}: unknown code table ${String(spec.codes)}`);
+    }
   c.need(isObj(doc.codes), 'codes: object expected');
 
   // Every template must be a text, and name only values the document defines: an unknown

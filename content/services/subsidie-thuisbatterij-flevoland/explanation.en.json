@@ -40,6 +40,7 @@
     },
     "reden": {
       "output": "reden",
+      "format": "code",
       "codes": "reden"
     }
   },
