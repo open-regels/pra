@@ -37,9 +37,24 @@
     "hoogte": {
       "output": "hoogteSubsidie",
       "format": "euro"
+    },
+    "reden": {
+      "output": "reden",
+      "codes": "reden"
     }
   },
-  "codes": {},
+  "codes": {
+    "reden": {
+      "Aanvrager heeft recht op subsidie": "Μένετε στο Φλέβολαντ και είστε ιδιοκτήτης της κατοικίας σας.",
+      "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "Μένετε στο Φλέβολαντ και νοικιάζετε με άδεια του εκμισθωτή.",
+      "Woning ligt niet in Flevoland": "Η επιδότηση αφορά μόνο κατοικίες στο Φλέβολαντ.",
+      "Aanvrager is failliet": "Όποιος έχει κηρυχθεί σε πτώχευση δεν μπορεί να λάβει αυτή την επιδότηση.",
+      "Aanvrager is geen eigenaar of huurder": "Η επιδότηση αφορά ιδιοκτήτες και ενοικιαστές κατοικίας.",
+      "Huurder heeft geen toestemming van eigenaar": "Ως ενοικιαστής χρειάζεστε γραπτή άδεια του εκμισθωτή.",
+      "Aanvrager staat niet op de energierekening": "Ο λογαριασμός ενέργειας πρέπει να είναι στο όνομά σας.",
+      "Niet alle voorwaarden zijn vervuld": "Δεν πληρούνται όλες οι προϋποθέσεις."
+    }
+  },
   "status": {
     "computed": {
       "title": "Υπολογίστηκε",
@@ -108,17 +123,68 @@
   "scenarios": {},
   "actions": {},
   "rules": {
-    "rechtOpSubsidie": {
-      "description": "Δικαίωμα επιδότησης οικιακής μπαταρίας",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "RechtOpSubsidieThuisbatterij": {
+      "description": "Μπορείτε να λάβετε την επιδότηση; Μένετε σε κατοικία στο Φλέβολαντ, ως ιδιοκτήτης ή ως ενοικιαστής με άδεια του ιδιοκτήτη. Ο λογαριασμός ενέργειας είναι στο όνομά σας. Δεν έχετε πτωχεύσει και δεν σας αφορά ρύθμιση οφειλών.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 1, 2, 3, 8 en 10; Algemene Subsidieverordening Flevoland 2023, art. 12",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 1 Begripsbepalingen",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_1."
+        },
+        {
+          "title": "Artikel 2 Doel van de nadere regels",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_2."
+        },
+        {
+          "title": "Artikel 3 Aanvraag",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_3."
+        },
+        {
+          "title": "Artikel 8 Bij de subsidieaanvraag in te dienen gegevens",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_8."
+        },
+        {
+          "title": "Artikel 10 Subsidiecriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_10."
+        },
+        {
+          "title": "ASF 2023, artikel 12 Algemene weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884/1#hoofdstuk_1._artikel_12."
+        }
+      ],
+      "outcome": "Αποτέλεσμα: {reden}"
     },
-    "reden": {
-      "description": "Αιτιολογία του αποτελέσματος",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "BehaalbareHoogteSubsidie": {
+      "description": "Πόσο; 25% του κόστους χωρίς ΦΠΑ, έως 1.250 € το πολύ. Μόνο αν το κόστος χωρίς ΦΠΑ είναι τουλάχιστον 3.000 €.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 5 en 11",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 5 Hoogte van de subsidie",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_5."
+        },
+        {
+          "title": "Artikel 11 Niet-subsidiabele kosten",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_11."
+        }
+      ],
+      "outcome": "Μπορείτε να λάβετε {hoogte}."
     },
-    "hoogteSubsidie": {
-      "description": "Επιτεύξιμο ποσό της επιδότησης",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "BerekenBeschikbaarSubsidiePlafond": {
+      "description": "Υπάρχει ακόμη προϋπολογισμός; Κάθε χρόνο διατίθενται 875.000 €, αρχικά σε ίσα μέρη για ιδιοκτήτες και ενοικιαστές. Όταν εξαντληθεί το ανώτατο όριο, οι αιτήσεις απορρίπτονται. Η εφαρμογή δεν γνωρίζει πόσα έχουν ήδη χορηγηθεί και υπολογίζει σαν να υπάρχει προϋπολογισμός.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 6 en 9",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 6 Subsidieplafond en verdeelcriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_6."
+        },
+        {
+          "title": "Artikel 9 Weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_9."
+        }
+      ]
     }
   },
   "inputLabels": {

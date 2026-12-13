@@ -110,6 +110,9 @@ export function checkExplanation(doc: unknown, language: string): string[] {
   table('rules', (v, at) => {
     if (!c.need(isObj(v) && isStr(v.description) && typeof v.legalBasis === 'string', `${at}: description and legalBasis expected`)) return;
     if ((v as Obj).outcome !== undefined) template((v as Obj).outcome, `${at}.outcome`);
+    const articles = (v as Obj).articles;
+    if (articles !== undefined && c.need(Array.isArray(articles), `${at}.articles: list expected`))
+      (articles as unknown[]).forEach((a, i) => c.need(isObj(a) && isStr(a.title) && isStr(a.uri), `${at}.articles[${i}]: title and uri expected`));
   });
   table('inputLabels', (v, at) => c.need(isStr(v), `${at}: text expected`));
   table('parameterLabels', (v, at) => c.need(isStr(v), `${at}: text expected`));

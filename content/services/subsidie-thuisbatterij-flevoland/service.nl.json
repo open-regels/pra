@@ -42,8 +42,14 @@
   ],
   "legalResources": [
     {
-      "title": "Nadere regels Subsidie Thuisbatterij (Provincie Flevoland)",
-      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/1"
+      "title": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland",
+      "identifier": "CVDR750157",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157"
+    },
+    {
+      "title": "Algemene Subsidieverordening Flevoland 2023",
+      "identifier": "CVDR698884",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884"
     }
   ],
   "fields": {

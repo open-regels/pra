@@ -783,6 +783,29 @@ recorded in the service content.
     services a change affects.
   - The service page and the result screen link to the service's data page. Missing data
     links there too. Saving goes back to the service.
+- **Legal references** (13 December 2026): a law reference is a BWB or CVDR id, so
+  regulations of provinces and municipalities link the same way national law does. A rule
+  in an explanation can list the articles it applies (`articles`); the Onderbouwing links
+  each. The home battery cites the Nadere regels Subsidie Thuisbatterij (CVDR750157,
+  version 2, in force since 1 October 2026) and article 12 of the Algemene
+  Subsidieverordening Flevoland 2023 (CVDR698884), which has the bankruptcy ground.
+- **For the CPRMV work** (found while doing the above, 13 December 2026):
+  - `/mcp` answers 307 with `Location: http://…/mcp/`, a downgrade to plain HTTP; `/mcp/`
+    works.
+  - `/raw` serves the CVDR XML as `application/octet-stream`, and a missing version
+    (`CVDR750157_3`) as an HTTP 200 JSON error.
+  - `/rules` for `CVDR750157_2`: `providedBy` is an OWMS literal (`Provincie: Flevoland`)
+    rather than a TOOI URI; `isOutputOf` names a service
+    `tooi/id/upl/cvdr/CVDR750157_2`, which is not a UPL entry; part ids carry spaces
+    (`"lid  1. "`).
+  - The CVDR metadata has the links a reader needs: `dcterms:isFormatOf` (the publication
+    in the Provinciaal Blad, `prb-2026-10902`) and `dcterms:source` (the legal basis, ASF
+    article 4). The CPRMV output could carry them.
+  - The DMN (version 26): the description of the 2027 ceiling says owners and tenants
+    have separate ceilings until 30 September 2027; article 6, third paragraph, says until
+    30 June 2027. Article 5 of version 2 sets a minimum cost of € 3,000 instead of a
+    minimum amount of € 750; the effect is the same. The DMN has no KnowledgeSource
+    elements, so the legal references live in the explanation for now.
 - The DMN is a test fixture (`test/fixtures/flevoland/`), with tests for the conversions,
   the amounts and the not-applicable cases.
 

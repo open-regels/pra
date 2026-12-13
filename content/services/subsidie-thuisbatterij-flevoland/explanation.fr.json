@@ -37,9 +37,24 @@
     "hoogte": {
       "output": "hoogteSubsidie",
       "format": "euro"
+    },
+    "reden": {
+      "output": "reden",
+      "codes": "reden"
     }
   },
-  "codes": {},
+  "codes": {
+    "reden": {
+      "Aanvrager heeft recht op subsidie": "Vous habitez dans le Flevoland et êtes propriétaire de votre logement.",
+      "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "Vous habitez dans le Flevoland et êtes locataire avec l’autorisation du bailleur.",
+      "Woning ligt niet in Flevoland": "La subvention concerne uniquement les logements du Flevoland.",
+      "Aanvrager is failliet": "En cas de faillite, vous ne pouvez pas obtenir cette subvention.",
+      "Aanvrager is geen eigenaar of huurder": "La subvention s’adresse aux propriétaires et aux locataires d’un logement.",
+      "Huurder heeft geen toestemming van eigenaar": "En tant que locataire, il vous faut l’autorisation écrite du bailleur.",
+      "Aanvrager staat niet op de energierekening": "La facture d’énergie doit être à votre nom.",
+      "Niet alle voorwaarden zijn vervuld": "Toutes les conditions ne sont pas remplies."
+    }
+  },
   "status": {
     "computed": {
       "title": "Calculé",
@@ -108,17 +123,68 @@
   "scenarios": {},
   "actions": {},
   "rules": {
-    "rechtOpSubsidie": {
-      "description": "Droit à la subvention pour batterie domestique",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "RechtOpSubsidieThuisbatterij": {
+      "description": "Pouvez-vous obtenir la subvention ? Vous habitez un logement dans le Flevoland, comme propriétaire ou comme locataire avec l’autorisation du propriétaire. La facture d’énergie est à votre nom. Vous n’êtes pas en faillite et aucun rééchelonnement de dettes ne s’applique à vous.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 1, 2, 3, 8 en 10; Algemene Subsidieverordening Flevoland 2023, art. 12",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 1 Begripsbepalingen",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_1."
+        },
+        {
+          "title": "Artikel 2 Doel van de nadere regels",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_2."
+        },
+        {
+          "title": "Artikel 3 Aanvraag",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_3."
+        },
+        {
+          "title": "Artikel 8 Bij de subsidieaanvraag in te dienen gegevens",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_8."
+        },
+        {
+          "title": "Artikel 10 Subsidiecriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_10."
+        },
+        {
+          "title": "ASF 2023, artikel 12 Algemene weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884/1#hoofdstuk_1._artikel_12."
+        }
+      ],
+      "outcome": "Résultat : {reden}"
     },
-    "reden": {
-      "description": "Motif du résultat",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "BehaalbareHoogteSubsidie": {
+      "description": "Combien ? 25 % du coût hors TVA, jusqu’à 1 250 € au plus. Uniquement si le coût hors TVA atteint au moins 3 000 €.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 5 en 11",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 5 Hoogte van de subsidie",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_5."
+        },
+        {
+          "title": "Artikel 11 Niet-subsidiabele kosten",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_11."
+        }
+      ],
+      "outcome": "Vous pouvez obtenir {hoogte}."
     },
-    "hoogteSubsidie": {
-      "description": "Montant atteignable de la subvention",
-      "legalBasis": "Nadere regels Subsidie Thuisbatterij, Provincie Flevoland"
+    "BerekenBeschikbaarSubsidiePlafond": {
+      "description": "Reste-t-il du budget ? Chaque année, 875 000 € sont disponibles, d’abord à parts égales pour les propriétaires et les locataires. Une fois le plafond atteint, les demandes sont refusées. L’application ne sait pas combien a déjà été accordé et calcule comme s’il restait du budget.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 6 en 9",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 6 Subsidieplafond en verdeelcriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_6."
+        },
+        {
+          "title": "Artikel 9 Weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_9."
+        }
+      ]
     }
   },
   "inputLabels": {

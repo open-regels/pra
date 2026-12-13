@@ -41,7 +41,6 @@
     "opens": { "@id": "schema:opens", "@language": null },
     "closes": { "@id": "schema:closes", "@language": null },
     "legalResources": { "@id": "cv:hasLegalResource", "@container": "@set" },
-    "bwb": { "@id": "pra:bwbId", "@language": null },
 
     "explains": { "@id": "cprmv:explains", "@type": "@id" },
     "readingTimeMinutes": { "@id": "pra:readingTimeMinutes", "@type": "xsd:integer" },
@@ -62,7 +61,8 @@
     "href": { "@id": "schema:url", "@type": "@id" },
     "rules": { "@id": "pra:ruleText", "@container": "@index" },
     "legalBasis": "pra:legalBasisText",
-    "legalResource": { "@id": "pra:bwbId", "@language": null },
+    "legalResource": { "@id": "pra:legalResourceId", "@language": null },
+    "articles": { "@id": "pra:article", "@container": "@set" },
     "outcome": "pra:outcomeText",
     "inputLabels": { "@id": "pra:inputLabel", "@container": "@index" },
     "parameterLabels": { "@id": "pra:parameterLabel", "@container": "@index" },

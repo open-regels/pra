@@ -50,7 +50,15 @@ export type ContactPoint = {
   description?: string;
 };
 
-export type LegalResource = { title: string; bwb?: string; uri: string };
+/**
+ * A law or regulation. `identifier`: its id in the official collection: a BWB id (national
+ * law, wetten.overheid.nl) or a CVDR id (provinces, municipalities and water boards,
+ * lokaleregelgeving.overheid.nl). The CPRMV API takes both.
+ */
+export type LegalResource = { title: string; identifier?: string; uri: string };
+
+/** A link to one article of a law or regulation. */
+export type ArticleLink = { title: string; uri: string };
 
 /** The words for a field a service declares in its binding (DeclaredField). */
 export type FieldLabels = { label: string; hint?: string; options?: Record<string, string> };
@@ -92,8 +100,10 @@ export type ActionText = { title: string; text: TemplateLike; linkText?: string;
 export type RuleText = {
   description: string;
   legalBasis: string;
-  /** BWB id of the law, for a link to wetten.overheid.nl. */
+  /** The `identifier` of one of the service's legal resources (a BWB or CVDR id). */
   legalResource?: string;
+  /** The articles this rule applies, linked; without them the link goes to the whole law. */
+  articles?: ArticleLink[];
   outcome?: TemplateLike;
 };
 

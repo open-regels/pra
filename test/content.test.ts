@@ -66,6 +66,24 @@ describe('published content', () => {
       }
   });
 
+  it('every rule’s law is one of its service’s laws, and its article links go to that law', () => {
+    const explanations = Object.entries(FILES).filter(([p]) => /^services\/[^/]+\/explanation\.\w+\.json$/.test(p));
+    expect(explanations.length).toBeGreaterThan(6);
+    for (const [path, doc] of explanations) {
+      const service = FILES[path.replace('explanation.', 'service.')] as ServiceDocument;
+      const laws = new Map(service.legalResources.map((r) => [r.identifier, r]));
+      for (const [code, rule] of Object.entries((doc as ExplanationDocument).rules)) {
+        if (!rule.legalResource) continue;
+        const law = laws.get(rule.legalResource);
+        expect(law, `${path} ${code}`).toBeDefined();
+        for (const a of rule.articles ?? []) {
+          const otherLaw = [...laws.values()].find((l) => a.uri.startsWith(l.uri));
+          expect(otherLaw, `${path} ${code}: ${a.uri}`).toBeDefined();
+        }
+      }
+    }
+  });
+
   it('a life event whose broader one is missing is refused', () => {
     const d = structuredClone(doc<LifeEventScheme>('life-events/index.nl.json'));
     d.concepts = d.concepts.filter((c) => c.identifier !== 'ret');
@@ -81,7 +99,7 @@ describe('published content', () => {
 
   // The translation has the same shape: same keys, list lengths and placeholders, and the
   // same values wherever the text is not for reading (codes, links, telephone numbers).
-  const VERBATIM = new Set(['@context', 'type', 'identifier', 'explains', 'href', 'uri', 'contactPage', 'bwb', 'legalResource', 'telephone', 'telephoneAbroad', 'opens', 'closes', 'validFrom', 'validUntil', 'decisionKey', 'values', 'thematicAreas', 'lifeEvents']);
+  const VERBATIM = new Set(['@context', 'type', 'identifier', 'explains', 'href', 'uri', 'contactPage', 'legalResource', 'telephone', 'telephoneAbroad', 'opens', 'closes', 'validFrom', 'validUntil', 'decisionKey', 'values', 'thematicAreas', 'lifeEvents']);
   const compare = (nl: unknown, tr: unknown, path: string, out: string[]) => {
     if (Array.isArray(nl)) {
       if (!Array.isArray(tr) || tr.length !== nl.length) return void out.push(`${path}: list length`);
