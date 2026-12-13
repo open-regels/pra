@@ -1,0 +1,79 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "type": "cpsv:PublicService",
+  "identifier": "subsidie-thuisbatterij-flevoland",
+  "title": "Subvention pour batterie domestique, Flevoland",
+  "description": "Vous habitez dans le Flevoland et avez des panneaux solaires ? La province rembourse 25 % du coût d’une batterie domestique, avec un minimum de 750 € et un maximum de 1 250 €. Le budget 2026 est épuisé ; vous pourrez à nouveau faire une demande début 2027.",
+  "competentAuthority": {
+    "name": "Provincie Flevoland"
+  },
+  "publisher": {
+    "name": "Open Regels (demonstratie)"
+  },
+  "validFrom": "2026-01-12",
+  "validUntil": "2027-10-02",
+  "thematicAreas": [
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+  ],
+  "lifeEvents": [],
+  "output": {
+    "type": "cprmv:DecisionModel",
+    "decisionKey": "RechtOpSubsidieThuisbatterij"
+  },
+  "language": "fr",
+  "reviewStatus": "machine-translated",
+  "contactPoints": [
+    {
+      "name": "Province du Flevoland",
+      "telephone": "0320-265265",
+      "telephoneAbroad": "+31 320 265 265",
+      "openingHours": [
+        {
+          "days": "Du lundi au vendredi",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "contactPage": "https://www.flevoland.nl/contact",
+      "description": "Pour toute question sur la subvention et votre demande."
+    }
+  ],
+  "legalResources": [
+    {
+      "title": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland",
+      "identifier": "CVDR750157",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157"
+    },
+    {
+      "title": "Algemene Subsidieverordening Flevoland 2023",
+      "identifier": "CVDR698884",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884"
+    }
+  ],
+  "fields": {
+    "woning.relatie": {
+      "label": "Êtes-vous propriétaire ou locataire de votre logement ?",
+      "options": {
+        "EIGENAAR": "Propriétaire",
+        "HUURDER": "Locataire",
+        "ANDERS": "Autre, par exemple hébergé"
+      }
+    },
+    "woning.toestemmingVerhuurder": {
+      "label": "Avez-vous l’autorisation écrite de votre bailleur ?",
+      "hint": "Seulement si vous êtes locataire."
+    },
+    "energie.rekeningOpEigenNaam": {
+      "label": "La facture d’énergie est-elle à votre nom ?"
+    },
+    "persoon.failliet": {
+      "label": "Avez-vous été déclaré en faillite ?"
+    },
+    "thuisbatterij.kosten": {
+      "label": "Combien coûte la batterie domestique, hors TVA ?",
+      "hint": "Le montant figurant sur le devis ou la facture."
+    }
+  }
+}

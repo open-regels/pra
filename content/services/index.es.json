@@ -20,15 +20,39 @@
       "validFrom": "2026-01-01",
       "validUntil": "2028-01-01",
       "thematicAreas": [
-        "Impuestos",
-        "Pensión"
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
       ],
       "lifeEvents": [
-        "Jubilarse"
+        "https://open-regels.github.io/pra/content/life-events/met-pensioen"
       ],
       "output": {
         "type": "cprmv:DecisionModel",
         "decisionKey": "pa_prognose_2026"
+      }
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+      "type": "cpsv:PublicService",
+      "identifier": "subsidie-thuisbatterij-flevoland",
+      "title": "Subvención para batería doméstica, Flevoland",
+      "description": "¿Vive en Flevoland y tiene paneles solares? La provincia paga el 25 % del coste de una batería doméstica, con un mínimo de 750 € y un máximo de 1.250 €. El presupuesto de 2026 se ha agotado; podrá volver a solicitarla a principios de 2027.",
+      "competentAuthority": {
+        "name": "Provincie Flevoland"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-12",
+      "validUntil": "2027-10-02",
+      "thematicAreas": [
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      ],
+      "lifeEvents": [],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "RechtOpSubsidieThuisbatterij"
       }
     }
   ]

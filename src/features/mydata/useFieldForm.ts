@@ -34,7 +34,7 @@ export function useFieldForm(defs: FieldDef[], initial: (id: string) => Value) {
         continue;
       }
       values[def.id] = v;
-      errs[def.id] = validateField(def.id as never, v);
+      errs[def.id] = validateField(def, v);
     }
     for (const [id, e] of Object.entries(extra?.(values) ?? {})) if (e && !errs[id]) errs[id] = e;
     setErrors(errs);

@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import type { FieldLabels } from '@/domain/content/types';
 import type { FieldDef } from '@/domain/mydata/catalogue';
 import type { FieldValue } from '@/domain/mydata/mydata';
 import type { FieldError } from '@/domain/mydata/validate';
@@ -9,24 +10,34 @@ import { role } from '@/ui/tokens';
 
 import type { Draft } from './format';
 
-/** One My Data field: label, input by type, hint, error, and where the stored value came from. */
+/**
+ * One My Data field: label, input by type, hint, error, and where the stored value came from.
+ * The app's own fields take their words from the i18n catalogue; a field a service declares
+ * brings them (`labels`) from the service's content.
+ */
 export function FieldInput({
   def,
   draft,
   onChange,
   error,
   stored,
+  labels,
+  footer,
 }: {
   def: FieldDef;
   draft: Draft;
   onChange: (d: Draft) => void;
   error?: FieldError | null;
   stored?: FieldValue;
+  labels?: FieldLabels | null;
+  /** Extra line under the field (which services use it). */
+  footer?: string;
 }) {
   const { t } = useT();
-  const label = t(`mydata.fields.${def.id}`);
+  const label = labels ? labels.label : t(`mydata.fields.${def.id}`);
   const hintKey = `mydata.hints.${def.id}`;
-  const hint = i18n.exists(hintKey) ? t(hintKey) : null;
+  const hint = labels ? (labels.hint ?? null) : i18n.exists(hintKey) ? t(hintKey) : null;
+  const optionLabel = (o: string) => (labels ? (labels.options?.[o] ?? o) : t(`mydata.codes.${def.id}.${o}`));
 
   let input;
   if (def.type === 'boolean') {
@@ -47,7 +58,7 @@ export function FieldInput({
         label={label}
         value={typeof draft === 'string' ? draft : ''}
         onChange={(v) => onChange(v)}
-        options={(def.options ?? []).map((o) => ({ value: o, label: t(`mydata.codes.${def.id}.${o}`) }))}
+        options={(def.options ?? []).map((o) => ({ value: o, label: optionLabel(o) }))}
       />
     );
   } else {
@@ -81,6 +92,11 @@ export function FieldInput({
             {t(`mydata.errors.${error}`)}
           </Text>
         </View>
+      )}
+      {footer && (
+        <Text variant="small" color={role.textSubtle}>
+          {footer}
+        </Text>
       )}
       {stored && <ProvenanceTag value={stored} />}
     </View>

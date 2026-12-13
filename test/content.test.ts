@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 
 import { CONTENT_LANGUAGES, ContentUnavailableError, contentLanguage } from '../src/domain/content/register';
 import { fill, formatEuro, joinList, placeholders, render, type RenderEnv } from '../src/domain/content/render';
-import type { ExplanationDocument, ServiceCatalog, ServiceDocument } from '../src/domain/content/types';
-import { checkBinding, checkCatalog, checkExplanation, checkService } from '../src/domain/content/validate';
+import type { ExplanationDocument, LifeEventScheme, ServiceCatalog, ServiceDocument, ThemeScheme } from '../src/domain/content/types';
+import { checkBinding, checkCatalog, checkExplanation, checkLifeEvents, checkService, checkThemes } from '../src/domain/content/validate';
 import { demoProfile } from '../src/domain/mydata/demo-profiles';
 import { sourceValue } from '../src/domain/mydata/mydata';
 import { ModelSearchEngine, myDataContext } from '../src/domain/model';
@@ -17,7 +17,7 @@ import { dmnXml } from './helpers/trace';
 
 // Every published document, keyed as the seed keys them (path under content/).
 const FILES = Object.fromEntries(
-  Object.entries(import.meta.glob('../content/services/**/*.json', { eager: true, import: 'default' })).map(([p, d]) => [p.replace('../content/', ''), d]),
+  Object.entries(import.meta.glob('../content/**/*.json', { eager: true, import: 'default' })).map(([p, d]) => [p.replace('../content/', ''), d]),
 );
 const SERVICE = 'pa-prognose-inkomstenbelasting-2026';
 const doc = <T,>(path: string) => FILES[path] as T;
@@ -39,6 +39,57 @@ describe('published content', () => {
     }
   });
 
+  it.each(CONTENT_LANGUAGES)('%s: themes and life events are published and pass their checks', (lang) => {
+    expect(checkThemes(doc(`themes/index.${lang}.json`), lang)).toEqual([]);
+    expect(checkLifeEvents(doc(`life-events/index.${lang}.json`), lang)).toEqual([]);
+  });
+
+  it('themes and life events: the same concepts in every language, 16 TOP themes and 13 EU life events', () => {
+    const ids = (d: { concepts: { id: string }[] }) => d.concepts.map((c) => c.id);
+    const themes = doc<ThemeScheme>('themes/index.nl.json');
+    const events = doc<LifeEventScheme>('life-events/index.nl.json');
+    expect(themes.concepts).toHaveLength(16);
+    expect(events.concepts.filter((e) => e.id.startsWith('http://data.europa.eu/ox8/life-event/'))).toHaveLength(13);
+    for (const lang of CONTENT_LANGUAGES) {
+      expect(ids(doc<ThemeScheme>(`themes/index.${lang}.json`))).toEqual(ids(themes));
+      expect(ids(doc<LifeEventScheme>(`life-events/index.${lang}.json`))).toEqual(ids(events));
+    }
+  });
+
+  it('a service links only to published themes and life events', () => {
+    const themes = new Set(doc<ThemeScheme>('themes/index.nl.json').concepts.map((c) => c.id));
+    const events = new Set(doc<LifeEventScheme>('life-events/index.nl.json').concepts.map((c) => c.id));
+    for (const lang of CONTENT_LANGUAGES)
+      for (const s of doc<ServiceCatalog>(`services/index.${lang}.json`).services) {
+        for (const t of s.thematicAreas) expect(themes, `${s.identifier}: ${t}`).toContain(t);
+        for (const e of s.lifeEvents) expect(events, `${s.identifier}: ${e}`).toContain(e);
+      }
+  });
+
+  it('every rule’s law is one of its service’s laws, and its article links go to that law', () => {
+    const explanations = Object.entries(FILES).filter(([p]) => /^services\/[^/]+\/explanation\.\w+\.json$/.test(p));
+    expect(explanations.length).toBeGreaterThan(6);
+    for (const [path, doc] of explanations) {
+      const service = FILES[path.replace('explanation.', 'service.')] as ServiceDocument;
+      const laws = new Map(service.legalResources.map((r) => [r.identifier, r]));
+      for (const [code, rule] of Object.entries((doc as ExplanationDocument).rules)) {
+        if (!rule.legalResource) continue;
+        const law = laws.get(rule.legalResource);
+        expect(law, `${path} ${code}`).toBeDefined();
+        for (const a of rule.articles ?? []) {
+          const otherLaw = [...laws.values()].find((l) => a.uri.startsWith(l.uri));
+          expect(otherLaw, `${path} ${code}: ${a.uri}`).toBeDefined();
+        }
+      }
+    }
+  });
+
+  it('a life event whose broader one is missing is refused', () => {
+    const d = structuredClone(doc<LifeEventScheme>('life-events/index.nl.json'));
+    d.concepts = d.concepts.filter((c) => c.identifier !== 'ret');
+    expect(checkLifeEvents(d, 'nl')).toContain(`concepts[${d.concepts.findIndex((c) => c.identifier === 'met-pensioen')}].broader: not in this list`);
+  });
+
   it('only Dutch is a source text; every translation says it is machine-translated', () => {
     for (const lang of CONTENT_LANGUAGES.filter((l) => l !== 'nl'))
       for (const kind of ['index', `${SERVICE}/service`, `${SERVICE}/explanation`])
@@ -48,7 +99,7 @@ describe('published content', () => {
 
   // The translation has the same shape: same keys, list lengths and placeholders, and the
   // same values wherever the text is not for reading (codes, links, telephone numbers).
-  const VERBATIM = new Set(['@context', 'type', 'identifier', 'explains', 'href', 'uri', 'contactPage', 'bwb', 'legalResource', 'telephone', 'telephoneAbroad', 'opens', 'closes', 'validFrom', 'validUntil', 'decisionKey', 'values']);
+  const VERBATIM = new Set(['@context', 'type', 'identifier', 'explains', 'href', 'uri', 'contactPage', 'legalResource', 'telephone', 'telephoneAbroad', 'opens', 'closes', 'validFrom', 'validUntil', 'decisionKey', 'values', 'thematicAreas', 'lifeEvents']);
   const compare = (nl: unknown, tr: unknown, path: string, out: string[]) => {
     if (Array.isArray(nl)) {
       if (!Array.isArray(tr) || tr.length !== nl.length) return void out.push(`${path}: list length`);

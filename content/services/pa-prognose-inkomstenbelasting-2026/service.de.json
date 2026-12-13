@@ -16,11 +16,11 @@
   "validFrom": "2026-01-01",
   "validUntil": "2028-01-01",
   "thematicAreas": [
-    "Steuern",
-    "Rente"
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
   ],
   "lifeEvents": [
-    "In Rente gehen"
+    "https://open-regels.github.io/pra/content/life-events/met-pensioen"
   ],
   "output": {
     "type": "cprmv:DecisionModel",
@@ -50,22 +50,22 @@
   "legalResources": [
     {
       "title": "Wet inkomstenbelasting 2001",
-      "bwb": "BWBR0011353",
+      "identifier": "BWBR0011353",
       "uri": "https://wetten.overheid.nl/BWBR0011353/"
     },
     {
       "title": "Wet op de loonbelasting 1964",
-      "bwb": "BWBR0002471",
+      "identifier": "BWBR0002471",
       "uri": "https://wetten.overheid.nl/BWBR0002471/"
     },
     {
       "title": "Zorgverzekeringswet",
-      "bwb": "BWBR0018450",
+      "identifier": "BWBR0018450",
       "uri": "https://wetten.overheid.nl/BWBR0018450/"
     },
     {
       "title": "Algemene Ouderdomswet",
-      "bwb": "BWBR0002221",
+      "identifier": "BWBR0002221",
       "uri": "https://wetten.overheid.nl/BWBR0002221/"
     }
   ]

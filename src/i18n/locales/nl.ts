@@ -33,6 +33,24 @@ const nl = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'Nieuws en tips',
   },
+  catalogue: {
+    themesIntro: 'Regelingen per onderwerp, volgens de onderwerpenlijst van de overheid.',
+    lifeEventsIntro: 'Bij belangrijke momenten in je leven verandert er veel. Kijk wat er voor jou geregeld moet worden.',
+    lifeEventsIntro_formal: 'Bij belangrijke momenten in uw leven verandert er veel. Kijk wat er voor u geregeld moet worden.',
+    services: 'Regelingen in de app',
+    serviceCount_one: '{{count}} regeling',
+    serviceCount_other: '{{count}} regelingen',
+    noServices: 'Hier staan nog geen regelingen in de app.',
+    partOf: 'Hoort bij: {{title}}',
+    narrower: 'Hieronder valt',
+    others: 'Meer levensgebeurtenissen',
+    othersIntro: 'Deze vallen niet onder een Europese levensgebeurtenis.',
+    readMore: 'Bekijk de checklist op rijksoverheid.nl',
+    euSource: 'Levensgebeurtenis uit de Europese lijst (CPSV-AP).',
+    loadError: 'Dit kon niet worden geladen.',
+    notFound: 'Dit onderwerp bestaat niet (meer).',
+    machineTranslated: 'Automatisch vertaald uit het Nederlands.',
+  },
   regulations: {
     title: 'Mijn Regelingen',
     emptyTitle: 'Nog geen regelingen',
@@ -65,6 +83,7 @@ const nl = {
     viewResult_formal: 'Bekijk uitkomst',
   },
   regulation: {
+    "editData": "Uw gegevens voor deze regeling",
     checkTitle: 'Wat betekent dit voor jou?',
     checkTitle_formal: 'Wat betekent dit voor u?',
     checkBody: 'De check rekent met de gegevens in Mijn gegevens. Je gegevens blijven op je telefoon.',
@@ -218,6 +237,19 @@ const nl = {
       "income_other": "{{count}} inkomstenbronnen",
       "assessment": "Box 2, box 3, aftrekposten en voorlopige aanslag"
     },
+    "perService": "Gegevens per regeling",
+    "perServiceHint": "Kies een regeling om te zien welke gegevens die gebruikt",
+    "perServiceIntro": "Kies een regeling om de gegevens te zien en aan te vullen die zij gebruikt. Delen regelingen een gegeven, dan past u het één keer aan. Dat werkt door in elke regeling die het gebruikt.",
+    "yourServices": "Uw regelingen",
+    "otherServices": "Andere regelingen",
+    "serviceDataTitle": "Gegevens voor deze regeling",
+    "serviceDataIntro": "Deze gegevens gebruikt {{service}}. Wijzigt u een gegeven dat ook andere regelingen gebruiken, dan rekenen die ook opnieuw.",
+    "alsoUsedBy": "Ook gebruikt door: {{services}}",
+    "filledOf": "{{n}} van {{total}} ingevuld",
+    "saveAndBack": "Opslaan en terug naar de regeling",
+    "viewResult": "Bekijk de uitkomst",
+    "noFields": "Deze regeling gebruikt geen gegevens die u hier invult.",
+    "groupService": "Alleen voor deze regeling",
     "notFilled": "Nog niet ingevuld",
     "fields": {
       "D02": "Geboortedatum",
@@ -339,31 +371,6 @@ const nl = {
     "fillAction": "Naar Mijn gegevens"
   },
   demo: {
-    themes: {
-      taxes: 'Belastingen',
-      income: 'Werk en inkomen',
-      housing: 'Wonen',
-      family: 'Familie',
-      care: 'Zorg',
-      education: 'Onderwijs',
-      traffic: 'Verkeer',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'Met pensioen: wat moet ik regelen?',
-        description:
-          'Je krijgt AOW en pensioen. Kijk of de belasting goed wordt ingehouden, zodat je achteraf niet hoeft bij te betalen.',
-      },
-      turning18: {
-        title: '18 jaar worden: wat moet ik regelen?',
-        description:
-          'Je bent vandaag of onlangs 18 jaar geworden. Er zijn een aantal belangrijke zaken die je moet regelen.',
-      },
-      baby: {
-        title: 'Een kind krijgen: wat moet ik regelen?',
-        description: 'Aangifte doen, kinderbijslag aanvragen en verlof regelen: dit komt erbij kijken.',
-      },
-    },
     news: [
       'Belasting 2026: moet je straks bijbetalen?',
       'Meerdere uitkeringen of pensioenen? Let op de loonheffingskorting',

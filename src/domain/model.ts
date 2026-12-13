@@ -73,6 +73,10 @@ export class Model {
       evaluatedAt: ctx.now.toISOString(),
     };
     const { inputs, missing } = mapInputs(this.binding, ctx);
+    const outOfScope = (this.binding.appliesWhen ?? []).find((c) => inputs[c.input] != null && inputs[c.input] !== c.equals);
+    if (outOfScope) {
+      return { ...this.emptyResult(base, 0), status: 'notApplicable', scopeReason: outOfScope.reason };
+    }
     if (missing.length > 0) {
       return {
         ...base,
@@ -109,7 +113,7 @@ export class Model {
     };
 
     try {
-      const evaluation = this.engine.evaluate(loaded, inputs);
+      const evaluation = this.engine.evaluate(loaded, inputs, this.binding.decisions);
       return {
         ...base,
         ...interpret(this.binding.outputs, evaluation, missing),
@@ -132,6 +136,11 @@ export class Model {
   }
 
   private errorResult(base: Pick<TestResult, 'serviceId' | 'peildatum' | 'evaluatedAt'>, error: string, rulesMs: number): TestResult {
+    return { ...this.emptyResult(base, rulesMs), error };
+  }
+
+  /** A result without an evaluation: status 'error' unless the caller says otherwise. */
+  private emptyResult(base: Pick<TestResult, 'serviceId' | 'peildatum' | 'evaluatedAt'>, rulesMs: number): TestResult {
     return {
       ...base,
       status: 'error',
@@ -147,7 +156,6 @@ export class Model {
       failures: [],
       rules: null,
       timings: { rulesMs, parseMs: 0, evaluateMs: 0 },
-      error,
     };
   }
 }

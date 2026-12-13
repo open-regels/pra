@@ -9,8 +9,8 @@ import {
   type Loaded,
   type ServiceRegister,
 } from '@/domain/content/register';
-import type { ExplanationDocument, ServiceBinding, ServiceCatalog, ServiceDocument } from '@/domain/content/types';
-import { checkBinding, checkCatalog, checkExplanation, checkService } from '@/domain/content/validate';
+import type { ExplanationDocument, LifeEventScheme, ServiceBinding, ServiceCatalog, ServiceDocument, ThemeScheme } from '@/domain/content/types';
+import { checkBinding, checkCatalog, checkExplanation, checkLifeEvents, checkService, checkThemes } from '@/domain/content/validate';
 
 /** How long a copy on the device is used before asking the publisher again. */
 export const CONTENT_CHECK_INTERVAL_MS = 60 * 60 * 1000;
@@ -41,13 +41,15 @@ export type Seed = Record<string, unknown>;
 
 export type Fetcher = (url: string, init?: RequestInit) => Promise<Response>;
 
-export type DocKind = 'catalog' | 'service' | 'explanation' | 'binding';
+export type DocKind = 'catalog' | 'service' | 'explanation' | 'binding' | 'themes' | 'lifeEvents';
 
 /** A request for one document; the key is the same for every implementation. */
 export type DocRef = { kind: DocKind; identifier?: string; language?: string };
 
 export const cacheKeyOf = ({ kind, identifier, language }: DocRef): string =>
   kind === 'catalog' ? `services/index.${language}.json`
+  : kind === 'themes' ? `themes/index.${language}.json`
+  : kind === 'lifeEvents' ? `life-events/index.${language}.json`
   : kind === 'binding' ? `services/${identifier}/binding.json`
   : `services/${identifier}/${kind}.${language}.json`;
 
@@ -87,6 +89,12 @@ export abstract class DocumentRegister implements ServiceRegister {
   }
   binding(identifier: string, opts?: LoadOptions) {
     return this.load<ServiceBinding>({ kind: 'binding', identifier }, (d) => checkBinding(d), opts);
+  }
+  themes(language: string, opts?: LoadOptions) {
+    return this.inLanguage<ThemeScheme>({ kind: 'themes' }, language, checkThemes, opts);
+  }
+  lifeEvents(language: string, opts?: LoadOptions) {
+    return this.inLanguage<LifeEventScheme>({ kind: 'lifeEvents' }, language, checkLifeEvents, opts);
   }
 
   /** A document in the asked language, else in the source language. */

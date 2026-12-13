@@ -2,7 +2,9 @@
 // Pure functions on plain JSON, so the record can be stored as is and tested in Node.
 // A missing value is `null`, never 0 (pa rule): the rules treat them differently.
 
-import { fieldDef, type IncomeFieldId, type ProfileFieldId } from './catalogue';
+import { FIELDS, type IncomeFieldId, type ProfileFieldId } from './catalogue';
+
+const isIncomeField = (id: string) => FIELDS.some((f) => f.id === id && f.group === 'income');
 
 export type Value = string | number | boolean | null;
 
@@ -34,7 +36,10 @@ export type MyData = {
    * registry extract. The rules use it as the reference date (peildatum).
    */
   asOf?: string;
-  fields: Partial<Record<ProfileFieldId, FieldValue>>;
+  /** The services whose data the citizen looked at, most recent first (the order of "per service"). */
+  focus?: string[];
+  /** The app's own profile fields (ProfileFieldId) and the fields services declare. */
+  fields: Partial<Record<string, FieldValue>>;
   incomeSources: IncomeSource[];
   /** The user confirmed the list of income sources is complete (DMN `context.compleetBevestigd`). */
   incomeListConfirmed: FieldValue | null;
@@ -55,11 +60,11 @@ const userValue = (value: Value, now: Date): FieldValue => ({
 });
 
 /** The value of a profile field, or null. */
-export const valueOf = (d: MyData, id: ProfileFieldId): Value => d.fields[id]?.value ?? null;
+export const valueOf = (d: MyData, id: ProfileFieldId | string): Value => d.fields[id]?.value ?? null;
 
 /** Sets a profile field as entered by the user. An unchanged value keeps its provenance. */
-export function setField(d: MyData, id: ProfileFieldId, value: Value, now = new Date()): MyData {
-  if (fieldDef(id).group === 'income') throw new Error(`${id} belongs to an income source`);
+export function setField(d: MyData, id: ProfileFieldId | string, value: Value, now = new Date()): MyData {
+  if (isIncomeField(id)) throw new Error(`${id} belongs to an income source`);
   if ((d.fields[id]?.value ?? null) === value) return d; // unchanged, or still empty
   return { ...d, fields: { ...d.fields, [id]: userValue(value, now) } };
 }
@@ -107,3 +112,9 @@ function newSourceId(d: MyData): string {
 }
 
 export const sourceValue = (s: IncomeSource, id: IncomeFieldId): Value => s.fields[id]?.value ?? null;
+
+/** Puts a service first in the "per service" list. */
+export function focusService(d: MyData, id: string): MyData {
+  if (d.focus?.[0] === id) return d;
+  return { ...d, focus: [id, ...(d.focus ?? []).filter((x) => x !== id)].slice(0, 20) };
+}

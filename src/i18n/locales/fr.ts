@@ -29,6 +29,24 @@ const fr: Translation = {
     greetingWithName: "{{greeting}} {{name}}",
     news: 'Actualités et conseils',
   },
+  catalogue: {
+    themesIntro: 'Les dispositifs par thème, selon la liste de thèmes de l’administration néerlandaise.',
+    lifeEventsIntro: 'Beaucoup de choses changent aux moments importants de votre vie. Voyez ce que vous devez régler.',
+    lifeEventsIntro_formal: 'Beaucoup de choses changent aux moments importants de votre vie. Voyez ce que vous devez régler.',
+    services: 'Dispositifs dans l’application',
+    serviceCount_one: '{{count}} dispositif',
+    serviceCount_other: '{{count}} dispositifs',
+    noServices: 'Il n’y a pas encore de dispositif dans l’application ici.',
+    partOf: 'Fait partie de : {{title}}',
+    narrower: 'Comprend',
+    others: 'Autres événements de vie',
+    othersIntro: 'Ceux-ci ne relèvent d’aucun événement de vie européen.',
+    readMore: 'Voir la liste sur rijksoverheid.nl (en néerlandais)',
+    euSource: 'Événement de vie de la liste européenne (CPSV-AP).',
+    loadError: 'Impossible de charger ceci.',
+    notFound: 'Ce sujet n’existe pas (ou plus).',
+    machineTranslated: 'Traduit automatiquement du néerlandais.',
+  },
   regulations: {
     title: 'Mes dispositifs',
     emptyTitle: 'Pas encore de dispositifs',
@@ -61,6 +79,7 @@ const fr: Translation = {
     viewResult_formal: 'Voir le résultat',
   },
   regulation: {
+    "editData": "Vos données pour ce dispositif",
     checkTitle: 'Qu’est-ce que cela signifie pour toi ?',
     checkTitle_formal: 'Qu’est-ce que cela signifie pour vous ?',
     checkBody: 'La vérification utilise les données de Mes données. Tes données restent sur ton téléphone.',
@@ -213,6 +232,19 @@ const fr: Translation = {
       "income_other": "{{count}} sources de revenus",
       "assessment": "Box 2, box 3, déductions et avis provisoire"
     },
+    "perService": "Données par dispositif",
+    "perServiceHint": "Choisissez un dispositif pour voir les données qu’il utilise",
+    "perServiceIntro": "Choisissez un dispositif pour voir et compléter les données qu’il utilise. Si des dispositifs partagent une donnée, vous la modifiez une seule fois, et le changement s’applique à chaque dispositif qui l’utilise.",
+    "yourServices": "Vos dispositifs",
+    "otherServices": "Autres dispositifs",
+    "serviceDataTitle": "Données pour ce dispositif",
+    "serviceDataIntro": "{{service}} utilise ces données. Si vous modifiez une donnée utilisée aussi par d’autres dispositifs, ils sont recalculés eux aussi.",
+    "alsoUsedBy": "Utilisé aussi par : {{services}}",
+    "filledOf": "{{n}} sur {{total}} renseignés",
+    "saveAndBack": "Enregistrer et revenir au dispositif",
+    "viewResult": "Voir le résultat",
+    "noFields": "Ce dispositif n’utilise aucune donnée à renseigner ici.",
+    "groupService": "Pour ce dispositif uniquement",
     "notFilled": "Pas encore rempli",
     "fields": {
       "D02": "Date de naissance",
@@ -334,30 +366,6 @@ const fr: Translation = {
     "fillAction": "Aller à Mes données"
   },
   demo: {
-    themes: {
-      taxes: 'Impôts',
-      income: 'Travail et revenus',
-      housing: 'Logement',
-      family: 'Famille',
-      care: 'Santé',
-      education: 'Enseignement',
-      traffic: 'Transports',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'La retraite : que dois-je organiser ?',
-        description:
-          'Tu touches la pension de l’État (AOW) et une retraite. Vérifie que l’impôt retenu est correct, pour ne pas devoir payer un complément plus tard.',
-      },
-      turning18: {
-        title: 'Avoir 18 ans : que dois-je organiser ?',
-        description: 'Tu viens d’avoir 18 ans. Il y a quelques démarches importantes à faire.',
-      },
-      baby: {
-        title: 'Avoir un enfant : que dois-je organiser ?',
-        description: 'Déclarer la naissance, demander les allocations familiales et organiser le congé.',
-      },
-    },
     news: [
       'Impôt 2026 : devras-tu payer un complément ?',
       'Plusieurs prestations ou retraites ? Attention au crédit d’impôt sur le salaire',

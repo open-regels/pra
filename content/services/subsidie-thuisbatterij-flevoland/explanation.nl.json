@@ -1,0 +1,199 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland/explanation.nl",
+  "type": "cprmv:Explanation",
+  "explains": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "language": "nl",
+  "reviewStatus": "draft",
+  "readingTimeMinutes": 2,
+  "resultTitle": "Uw subsidie voor een thuisbatterij",
+  "summary": {
+    "output": "rechtOpSubsidie",
+    "texts": {
+      "true": {
+        "text": "U kunt waarschijnlijk {hoogte} subsidie krijgen voor uw thuisbatterij.",
+        "fallback": "U kunt waarschijnlijk subsidie krijgen voor uw thuisbatterij."
+      }
+    }
+  },
+  "sections": [
+    {
+      "id": "wat",
+      "title": "Wat is de subsidie?",
+      "body": "Provincie Flevoland vergoedt 25% van de kosten van een thuisbatterij, zonder btw. U krijgt minimaal € 750 en maximaal € 1.250. Kost de batterij minder dan € 3.000, dan is 25% minder dan € 750 en krijgt u geen subsidie. De regeling is er voor woningeigenaren en huurders in Flevoland."
+    },
+    {
+      "id": "voorwaarden",
+      "title": "Belangrijkste voorwaarden",
+      "body": "De batterij slaat 5 tot 20 kWh op, heeft een CE-keurmerk en wordt binnen 6 maanden na toekenning geïnstalleerd. U hebt zonnepanelen, of hebt ze kort geleden gekocht. U registreert de batterij op energieleveren.nl. Huurt u? Dan hebt u schriftelijke toestemming van de verhuurder nodig."
+    },
+    {
+      "id": "budget",
+      "title": "Aanvragen kan weer in 2027",
+      "body": "Voor 2026 is het maximum aantal aanvragen bereikt. Begin 2027 kunt u weer subsidie aanvragen, tot en met 1 oktober 2027 of tot het budget op is. Deze berekening laat zien wat u kunt krijgen als er budget is: de app weet niet hoeveel al is toegekend."
+    }
+  ],
+  "values": {
+    "hoogte": {
+      "output": "hoogteSubsidie",
+      "format": "euro"
+    },
+    "reden": {
+      "output": "reden",
+      "codes": "reden"
+    }
+  },
+  "codes": {
+    "reden": {
+      "Aanvrager heeft recht op subsidie": "U woont in Flevoland en bent eigenaar van uw woning.",
+      "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "U woont in Flevoland en huurt met toestemming van de verhuurder.",
+      "Woning ligt niet in Flevoland": "De subsidie is alleen voor woningen in Flevoland.",
+      "Aanvrager is failliet": "Wie failliet is verklaard, kan deze subsidie niet krijgen.",
+      "Aanvrager is geen eigenaar of huurder": "De subsidie is voor eigenaren en huurders van een woning.",
+      "Huurder heeft geen toestemming van eigenaar": "Als huurder hebt u schriftelijke toestemming van de verhuurder nodig.",
+      "Aanvrager staat niet op de energierekening": "De energierekening moet op uw naam staan.",
+      "Niet alle voorwaarden zijn vervuld": "Niet alle voorwaarden zijn vervuld."
+    }
+  },
+  "status": {
+    "computed": {
+      "title": "Berekend",
+      "body": "Alle gegevens die nodig zijn, zijn er."
+    },
+    "indicative": {
+      "title": "Indicatie",
+      "body": "De uitkomst is niet zeker."
+    },
+    "missingData": {
+      "title": "Er ontbreken gegevens",
+      "body": "Beantwoord een paar vragen, dan rekent de app het uit."
+    },
+    "notApplicable": {
+      "title": "Past niet bij uw situatie",
+      "body": "Volgens uw gegevens kunt u deze subsidie niet krijgen."
+    },
+    "error": {
+      "title": "Niet gelukt",
+      "body": "De berekening is niet gelukt. Probeer het later opnieuw."
+    },
+    "rulesUnavailable": {
+      "title": "Regels niet beschikbaar",
+      "body": "De regels van deze subsidie konden niet worden opgehaald. Probeer het later opnieuw."
+    }
+  },
+  "scope": {
+    "Aanvrager heeft recht op subsidie": "U woont in Flevoland en bent eigenaar van uw woning.",
+    "Aanvrager heeft recht op subsidie; huurder met toestemming eigenaar": "U woont in Flevoland en huurt met toestemming van de verhuurder.",
+    "Woning ligt niet in Flevoland": "De subsidie is alleen voor woningen in Flevoland.",
+    "Aanvrager is failliet": "Wie failliet is verklaard, kan deze subsidie niet krijgen.",
+    "Aanvrager is geen eigenaar of huurder": "De subsidie is voor eigenaren en huurders van een woning.",
+    "Huurder heeft geen toestemming van eigenaar": "Als huurder hebt u schriftelijke toestemming van de verhuurder nodig.",
+    "Aanvrager staat niet op de energierekening": "De energierekening moet op uw naam staan.",
+    "Niet alle voorwaarden zijn vervuld": "Niet alle voorwaarden zijn vervuld."
+  },
+  "reasons": {},
+  "missing": {
+    "A04": "Woonplaats",
+    "woning.relatie": "Koop- of huurwoning",
+    "woning.toestemmingVerhuurder": "Toestemming van de verhuurder",
+    "energie.rekeningOpEigenNaam": "Energierekening op eigen naam",
+    "persoon.failliet": "Failliet verklaard",
+    "thuisbatterij.kosten": "Kosten van de thuisbatterij"
+  },
+  "steps": [
+    {
+      "id": "recht",
+      "title": "Kunt u subsidie krijgen?",
+      "text": "De provincie kijkt of uw woning in Flevoland ligt, of u eigenaar bent of huurt met toestemming, of de energierekening op uw naam staat en of u niet failliet bent."
+    },
+    {
+      "id": "bedrag",
+      "title": "Hoeveel?",
+      "text": {
+        "text": "U krijgt 25% van de kosten zonder btw, minimaal € 750 en maximaal € 1.250. Voor u is dat {hoogte}.",
+        "fallback": "U krijgt 25% van de kosten zonder btw, minimaal € 750 en maximaal € 1.250."
+      }
+    },
+    {
+      "id": "budget",
+      "title": "Is er budget?",
+      "text": "Er is een plafond per jaar, apart voor eigenaren en huurders. De app weet niet hoeveel al is toegekend en rekent alsof er budget is."
+    }
+  ],
+  "scenarios": {},
+  "actions": {},
+  "rules": {
+    "RechtOpSubsidieThuisbatterij": {
+      "description": "Kunt u subsidie krijgen? U bewoont een woning in Flevoland, als eigenaar of als huurder met toestemming van de eigenaar. De energierekening staat op uw naam. U bent niet failliet en er is geen schuldsanering op u van toepassing.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 1, 2, 3, 8 en 10; Algemene Subsidieverordening Flevoland 2023, art. 12",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 1 Begripsbepalingen",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_1."
+        },
+        {
+          "title": "Artikel 2 Doel van de nadere regels",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_2."
+        },
+        {
+          "title": "Artikel 3 Aanvraag",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_3."
+        },
+        {
+          "title": "Artikel 8 Bij de subsidieaanvraag in te dienen gegevens",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_8."
+        },
+        {
+          "title": "Artikel 10 Subsidiecriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_10."
+        },
+        {
+          "title": "ASF 2023, artikel 12 Algemene weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884/1#hoofdstuk_1._artikel_12."
+        }
+      ],
+      "outcome": "Uitkomst: {reden}"
+    },
+    "BehaalbareHoogteSubsidie": {
+      "description": "Hoeveel subsidie? 25% van de kosten zonder btw, tot ten hoogste € 1.250. Alleen als de kosten zonder btw minstens € 3.000 zijn.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 5 en 11",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 5 Hoogte van de subsidie",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_5."
+        },
+        {
+          "title": "Artikel 11 Niet-subsidiabele kosten",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_11."
+        }
+      ],
+      "outcome": "U kunt {hoogte} krijgen."
+    },
+    "BerekenBeschikbaarSubsidiePlafond": {
+      "description": "Is er nog budget? Per jaar is € 875.000 beschikbaar, eerst in gelijke delen voor eigenaren en huurders. Is het plafond bereikt, dan wordt een aanvraag afgewezen. De app weet niet hoeveel al is toegekend en rekent alsof er budget is.",
+      "legalBasis": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland, art. 6 en 9",
+      "legalResource": "CVDR750157",
+      "articles": [
+        {
+          "title": "Artikel 6 Subsidieplafond en verdeelcriteria",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_6."
+        },
+        {
+          "title": "Artikel 9 Weigeringsgronden",
+          "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157/2#artikel_9."
+        }
+      ]
+    }
+  },
+  "inputLabels": {
+    "A04": "Woonplaats",
+    "woning.relatie": "Koop- of huurwoning",
+    "woning.toestemmingVerhuurder": "Toestemming van de verhuurder",
+    "energie.rekeningOpEigenNaam": "Energierekening op eigen naam",
+    "persoon.failliet": "Failliet verklaard",
+    "thuisbatterij.kosten": "Kosten van de thuisbatterij"
+  },
+  "parameterLabels": {}
+}

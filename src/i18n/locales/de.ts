@@ -29,6 +29,24 @@ const de: Translation = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'Neuigkeiten und Tipps',
   },
+  catalogue: {
+    themesIntro: 'Regelungen nach Thema, gemäß der Themenliste der niederländischen Verwaltung.',
+    lifeEventsIntro: 'In wichtigen Momenten Ihres Lebens ändert sich vieles. Sehen Sie, was Sie regeln müssen.',
+    lifeEventsIntro_formal: 'In wichtigen Momenten Ihres Lebens ändert sich vieles. Sehen Sie, was Sie regeln müssen.',
+    services: 'Regelungen in der App',
+    serviceCount_one: '{{count}} Regelung',
+    serviceCount_other: '{{count}} Regelungen',
+    noServices: 'Hier gibt es noch keine Regelungen in der App.',
+    partOf: 'Gehört zu: {{title}}',
+    narrower: 'Dazu gehört',
+    others: 'Weitere Lebensereignisse',
+    othersIntro: 'Diese fallen unter kein europäisches Lebensereignis.',
+    readMore: 'Checkliste auf rijksoverheid.nl ansehen (auf Niederländisch)',
+    euSource: 'Lebensereignis aus der europäischen Liste (CPSV-AP).',
+    loadError: 'Das konnte nicht geladen werden.',
+    notFound: 'Dieses Thema gibt es nicht (mehr).',
+    machineTranslated: 'Automatisch aus dem Niederländischen übersetzt.',
+  },
   regulations: {
     title: 'Meine Leistungen',
     emptyTitle: 'Noch keine Leistungen',
@@ -61,6 +79,7 @@ const de: Translation = {
     viewResult_formal: 'Ergebnis ansehen',
   },
   regulation: {
+    "editData": "Ihre Daten für diese Leistung",
     checkTitle: 'Was bedeutet das für dich?',
     checkTitle_formal: 'Was bedeutet das für Sie?',
     checkBody: 'Die Prüfung rechnet mit den Daten in Meine Daten. Deine Daten bleiben auf deinem Telefon.',
@@ -213,6 +232,19 @@ const de: Translation = {
       "income_other": "{{count}} Einkommensquellen",
       "assessment": "Box 2, Box 3, Abzüge und vorläufiger Bescheid"
     },
+    "perService": "Daten je Leistung",
+    "perServiceHint": "Wählen Sie eine Leistung, um zu sehen, welche Daten sie nutzt",
+    "perServiceIntro": "Wählen Sie eine Leistung, um die Daten zu sehen und zu ergänzen, die sie nutzt. Teilen sich Leistungen eine Angabe, ändern Sie sie einmal, und die Änderung gilt für jede Leistung, die sie nutzt.",
+    "yourServices": "Ihre Leistungen",
+    "otherServices": "Andere Leistungen",
+    "serviceDataTitle": "Daten für diese Leistung",
+    "serviceDataIntro": "{{service}} nutzt diese Daten. Ändern Sie eine Angabe, die auch andere Leistungen nutzen, werden diese ebenfalls neu berechnet.",
+    "alsoUsedBy": "Auch genutzt von: {{services}}",
+    "filledOf": "{{n}} von {{total}} ausgefüllt",
+    "saveAndBack": "Speichern und zurück zur Leistung",
+    "viewResult": "Ergebnis ansehen",
+    "noFields": "Diese Leistung nutzt keine Daten, die Sie hier ausfüllen.",
+    "groupService": "Nur für diese Leistung",
     "notFilled": "Noch nicht ausgefüllt",
     "fields": {
       "D02": "Geburtsdatum",
@@ -334,30 +366,6 @@ const de: Translation = {
     "fillAction": "Zu Meine Daten"
   },
   demo: {
-    themes: {
-      taxes: 'Steuern',
-      income: 'Arbeit und Einkommen',
-      housing: 'Wohnen',
-      family: 'Familie',
-      care: 'Gesundheit',
-      education: 'Bildung',
-      traffic: 'Verkehr',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'In Rente gehen: Was muss ich regeln?',
-        description:
-          'Du bekommst die staatliche Rente (AOW) und eine Betriebsrente. Prüfe, ob die richtige Steuer einbehalten wird, damit du später nichts nachzahlen musst.',
-      },
-      turning18: {
-        title: '18 werden: Was muss ich regeln?',
-        description: 'Du bist gerade 18 geworden. Es gibt ein paar wichtige Dinge, die du regeln musst.',
-      },
-      baby: {
-        title: 'Ein Kind bekommen: Was muss ich regeln?',
-        description: 'Geburt anmelden, Kindergeld beantragen und Urlaub regeln: Das gehört dazu.',
-      },
-    },
     news: [
       'Steuer 2026: Musst du nachzahlen?',
       'Mehrere Leistungen oder Renten? Achte auf die Lohnsteuerermäßigung',

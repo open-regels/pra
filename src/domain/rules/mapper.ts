@@ -43,6 +43,14 @@ export function payerAliases(sources: IncomeSource[]): Map<string, string | null
   return result;
 }
 
+const norm = (v: Value) => String(v).trim().toLowerCase();
+
+/** A binding's conversion table: keys compared without case or surrounding spaces. */
+function convert(table: Record<string, Value>, value: Value, otherwise: Value | undefined): Value {
+  const key = Object.keys(table).find((k) => norm(k) === norm(value));
+  return key !== undefined ? table[key] : (otherwise ?? null);
+}
+
 export function mapInputs(binding: DecisionBinding, ctx: Context): Mapped {
   const missing: MissingItem[] = [];
   const peildatum = referenceDate(ctx);
@@ -50,17 +58,20 @@ export function mapInputs(binding: DecisionBinding, ctx: Context): Mapped {
 
   const leaf = (spec: InputLeaf, source?: IncomeSource): unknown => {
     if ('field' in spec) {
-      const raw = source ? sourceValue(source, spec.field as never) : (ctx.myData.fields[spec.field as never] as { value: Value } | undefined)?.value ?? null;
-      if (spec.required && (raw === null || raw === '')) missing.push(source ? { code: spec.field, sourceId: source.id } : { code: spec.field });
+      const raw = source ? sourceValue(source, spec.field as never) : (ctx.myData.fields[spec.field] ?? null)?.value ?? null;
+      const empty = raw === null || raw === '';
+      if (spec.required && empty) missing.push(source ? { code: spec.field, sourceId: source.id } : { code: spec.field });
       if (spec.transform === 'payerAlias') return source ? (aliases.get(source.id) ?? null) : null;
+      if (spec.map) return empty ? null : convert(spec.map, raw, spec.default);
       return raw;
     }
     if ('source' in spec) {
       if (!source) throw new Error(`"source" is only valid inside a collection`);
       return spec.source === 'id' ? source.id : source.herkomst;
     }
-    if ('system' in spec) return spec.system === 'peildatum' ? peildatum : Number(peildatum.slice(0, 4));
+    if ('system' in spec) return spec.system === 'peildatum' ? peildatum : spec.system === 'today' ? isoDay(ctx.now) : Number(peildatum.slice(0, 4));
     if ('confirmation' in spec) return ctx.myData.incomeListConfirmed?.value === true;
+    if ('constant' in spec) return spec.constant;
     return ctx.options?.[spec.option] ?? null;
   };
 

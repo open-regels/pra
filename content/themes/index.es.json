@@ -1,0 +1,139 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/themes/index.es",
+  "type": "skos:ConceptScheme",
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "title": "Temas",
+  "source": "https://identifier.overheid.nl/tooi/def/thes/top",
+  "concepts": [
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+      "type": "skos:Concept",
+      "identifier": "overheidsfinancien",
+      "title": "Finanzas públicas",
+      "icon": "receipt-tax",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+      "type": "skos:Concept",
+      "identifier": "sociale-zekerheid",
+      "title": "Seguridad social",
+      "icon": "heart-handshake",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_9d1917e9",
+      "type": "skos:Concept",
+      "identifier": "werk",
+      "title": "Trabajo",
+      "icon": "briefcase",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+      "type": "skos:Concept",
+      "identifier": "wonen",
+      "title": "Vivienda",
+      "icon": "home-2",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7",
+      "type": "skos:Concept",
+      "identifier": "zorg-en-gezondheid",
+      "title": "Atención y salud",
+      "icon": "stethoscope",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/HEAL"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_c232ae4a",
+      "type": "skos:Concept",
+      "identifier": "onderwijs-en-wetenschap",
+      "title": "Educación y ciencia",
+      "icon": "school",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/EDUC"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_849842ac",
+      "type": "skos:Concept",
+      "identifier": "verkeer",
+      "title": "Tráfico y transporte",
+      "icon": "car",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/TRAN"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+      "type": "skos:Concept",
+      "identifier": "economie",
+      "title": "Economía",
+      "icon": "coins",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/ECON"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_399f194b",
+      "type": "skos:Concept",
+      "identifier": "migratie-en-integratie",
+      "title": "Migración e integración",
+      "icon": "id",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/SOCI"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_afa30a11",
+      "type": "skos:Concept",
+      "identifier": "natuur-en-milieu",
+      "title": "Naturaleza y medio ambiente",
+      "icon": "leaf",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/ENVI"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_0361ffb3",
+      "type": "skos:Concept",
+      "identifier": "cultuur-en-recreatie",
+      "title": "Cultura y ocio",
+      "icon": "palette",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/EDUC"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_cfc7d5ab",
+      "type": "skos:Concept",
+      "identifier": "ruimte-en-infrastructuur",
+      "title": "Ordenación del territorio e infraestructuras",
+      "icon": "map-2",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/REGI"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d58b78ca",
+      "type": "skos:Concept",
+      "identifier": "openbare-orde-en-veiligheid",
+      "title": "Orden público y seguridad",
+      "icon": "shield",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/JUST"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_f4679acc",
+      "type": "skos:Concept",
+      "identifier": "recht",
+      "title": "Derecho y justicia",
+      "icon": "scale",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/JUST"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_f47ad6ca",
+      "type": "skos:Concept",
+      "identifier": "internationaal",
+      "title": "Asuntos internacionales",
+      "icon": "world",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/INTR"
+    },
+    {
+      "id": "https://identifier.overheid.nl/tooi/def/thes/top/c_3eb6243b",
+      "type": "skos:Concept",
+      "identifier": "organisatie-en-bedrijfsvoering",
+      "title": "Organización y gestión pública",
+      "icon": "building-bank",
+      "sector": "http://publications.europa.eu/resource/authority/data-theme/GOVE"
+    }
+  ]
+}

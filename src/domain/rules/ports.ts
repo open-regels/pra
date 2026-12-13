@@ -45,5 +45,9 @@ export type Evaluation = {
 };
 
 export interface DecisionEngine {
-  evaluate(rules: LoadedRules, inputs: Record<string, unknown>): Evaluation;
+  /**
+   * Evaluates the rules' decision (`rules.decisionKey`): its single result. With `decisions`,
+   * evaluates each of them and merges their result entries by output name.
+   */
+  evaluate(rules: LoadedRules, inputs: Record<string, unknown>, decisions?: string[]): Evaluation;
 }

@@ -11,14 +11,14 @@ import { myData, useMyData } from '@/infra/mydata-store';
 import { Button, Gutter, Icon, ListGroup, ListRow, Notice, Screen, Text } from '@/ui';
 import { radius, role } from '@/ui/tokens';
 
-const filled = (d: MyData, group: 'person' | 'address' | 'assessment') =>
+const filled = (d: MyData, group: 'person' | 'address') =>
   fieldsIn(group).filter((f) => (d.fields[f.id as ProfileFieldId]?.value ?? null) !== null).length;
 
 export default function MyDataOverview() {
   const { t, language } = useT();
   const d = useMyData();
 
-  const sectionValue = (group: 'person' | 'address' | 'assessment') => {
+  const sectionValue = (group: 'person' | 'address') => {
     const n = filled(d, group);
     return n === 0 ? t('mydata.notFilled') : `${n}/${fieldsIn(group).length}`;
   };
@@ -41,7 +41,7 @@ export default function MyDataOverview() {
         <ListGroup>
           <ListRow icon="id" label={t('mydata.sections.person')} value={sectionValue('person')} onPress={() => router.push('/mydata/person')} />
           <ListRow icon="map-2" label={t('mydata.sections.address')} value={sectionValue('address')} onPress={() => router.push('/mydata/address')} />
-          <ListRow icon="receipt-tax" label={t('mydata.sections.assessment')} value={sectionValue('assessment')} onPress={() => router.push('/mydata/assessment')} last />
+          <ListRow icon="list-check" label={t('mydata.perService')} onPress={() => router.push('/mydata/regelingen')} last />
         </ListGroup>
       </Gutter>
 

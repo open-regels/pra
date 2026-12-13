@@ -25,7 +25,9 @@ export type ServiceSummary = {
   validUntil?: string;
   /** Who publishes these texts; not necessarily the competent authority. */
   publisher: Organisation;
+  /** Theme IRIs (TOP list), see ThemeScheme. */
   thematicAreas: string[];
+  /** Life event IRIs (EU life events, or Dutch ones under them), see LifeEventScheme. */
   lifeEvents: string[];
   /** The decision model this service produces (cprmv:isOutputOf, inverted). */
   output: { type: 'cprmv:DecisionModel'; decisionKey: string };
@@ -48,13 +50,26 @@ export type ContactPoint = {
   description?: string;
 };
 
-export type LegalResource = { title: string; bwb?: string; uri: string };
+/**
+ * A law or regulation. `identifier`: its id in the official collection: a BWB id (national
+ * law, wetten.overheid.nl) or a CVDR id (provinces, municipalities and water boards,
+ * lokaleregelgeving.overheid.nl). The CPRMV API takes both.
+ */
+export type LegalResource = { title: string; identifier?: string; uri: string };
+
+/** A link to one article of a law or regulation. */
+export type ArticleLink = { title: string; uri: string };
+
+/** The words for a field a service declares in its binding (DeclaredField). */
+export type FieldLabels = { label: string; hint?: string; options?: Record<string, string> };
 
 export type ServiceDocument = ServiceSummary & {
   language: string;
   reviewStatus: ReviewStatus;
   contactPoints: ContactPoint[];
   legalResources: LegalResource[];
+  /** Labels of the fields the service's binding declares, by field id. */
+  fields?: Record<string, FieldLabels>;
 };
 
 // ---- explanation content ----
@@ -85,8 +100,10 @@ export type ActionText = { title: string; text: TemplateLike; linkText?: string;
 export type RuleText = {
   description: string;
   legalBasis: string;
-  /** BWB id of the law, for a link to wetten.overheid.nl. */
+  /** The `identifier` of one of the service's legal resources (a BWB or CVDR id). */
   legalResource?: string;
+  /** The articles this rule applies, linked; without them the link goes to the whole law. */
+  articles?: ArticleLink[];
   outcome?: TemplateLike;
 };
 
@@ -117,3 +134,48 @@ export type ExplanationDocument = {
 };
 
 export type ServiceBinding = DecisionBinding & { explains: string };
+
+// ---- themes and life events (plan phase 8a) ----
+// SKOS concept schemes, one document per language. For the app they are special kinds of
+// service content: a theme only groups services; a life event is described like a service.
+
+/** A Tabler icon name; the app may show a pictogram of its own for it. */
+export type ConceptIcon = string;
+
+export type Theme = {
+  /** The theme's IRI (TOOI TOP list). */
+  id: string;
+  /** Short stable identifier, used in the app's routes. */
+  identifier: string;
+  title: string;
+  icon: ConceptIcon;
+  /** The EU Data Theme it falls under (the CPSV-AP `sector`). */
+  sector?: string;
+};
+
+export type LifeEvent = {
+  /** The life event's IRI: an EU life event, or one of this publication. */
+  id: string;
+  identifier: string;
+  title: string;
+  description?: string;
+  icon?: ConceptIcon;
+  /** The EU life event this one is part of (skos:broader). */
+  broader?: string;
+  /** Highlighted on the dashboard. */
+  featured?: boolean;
+  /** A page with more about it (for the Dutch ones: rijksoverheid.nl's checklist). */
+  page?: string;
+};
+
+type ConceptScheme<T> = {
+  language: string;
+  reviewStatus: ReviewStatus;
+  title: string;
+  /** Where the list comes from. */
+  source: string | string[];
+  concepts: T[];
+};
+
+export type ThemeScheme = ConceptScheme<Theme>;
+export type LifeEventScheme = ConceptScheme<LifeEvent>;

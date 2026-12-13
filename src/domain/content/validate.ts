@@ -22,6 +22,7 @@ class Checker {
 }
 
 const REVIEW = ['reviewed', 'draft', 'machine-translated'];
+const FIELD_TYPES = ['date', 'boolean', 'euro', 'code', 'text'];
 
 function summary(c: Checker, s: unknown, at: string) {
   if (!c.need(isObj(s), `${at}: object expected`)) return;
@@ -109,10 +110,55 @@ export function checkExplanation(doc: unknown, language: string): string[] {
   table('rules', (v, at) => {
     if (!c.need(isObj(v) && isStr(v.description) && typeof v.legalBasis === 'string', `${at}: description and legalBasis expected`)) return;
     if ((v as Obj).outcome !== undefined) template((v as Obj).outcome, `${at}.outcome`);
+    const articles = (v as Obj).articles;
+    if (articles !== undefined && c.need(Array.isArray(articles), `${at}.articles: list expected`))
+      (articles as unknown[]).forEach((a, i) => c.need(isObj(a) && isStr(a.title) && isStr(a.uri), `${at}.articles[${i}]: title and uri expected`));
   });
   table('inputLabels', (v, at) => c.need(isStr(v), `${at}: text expected`));
   table('parameterLabels', (v, at) => c.need(isStr(v), `${at}: text expected`));
   return c.problems;
+}
+
+function scheme(doc: unknown, language: string, each: (c: Checker, o: Obj, at: string) => void): string[] {
+  const c = new Checker();
+  if (!isObj(doc)) return ['document: object expected'];
+  header(c, doc, language);
+  c.str(doc, 'title', 'scheme');
+  if (!c.need(Array.isArray(doc.concepts), 'concepts: list expected')) return c.problems;
+  const seen = new Set<string>();
+  (doc.concepts as unknown[]).forEach((x, i) => {
+    const at = `concepts[${i}]`;
+    if (!c.need(isObj(x), `${at}: object expected`)) return;
+    const o = x as Obj;
+    for (const k of ['id', 'identifier', 'title']) c.str(o, k, at);
+    c.need(!seen.has(o.identifier as string), `${at}.identifier: duplicate`);
+    seen.add(o.identifier as string);
+    each(c, o, at);
+  });
+  return c.problems;
+}
+
+const optionalStr = (c: Checker, o: Obj, k: string, at: string) => c.need(o[k] === undefined || isStr(o[k]), `${at}.${k}: text expected`);
+
+export const checkThemes = (doc: unknown, language: string) =>
+  scheme(doc, language, (c, o, at) => {
+    c.str(o, 'icon', at);
+    optionalStr(c, o, 'sector', at);
+  });
+
+export function checkLifeEvents(doc: unknown, language: string): string[] {
+  const problems = scheme(doc, language, (c, o, at) => {
+    for (const k of ['description', 'icon', 'broader', 'page']) optionalStr(c, o, k, at);
+    c.need(o.featured === undefined || typeof o.featured === 'boolean', `${at}.featured: true or false expected`);
+  });
+  if (problems.length > 0) return problems;
+  // A broader life event must be in the same list, so the app can group under it.
+  const concepts = (doc as { concepts: Obj[] }).concepts;
+  const ids = new Set(concepts.map((o) => o.id));
+  concepts.forEach((o, i) => {
+    if (o.broader !== undefined && !ids.has(o.broader)) problems.push(`concepts[${i}].broader: not in this list`);
+  });
+  return problems;
 }
 
 export function checkBinding(doc: unknown): string[] {
@@ -121,6 +167,17 @@ export function checkBinding(doc: unknown): string[] {
   c.str(doc, 'decisionKey', 'binding');
   c.str(doc, 'explains', 'binding');
   c.need(isObj(doc.inputs), 'inputs: object expected');
-  c.need(isObj(doc.outputs) && isStr(doc.outputs.status), 'outputs.status: text expected');
+  c.need(isObj(doc.outputs) && (isStr(doc.outputs.status) || isStr(doc.outputs.inScope)), 'outputs: status or inScope expected');
+  if (isObj(doc.outputs) && isStr(doc.outputs.status)) c.need(isObj(doc.outputs.statusMap), 'outputs.statusMap: object expected');
+  if (doc.decisions !== undefined)
+    c.need(Array.isArray(doc.decisions) && doc.decisions.length > 0 && doc.decisions.every(isStr), 'decisions: list of decision keys expected');
+  if (doc.fields !== undefined && c.need(Array.isArray(doc.fields), 'fields: list expected'))
+    (doc.fields as unknown[]).forEach((f, i) => {
+      const at = `fields[${i}]`;
+      if (!c.need(isObj(f) && isStr(f.id), `${at}.id: text expected`)) return;
+      const o = f as Obj;
+      c.need(FIELD_TYPES.includes(o.type as string), `${at}.type: one of ${FIELD_TYPES.join(', ')} expected`);
+      if (o.type === 'code') c.need(Array.isArray(o.options) && o.options.length > 0 && o.options.every(isStr), `${at}.options: list expected`);
+    });
   return c.problems;
 }

@@ -642,6 +642,173 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
     demo profile steps from the testing guide).
   - Android: `eas build --platform android --profile preview` for an APK link.
 
+### Phase 8a — Themes, life events and a second service (proposal, 13 December 2026)
+
+Added between phases 8 and 9 to give outsiders a better first impression. The UPL is left
+out for now: it is a list of names that municipalities agree on, far from complete, and
+the second service below is not in it.
+
+**Principle.** For the app, themes and life events are special kinds of service content.
+They load the way a service does: from the register publication (`content/`), bundled as
+the offline seed. Later they come through the CPRMV API, which then also lets a member
+state's own lists be found.
+- A **theme** only groups services: a name and a pictogram.
+- A **life event** is described like a service: a title and an explanatory description.
+  Later it can also have a short questionnaire, possibly on a DMN, that uses My Data.
+
+Services are not linked to themes and life events today, so their links are a best guess,
+recorded in the service content.
+
+**1. Themes.**
+- The 16 top themes of the TOP list (TOOI `tooitop`, CC BY 4.0), with their TOOI URIs.
+- The subthemes stay out of the app for now.
+- Each theme gets a pictogram from the app's set.
+- Each theme also maps to the EU Data Theme (the CPSV-AP `sector`), which has official
+  labels in all six languages.
+- `content/themes/index.{lang}.json`, a SKOS concept scheme.
+
+**2. Life events.**
+- The 13 EU life events (`data.europa.eu/ox8/life-event`, the list CPSV-AP 3.2.0 refers
+  to) are the top level.
+- The 41 Dutch life events of rijksoverheid.nl are narrower concepts under them
+  (`skos:broader`).
+- Not every Dutch group has an EU counterpart ("Geld": rondkomen, schulden). Those life
+  events are kept as Dutch additions without a broader EU concept.
+- Each life event gets a document like a service:
+  `content/life-events/<id>/life-event.{lang}.json`, with a title and a description.
+  Later it can get a binding and a questionnaire.
+- The descriptions are written for the life events that have services first:
+  - Met pensioen gaan (Bram);
+  - Woning kopen and Woning huren (home battery), if those links hold.
+
+**3. Linking services.**
+- `thematicAreas` and `lifeEvents` in the service content become IRIs instead of free
+  text.
+- Bram's service: themes overheidsfinanciën (belasting) and sociale zekerheid (ouderen);
+  life event Met pensioen gaan (EU: Retiring).
+- The home battery: themes economie (energie) and wonen (bouwen en verbouwen); no clear
+  life event.
+
+**4. The second service: home-battery subsidy, Provincie Flevoland.**
+- Content: service, explanation and binding, as for Bram. The texts come from
+  flevoland.nl: 25% of the costs excluding VAT, at least €750, at most €1,250, for owners
+  and tenants in Flevoland.
+- The page states that applications are closed for 2026 and open again in early 2027.
+  The content shows that as a notice.
+- DMN in Operaton: `RechtEnHoogteSubsidieThuisbatterij.dmn` (deployment
+  "dynamischeSubsidie"), served by CPRMV.
+  - Two decisions: `RechtOpSubsidieThuisbatterij` (eligible, with a reason) and
+    `BehaalbareHoogteSubsidie` (the amount).
+  - Both run on edge-rule-engine.
+- **Binding with more than one decision.** The binding lists decisions, not one key, and
+  merges their outputs. The engine adapter also reads results with several outputs (now it
+  expects one).
+- **Questions and My Data.** Every input the DMN needs lives in My Data, also fields that
+  only one service uses. Different rule sets name and format the same fact differently
+  ("date_of_birth", "birthdate"). Connecting them properly is a later puzzle. For the demo,
+  the service's binding does it explicitly:
+  - an input that matches a field already in My Data **refers to that field**, with a
+    conversion where the format differs (for example the province from the municipality);
+  - an input My Data does not have yet is **declared by the binding as a new field**, with
+    its type and labels in the service content. The app adds it to My Data and asks for it
+    the first time the service is checked. For the home battery: owner or tenant, the
+    costs, the landlord's permission, bankruptcy.
+  So My Data is the app's base fields plus the fields that services declare.
+- **Not asked of the citizen:** the amount already granted, which the citizen cannot know.
+  It is set to 0, so the result is "what you can get if budget remains". The application
+  date is the reference date: today (§5, peildatum).
+
+**5. Screens.**
+- The dashboard's themes and life events link to real overview pages. Now they open the
+  assistant.
+- A **theme page** lists its services.
+- A **life event page** shows its description and its services; for an EU life event, also
+  its Dutch narrower events.
+- The **dashboard** highlights a few life events (marked in the content).
+- **Later, the newer dashboard design:**
+  - After onboarding, the app checks every service it can run on My Data alone.
+  - It shows those with an interesting result: money to receive, or something to pay
+    unless you act.
+  - Services that need a questionnaire show as a suggestion only when My Data does not
+    already rule them out: in Flevoland, the home battery; elsewhere not.
+
+**6. Order of work.**
+1. Themes and life events as content, with their loading, validation and pages, and the
+   dashboard wired up.
+2. Links from Bram's service.
+3. The second service: multi-decision bindings, the questionnaire and the new My Data
+   fields.
+4. The dashboard scan.
+
+**Decided (13 December 2026):**
+- The home battery's links: themes economie and wonen, no life event.
+- Every input lives in My Data; services link shared fields by explicit bindings (above).
+- Bram's demo profile lives in Almere, Flevoland: a homeowner with solar panels.
+- Machine translations, marked as such, for the themes and life events.
+
+**Built (13 December 2026), on `feat/catalogue`:**
+- Themes and life events as content (`content/themes/`, `content/life-events/`, generated
+  by `scripts/gen-taxonomies.mjs`), with the theme and life-event pages and the dashboard's
+  carousels.
+- The home-battery service `subsidie-thuisbatterij-flevoland`: service and explanation in six
+  languages (Dutch draft, the rest machine-translated) and a binding that extends the binding
+  format:
+  - `decisions`: several decisions of one DMN, their outputs merged by name
+    (`RechtOpSubsidieThuisbatterij` and `BehaalbareHoogteSubsidie`);
+  - `fields`: My Data fields the service declares (`woning.relatie`,
+    `woning.toestemmingVerhuurder`, `energie.rekeningOpEigenNaam`, `persoon.failliet`,
+    `thuisbatterij.kosten`). The service document gives their words. Services that declare
+    the same id share the answer;
+  - `map` and `default` on a field leaf: a conversion table, here from the place of
+    residence (A04) to the province, and from the owner/tenant code to the DMN's values;
+  - `{ "system": "today" }` and `{ "constant": … }` leaves: today's date for the
+    application date, and 0 for the subsidies already granted, which the citizen cannot
+    know;
+  - `appliesWhen`: outside Flevoland the service does not apply, before anything is asked;
+  - `outputs.status` is optional: `inScope` true means computed.
+- Bram lives at a fictional address in Almere. The demo profile records him as the owner
+  (Kadaster), with the energy bill in his name and not bankrupt. The battery's cost is
+  left empty, so the check asks for it.
+- **My Data per service** (decided by the user, 13 December 2026: one page of all extra
+  fields of all services would not scale to thousands of services):
+  - My Data keeps the general sections (person, address, income) and gets "Gegevens per
+    regeling": a list of services. Those the citizen looked at come first, most recent
+    first, then those with some of their own data filled in, then the rest.
+  - Each service has a data page (`/mydata/regeling/[id]`) with every field its binding
+    reads: the person and address fields it uses, its own fields (the tax assessment for
+    the tax prognosis, the declared fields for the home battery), and a link to the income
+    list when it reads that.
+  - A field other services read too says so ("Ook gebruikt door"). Changing it on one page
+    changes it for all, and they are checked again. That is meant: the citizen sees which
+    services a change affects.
+  - The service page and the result screen link to the service's data page. Missing data
+    links there too. Saving goes back to the service.
+- **Legal references** (13 December 2026): a law reference is a BWB or CVDR id, so
+  regulations of provinces and municipalities link the same way national law does. A rule
+  in an explanation can list the articles it applies (`articles`); the Onderbouwing links
+  each. The home battery cites the Nadere regels Subsidie Thuisbatterij (CVDR750157,
+  version 2, in force since 1 October 2026) and article 12 of the Algemene
+  Subsidieverordening Flevoland 2023 (CVDR698884), which has the bankruptcy ground.
+- **For the CPRMV work** (found while doing the above, 13 December 2026):
+  - `/mcp` answers 307 with `Location: http://…/mcp/`, a downgrade to plain HTTP; `/mcp/`
+    works.
+  - `/raw` serves the CVDR XML as `application/octet-stream`, and a missing version
+    (`CVDR750157_3`) as an HTTP 200 JSON error.
+  - `/rules` for `CVDR750157_2`: `providedBy` is an OWMS literal (`Provincie: Flevoland`)
+    rather than a TOOI URI; `isOutputOf` names a service
+    `tooi/id/upl/cvdr/CVDR750157_2`, which is not a UPL entry; part ids carry spaces
+    (`"lid  1. "`).
+  - The CVDR metadata has the links a reader needs: `dcterms:isFormatOf` (the publication
+    in the Provinciaal Blad, `prb-2026-10902`) and `dcterms:source` (the legal basis, ASF
+    article 4). The CPRMV output could carry them.
+  - The DMN (version 26): the description of the 2027 ceiling says owners and tenants
+    have separate ceilings until 30 September 2027; article 6, third paragraph, says until
+    30 June 2027. Article 5 of version 2 sets a minimum cost of € 3,000 instead of a
+    minimum amount of € 750; the effect is the same. The DMN has no KnowledgeSource
+    elements, so the legal references live in the explanation for now.
+- The DMN is a test fixture (`test/fixtures/flevoland/`), with tests for the conversions,
+  the amounts and the not-applicable cases.
+
 ### Phase 9 — Android parity
 
 - Run on the Android emulator, fix platform differences, and add the `GeminiNanoProvider`

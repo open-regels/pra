@@ -25,7 +25,7 @@ export default function BasisScreen() {
 
   const e = content.explanation.doc;
   const env = renderEnv(result, content.explanation, data);
-  const laws = new Map(content.service.doc.legalResources.map((r) => [r.bwb, r]));
+  const laws = new Map(content.service.doc.legalResources.map((r) => [r.identifier, r]));
   const parameters = (at(result.outcome, 'parameters.waarden') as Parameter[] | undefined) ?? [];
   const number = (p: Parameter) =>
     p.eenheid === 'PROCENT' ? `${new Intl.NumberFormat(env.language, { maximumFractionDigits: 3 }).format(p.waarde)}%` : formatEuro(p.waarde, env.language);
@@ -47,7 +47,9 @@ export default function BasisScreen() {
                 {rule.legalBasis}
               </Text>
               {rule.outcome && <Text variant="bodyBold">{render(rule.outcome, env)}</Text>}
-              {law && <TextLink label={t('result.law')} icon="scale" onPress={() => openHref(law.uri)} />}
+              {rule.articles?.length
+                ? rule.articles.map((a) => <TextLink key={a.uri} label={a.title} icon="scale" onPress={() => openHref(a.uri)} />)
+                : law && <TextLink label={t('result.law')} icon="scale" onPress={() => openHref(law.uri)} />}
             </View>
           );
         })}

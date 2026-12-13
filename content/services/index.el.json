@@ -20,15 +20,39 @@
       "validFrom": "2026-01-01",
       "validUntil": "2028-01-01",
       "thematicAreas": [
-        "Φόροι",
-        "Σύνταξη"
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
       ],
       "lifeEvents": [
-        "Συνταξιοδότηση"
+        "https://open-regels.github.io/pra/content/life-events/met-pensioen"
       ],
       "output": {
         "type": "cprmv:DecisionModel",
         "decisionKey": "pa_prognose_2026"
+      }
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+      "type": "cpsv:PublicService",
+      "identifier": "subsidie-thuisbatterij-flevoland",
+      "title": "Επιδότηση οικιακής μπαταρίας, Φλέβολαντ",
+      "description": "Μένετε στο Φλέβολαντ και έχετε φωτοβολταϊκά; Η επαρχία καλύπτει το 25% του κόστους μιας οικιακής μπαταρίας, με ελάχιστο 750 € και μέγιστο 1.250 €. Ο προϋπολογισμός του 2026 έχει εξαντληθεί· μπορείτε να υποβάλετε ξανά αίτηση στις αρχές του 2027.",
+      "competentAuthority": {
+        "name": "Provincie Flevoland"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-12",
+      "validUntil": "2027-10-02",
+      "thematicAreas": [
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      ],
+      "lifeEvents": [],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "RechtOpSubsidieThuisbatterij"
       }
     }
   ]

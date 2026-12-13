@@ -29,6 +29,24 @@ const en: Translation = {
     greetingWithName: "{{greeting}}, {{name}}",
     news: 'News and tips',
   },
+  catalogue: {
+    themesIntro: "Schemes by topic, following the government's topic list.",
+    lifeEventsIntro: 'A lot changes at important moments in your life. See what you need to arrange.',
+    lifeEventsIntro_formal: 'A lot changes at important moments in your life. See what you need to arrange.',
+    services: 'Schemes in the app',
+    serviceCount_one: '{{count}} scheme',
+    serviceCount_other: '{{count}} schemes',
+    noServices: 'There are no schemes in the app here yet.',
+    partOf: 'Part of: {{title}}',
+    narrower: 'Includes',
+    others: 'More life events',
+    othersIntro: 'These do not fall under a European life event.',
+    readMore: 'See the checklist on rijksoverheid.nl (in Dutch)',
+    euSource: 'Life event from the European list (CPSV-AP).',
+    loadError: 'This could not be loaded.',
+    notFound: 'This topic does not exist (any more).',
+    machineTranslated: 'Machine-translated from Dutch.',
+  },
   regulations: {
     title: 'My Regulations',
     emptyTitle: 'No regulations yet',
@@ -61,6 +79,7 @@ const en: Translation = {
     viewResult_formal: 'View outcome',
   },
   regulation: {
+    "editData": "Your data for this scheme",
     checkTitle: 'What does this mean for you?',
     checkTitle_formal: 'What does this mean for you?',
     checkBody: 'The check uses the data in My data. Your data stays on your phone.',
@@ -213,6 +232,19 @@ const en: Translation = {
       "income_other": "{{count}} income sources",
       "assessment": "Box 2, box 3, deductions and provisional assessment"
     },
+    "perService": "Data per scheme",
+    "perServiceHint": "Choose a scheme to see which data it uses",
+    "perServiceIntro": "Choose a scheme to see and complete the data it uses. If schemes share a piece of data, you change it once, and the change applies to every scheme that uses it.",
+    "yourServices": "Your schemes",
+    "otherServices": "Other schemes",
+    "serviceDataTitle": "Data for this scheme",
+    "serviceDataIntro": "{{service}} uses this data. If you change something other schemes also use, they are checked again too.",
+    "alsoUsedBy": "Also used by: {{services}}",
+    "filledOf": "{{n}} of {{total}} filled in",
+    "saveAndBack": "Save and go back to the scheme",
+    "viewResult": "View the outcome",
+    "noFields": "This scheme uses no data you fill in here.",
+    "groupService": "For this scheme only",
     "notFilled": "Not filled in yet",
     "fields": {
       "D02": "Date of birth",
@@ -334,30 +366,6 @@ const en: Translation = {
     "fillAction": "Go to My data"
   },
   demo: {
-    themes: {
-      taxes: 'Taxes',
-      income: 'Work and income',
-      housing: 'Housing',
-      family: 'Family',
-      care: 'Care',
-      education: 'Education',
-      traffic: 'Transport',
-    },
-    lifeEvents: {
-      retirement: {
-        title: 'Retiring: what do I need to arrange?',
-        description:
-          'You receive a state pension and a pension. Check that the right tax is withheld, so you don’t have to pay back later.',
-      },
-      turning18: {
-        title: 'Turning 18: what do I need to arrange?',
-        description: 'You have just turned 18. There are a few important things you need to arrange.',
-      },
-      baby: {
-        title: 'Having a baby: what do I need to arrange?',
-        description: 'Registering the birth, applying for child benefit and arranging leave: here is what is involved.',
-      },
-    },
     news: [
       'Tax 2026: will you have to pay back?',
       'More than one benefit or pension? Watch the payroll tax credit',

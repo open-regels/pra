@@ -1,0 +1,79 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "type": "cpsv:PublicService",
+  "identifier": "subsidie-thuisbatterij-flevoland",
+  "title": "Subvención para batería doméstica, Flevoland",
+  "description": "¿Vive en Flevoland y tiene paneles solares? La provincia paga el 25 % del coste de una batería doméstica, con un mínimo de 750 € y un máximo de 1.250 €. El presupuesto de 2026 se ha agotado; podrá volver a solicitarla a principios de 2027.",
+  "competentAuthority": {
+    "name": "Provincie Flevoland"
+  },
+  "publisher": {
+    "name": "Open Regels (demonstratie)"
+  },
+  "validFrom": "2026-01-12",
+  "validUntil": "2027-10-02",
+  "thematicAreas": [
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+  ],
+  "lifeEvents": [],
+  "output": {
+    "type": "cprmv:DecisionModel",
+    "decisionKey": "RechtOpSubsidieThuisbatterij"
+  },
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "contactPoints": [
+    {
+      "name": "Provincia de Flevoland",
+      "telephone": "0320-265265",
+      "telephoneAbroad": "+31 320 265 265",
+      "openingHours": [
+        {
+          "days": "De lunes a viernes",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "contactPage": "https://www.flevoland.nl/contact",
+      "description": "Para preguntas sobre la subvención y su solicitud."
+    }
+  ],
+  "legalResources": [
+    {
+      "title": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland",
+      "identifier": "CVDR750157",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157"
+    },
+    {
+      "title": "Algemene Subsidieverordening Flevoland 2023",
+      "identifier": "CVDR698884",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884"
+    }
+  ],
+  "fields": {
+    "woning.relatie": {
+      "label": "¿Es usted propietario o inquilino de su vivienda?",
+      "options": {
+        "EIGENAAR": "Propietario",
+        "HUURDER": "Inquilino",
+        "ANDERS": "Otro, por ejemplo convivo con otros"
+      }
+    },
+    "woning.toestemmingVerhuurder": {
+      "label": "¿Tiene permiso por escrito del arrendador?",
+      "hint": "Solo si alquila."
+    },
+    "energie.rekeningOpEigenNaam": {
+      "label": "¿La factura de energía está a su nombre?"
+    },
+    "persoon.failliet": {
+      "label": "¿Ha sido declarado en quiebra?"
+    },
+    "thuisbatterij.kosten": {
+      "label": "¿Cuánto cuesta la batería doméstica, sin IVA?",
+      "hint": "El importe del presupuesto o de la factura."
+    }
+  }
+}
