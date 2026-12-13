@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- PRA app icon glyph: a speech bubble (the assistant) with a check (the regelingen check). -->
+  <path fill="#FFFFFF" d="M352 262h320a120 120 0 0 1 120 120v180a120 120 0 0 1-120 120H482l-150 112 30-112h-10a120 120 0 0 1-120-120V382a120 120 0 0 1 120-120z"/>
+  <path fill="none" stroke="#3737EE" stroke-width="64" stroke-linecap="round" stroke-linejoin="round" d="M392 474l92 92 160-170"/>
+  <circle cx="770" cy="282" r="64" fill="#FF9213"/>
+</svg>

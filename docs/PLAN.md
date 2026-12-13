@@ -609,6 +609,38 @@ releases go from `acc` to `main` by pull request (§11, D6). Nothing is committe
 - `docs/testing-guide.md` for testers, in Dutch and English: install, demo profile, what to
   try, how to give feedback.
 - **Exit:** someone outside the team installs the app from a link and runs the Bram case.
+- Built so far (December 2026), before any account is connected:
+  - **Tester builds use the fallback look.** EAS builds from what git tracks, and the 2024
+    design assets (Rijksoverheid Sans, illustrations, pictograms) are not in git: tester
+    builds get the system font and the open icons. Nothing proprietary leaves the Mac. A
+    clean copy of the tracked files bundles without them.
+  - **App icon and splash:** an original icon (a speech bubble with a check, on the PRA
+    blue-violet `#3737EE`, with an orange dot), for iOS (Icon Composer, `assets/pra.icon`)
+    and Android (adaptive icon with a monochrome layer). It uses the design tokens'
+    colours only, no proprietary artwork.
+  - **Privacy manifest** in `app.json`: no tracking, no data collected, and the
+    required-reason APIs that React Native and the Expo modules declare (collected from
+    their own `PrivacyInfo.xcprivacy` files, since Apple does not always read those of
+    static pods).
+  - **`eas.json`:** `preview` (internal distribution; Android APK) and `production`
+    (TestFlight and the Play internal track; build numbers kept by EAS, channel
+    `production`). No `development` profile: local development uses `npx expo run:ios`.
+  - **`docs/testing-guide.md`** in Dutch and English.
+  - **Expo project** `@bkaptijn/pra` (linked by `eas init`), and **EAS Update** with
+    `expo-updates`: runtime version from the app version, channels `preview` and
+    `production` from the build profiles.
+- Still to do:
+  - The Apple Developer account (personal or ICTU, not decided): the App Store Connect app
+    record for `nl.openregels.pra`, then `eas build --platform ios --profile production`
+    and `eas submit`.
+  - **Export compliance** is answered in App Store Connect at the first upload, not in
+    `app.json`: the app encrypts its own database with SQLCipher (AES), a standard
+    algorithm, which is not "Apple's encryption only". To be settled before the first
+    upload.
+  - The App Store privacy label (no data collected), the TestFlight internal group, then
+    the external group with a public link (Apple's beta review; give the reviewer the
+    demo profile steps from the testing guide).
+  - Android: `eas build --platform android --profile preview` for an APK link.
 
 ### Phase 9 — Android parity
 

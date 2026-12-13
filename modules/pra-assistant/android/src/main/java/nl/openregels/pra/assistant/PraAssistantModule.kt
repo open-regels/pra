@@ -15,17 +15,17 @@ class PraAssistantModule : Module() {
       mapOf("status" to "unavailable", "reason" to "notImplemented", "languages" to emptyList<String>())
     }
 
-    AsyncFunction("phrase") { _: String, _: String, _: Double ->
-      throw CodedException("ERR_UNAVAILABLE", "The on-device model is not available on Android yet", null)
-    }
+    AsyncFunction("phrase") { _: String, _: String, _: Double -> unavailable() }
 
-    AsyncFunction("classify") { _: String, _: String, _: List<String>, _: Double ->
-      throw CodedException("ERR_UNAVAILABLE", "The on-device model is not available on Android yet", null)
-    }
+    AsyncFunction("classify") { _: String, _: String, _: List<String>, _: Double -> unavailable() }
 
     AsyncFunction("embed") { ids: List<Int> ->
       val context = appContext.reactContext ?: throw CodedException("ERR_NO_CONTEXT", "The app context is not available", null)
       IntentModel.embed(context, ids)
     }
   }
+
+  // Declared with a result type: Expo needs one, and a lambda that only throws has none.
+  private fun unavailable(): Map<String, Any> =
+    throw CodedException("ERR_UNAVAILABLE", "The on-device model is not available on Android yet", null)
 }
