@@ -65,10 +65,15 @@ let initialising: Promise<void> | null = null;
  */
 export function initSession(): Promise<void> {
   initialising ??= (async () => {
+    // Start clean on a fresh install, and whenever onboarding has not finished: before that
+    // there is nothing to keep. The second case matters when the Keychain loses the app's
+    // items but its files stay (a reinstall under another signing team, a backup restored
+    // without this-device-only items): the database would be left without its key.
     const fresh = Storage.getItemSync(INSTALL_MARKER) !== '1';
-    if (fresh) await eraseAll();
+    const onboarded = !fresh && secrets.get('onboarded') === '1';
+    if (!onboarded) await eraseAll();
     AppState.addEventListener('change', onAppState);
-    update({ ready: true, onboarded: !fresh && secrets.get('onboarded') === '1' });
+    update({ ready: true, onboarded });
   })();
   return initialising;
 }
