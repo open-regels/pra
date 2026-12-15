@@ -47,15 +47,17 @@ jobs:
       - name: Build the web demo
         run: |
           # For each branch that has the web demo: the app as a single-page web build under
-          # <branch path>/demo/app/, the page with the phone outline around it, and (a stopgap,
-          # see scripts/web-demo-rules.mjs) copies of the DMNs while CPRMV refuses browsers.
+          # <branch path>/demo/app/, the page with the phone outline around it, the assistant's
+          # sentence model with ONNX Runtime Web, and (a stopgap, see
+          # scripts/web-demo-rules.mjs) copies of the DMNs while CPRMV refuses browsers.
           build() {
             branch=$1 base=$2 channel=$3
             if [ ! -f "$branch/web/demo/index.html" ]; then echo "$branch has no web demo"; return; fi
             (cd "$branch" && npm ci --no-audit --no-fund \
               && EXPO_PUBLIC_WEB_BASE_URL="$base/demo/app" EXPO_PUBLIC_CONTENT_CHANNEL="$channel" \
                  npx expo export --platform web --output-dir ../web-$branch/app \
-              && node scripts/web-demo-rules.mjs content ../web-$branch/app/stopgap-rules)
+              && node scripts/web-demo-rules.mjs content ../web-$branch/app/stopgap-rules \
+              && node scripts/web-demo-model.mjs ../web-$branch/app)
             cp "$branch/web/demo/index.html" "web-$branch/index.html"
           }
           build main /pra main

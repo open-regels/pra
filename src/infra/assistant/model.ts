@@ -37,8 +37,15 @@ export const onDeviceModel: OnDeviceModel | null =
       }
     : null;
 
-/** The sentence model; the native module opens it on first use, from the app's own files. */
-export const sentenceModel: SentenceModel | null = Platform.OS === 'web' ? null : { embed: (ids) => PraAssistant.embed(ids) };
+/**
+ * The sentence model; the native module opens it on first use, from the app's own files. In the
+ * web demo it is downloaded (66 MB) on first use, so the assistant starts that when it opens;
+ * <s></s> (ids 0 and 2) is the shortest input that loads it.
+ */
+export const sentenceModel: SentenceModel = {
+  embed: (ids) => PraAssistant.embed(ids),
+  prepare: Platform.OS === 'web' ? () => void PraAssistant.embed([0, 2]).catch(() => undefined) : undefined,
+};
 
 /** The assistant: the sentence model recognises questions; the language model options are off. */
 export const assistant = new AssistantService(onDeviceModel, { recognise: 'sentences', phrase: false }, sentenceModel);
