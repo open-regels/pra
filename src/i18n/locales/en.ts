@@ -365,6 +365,22 @@ const en: Translation = {
     "fillBody_formal": "Then the PRA can see which regulations fit you.",
     "fillAction": "Go to My data"
   },
+  webDemo: {
+    title: "The PRA in your browser",
+    title_formal: "The PRA in your browser",
+    body: "This is a demo. The app runs entirely in your browser: what you enter is not sent to a server.",
+    body_formal: "This is a demo. The app runs entirely in your browser: what you enter is not sent to a server.",
+    securityTitle: "Less safe than the app on a phone",
+    security: "The demo stores what you enter encrypted, in this browser only. A browser has no secure key store like a phone, and browser extensions and anyone using this browser profile can reach the stored data. So use the example profile, not your own details.",
+    security_formal: "The demo stores what you enter encrypted, in this browser only. A browser has no secure key store like a phone, and browser extensions and anyone using this browser profile can reach the stored data. So use the example profile, not your own details.",
+    retentionTitle: "How long the data stays",
+    retention: "The data stays in this browser until you remove it: with ‘Erase the app and start over’ under Settings, Security and privacy, or by clearing this site's data in your browser. If you do not open the demo for 30 days, it removes the data itself.",
+    retention_formal: "The data stays in this browser until you remove it: with ‘Erase the app and start over’ under Settings, Security and privacy, or by clearing this site's data in your browser. If you do not open the demo for 30 days, it removes the data itself.",
+    startBram: "Start with the example profile Bram",
+    startBramHint: "You only choose an access code. Then you see Bram's regulations straight away.",
+    startBramHint_formal: "You only choose an access code. Then you see Bram's regulations straight away.",
+    fullOnboarding: "Start with the introduction",
+  },
   demo: {
     news: [
       'Tax 2026: will you have to pay back?',

@@ -365,6 +365,22 @@ const de: Translation = {
     "fillBody_formal": "Dann sieht die PRA, welche Leistungen zu Ihnen passen.",
     "fillAction": "Zu Meine Daten"
   },
+  webDemo: {
+    title: "Die PRA in Ihrem Browser",
+    title_formal: "Die PRA in Ihrem Browser",
+    body: "Dies ist eine Demo. Die App läuft vollständig in Ihrem Browser: Was Sie eingeben, wird an keinen Server gesendet.",
+    body_formal: "Dies ist eine Demo. Die App läuft vollständig in Ihrem Browser: Was Sie eingeben, wird an keinen Server gesendet.",
+    securityTitle: "Weniger sicher als die App auf einem Telefon",
+    security: "Die Demo speichert Ihre Eingaben verschlüsselt, nur in diesem Browser. Ein Browser hat keinen sicheren Schlüsselspeicher wie ein Telefon, und Browsererweiterungen sowie alle, die dieses Browserprofil nutzen, können auf die gespeicherten Daten zugreifen. Verwenden Sie daher das Beispielprofil, nicht Ihre eigenen Daten.",
+    security_formal: "Die Demo speichert Ihre Eingaben verschlüsselt, nur in diesem Browser. Ein Browser hat keinen sicheren Schlüsselspeicher wie ein Telefon, und Browsererweiterungen sowie alle, die dieses Browserprofil nutzen, können auf die gespeicherten Daten zugreifen. Verwenden Sie daher das Beispielprofil, nicht Ihre eigenen Daten.",
+    retentionTitle: "Wie lange die Daten bleiben",
+    retention: "Die Daten bleiben in diesem Browser, bis Sie sie löschen: mit „App löschen und neu beginnen“ unter Einstellungen, Sicherheit und Datenschutz, oder indem Sie die Daten dieser Website im Browser löschen. Wenn Sie die Demo 30 Tage lang nicht öffnen, löscht sie die Daten selbst.",
+    retention_formal: "Die Daten bleiben in diesem Browser, bis Sie sie löschen: mit „App löschen und neu beginnen“ unter Einstellungen, Sicherheit und Datenschutz, oder indem Sie die Daten dieser Website im Browser löschen. Wenn Sie die Demo 30 Tage lang nicht öffnen, löscht sie die Daten selbst.",
+    startBram: "Mit dem Beispielprofil Bram beginnen",
+    startBramHint: "Sie wählen nur einen Zugangscode. Danach sehen Sie sofort Brams Leistungen.",
+    startBramHint_formal: "Sie wählen nur einen Zugangscode. Danach sehen Sie sofort Brams Leistungen.",
+    fullOnboarding: "Mit der Einführung beginnen",
+  },
   demo: {
     news: [
       'Steuer 2026: Musst du nachzahlen?',

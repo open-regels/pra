@@ -1,6 +1,6 @@
 // Non-sensitive app preferences (language, form of address), kept between launches.
 // Personal data never goes here: it goes to the encrypted store (phase 2).
-import Storage from 'expo-sqlite/kv-store';
+import Storage from './storage';
 import { useSyncExternalStore } from 'react';
 
 export type FormOfAddress = 'informal' | 'formal';

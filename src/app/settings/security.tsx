@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Alert, Switch, View } from 'react-native';
+import { Platform, Switch, View } from 'react-native';
 
 import { useT } from '@/i18n';
 import { session, type BiometricKind } from '@/infra/security/session';
-import { Button, Gutter, ListGroup, Screen, Text } from '@/ui';
+import { Button, Gutter, ListGroup, Notice, Screen, Text, confirmDestructive } from '@/ui';
 import { role } from '@/ui/tokens';
 
 export default function SecuritySettings() {
@@ -16,10 +16,7 @@ export default function SecuritySettings() {
   }, []);
 
   const erase = () =>
-    Alert.alert(t('lock.erase'), t('lock.forgotBody'), [
-      { text: t('lock.cancel'), style: 'cancel' },
-      { text: t('lock.erase'), style: 'destructive', onPress: () => session.eraseAndRestart() },
-    ]);
+    confirmDestructive({ title: t('lock.erase'), message: t('lock.forgotBody'), cancel: t('lock.cancel'), confirm: t('lock.erase'), onConfirm: () => session.eraseAndRestart() });
 
   return (
     <Screen title={t('settings.security')} back>
@@ -27,6 +24,13 @@ export default function SecuritySettings() {
         <Text variant="h1">{t('settings.security')}</Text>
         <Text variant="body">{t('onboarding.pinBody')}</Text>
       </Gutter>
+      {Platform.OS === 'web' && (
+        <Gutter>
+          <Notice icon="alert-triangle">{t('webDemo.security')}</Notice>
+          <Text variant="h3">{t('webDemo.retentionTitle')}</Text>
+          <Text variant="body">{t('webDemo.retention')}</Text>
+        </Gutter>
+      )}
       {bio && (
         <Gutter>
           <ListGroup>

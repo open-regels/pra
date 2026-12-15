@@ -365,6 +365,22 @@ const es: Translation = {
     "fillBody_formal": "Así la PRA ve qué prestaciones encajan con usted.",
     "fillAction": "Ir a Mis datos"
   },
+  webDemo: {
+    title: "La PRA en su navegador",
+    title_formal: "La PRA en su navegador",
+    body: "Esto es una demostración. La aplicación funciona por completo en su navegador: lo que introduce no se envía a ningún servidor.",
+    body_formal: "Esto es una demostración. La aplicación funciona por completo en su navegador: lo que introduce no se envía a ningún servidor.",
+    securityTitle: "Menos seguro que la aplicación en un teléfono",
+    security: "La demostración guarda lo que introduce cifrado, solo en este navegador. Un navegador no tiene un almacén seguro de claves como un teléfono, y las extensiones del navegador y cualquiera que use este perfil del navegador pueden acceder a los datos guardados. Por eso, use el perfil de ejemplo, no sus propios datos.",
+    security_formal: "La demostración guarda lo que introduce cifrado, solo en este navegador. Un navegador no tiene un almacén seguro de claves como un teléfono, y las extensiones del navegador y cualquiera que use este perfil del navegador pueden acceder a los datos guardados. Por eso, use el perfil de ejemplo, no sus propios datos.",
+    retentionTitle: "Cuánto tiempo se guardan los datos",
+    retention: "Los datos se quedan en este navegador hasta que los borre: con «Borrar la app y empezar de nuevo» en Ajustes, Seguridad y privacidad, o borrando los datos de este sitio en su navegador. Si no abre la demostración durante 30 días, ella misma los borra.",
+    retention_formal: "Los datos se quedan en este navegador hasta que los borre: con «Borrar la app y empezar de nuevo» en Ajustes, Seguridad y privacidad, o borrando los datos de este sitio en su navegador. Si no abre la demostración durante 30 días, ella misma los borra.",
+    startBram: "Empezar con el perfil de ejemplo Bram",
+    startBramHint: "Solo elige un código de acceso. Después ve enseguida las prestaciones de Bram.",
+    startBramHint_formal: "Solo elige un código de acceso. Después ve enseguida las prestaciones de Bram.",
+    fullOnboarding: "Empezar con la introducción",
+  },
   demo: {
     news: [
       'Impuestos 2026: ¿tendrás que pagar más?',

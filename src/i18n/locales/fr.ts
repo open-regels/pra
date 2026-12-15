@@ -365,6 +365,22 @@ const fr: Translation = {
     "fillBody_formal": "La PRA peut alors voir quels dispositifs vous correspondent.",
     "fillAction": "Aller à Mes données"
   },
+  webDemo: {
+    title: "La PRA dans votre navigateur",
+    title_formal: "La PRA dans votre navigateur",
+    body: "Ceci est une démo. L’application fonctionne entièrement dans votre navigateur : ce que vous saisissez n’est pas envoyé à un serveur.",
+    body_formal: "Ceci est une démo. L’application fonctionne entièrement dans votre navigateur : ce que vous saisissez n’est pas envoyé à un serveur.",
+    securityTitle: "Moins sûr que l’application sur un téléphone",
+    security: "La démo enregistre ce que vous saisissez de manière chiffrée, uniquement dans ce navigateur. Un navigateur n’a pas de stockage sécurisé des clés comme un téléphone, et les extensions du navigateur ainsi que toute personne utilisant ce profil de navigateur peuvent accéder aux données enregistrées. Utilisez donc le profil d’exemple, pas vos propres données.",
+    security_formal: "La démo enregistre ce que vous saisissez de manière chiffrée, uniquement dans ce navigateur. Un navigateur n’a pas de stockage sécurisé des clés comme un téléphone, et les extensions du navigateur ainsi que toute personne utilisant ce profil de navigateur peuvent accéder aux données enregistrées. Utilisez donc le profil d’exemple, pas vos propres données.",
+    retentionTitle: "Combien de temps les données restent",
+    retention: "Les données restent dans ce navigateur jusqu’à ce que vous les effaciez : avec « Effacer l’app et recommencer » dans Réglages, Sécurité et confidentialité, ou en effaçant les données de ce site dans votre navigateur. Si vous n’ouvrez pas la démo pendant 30 jours, elle les efface elle-même.",
+    retention_formal: "Les données restent dans ce navigateur jusqu’à ce que vous les effaciez : avec « Effacer l’app et recommencer » dans Réglages, Sécurité et confidentialité, ou en effaçant les données de ce site dans votre navigateur. Si vous n’ouvrez pas la démo pendant 30 jours, elle les efface elle-même.",
+    startBram: "Commencer avec le profil d’exemple Bram",
+    startBramHint: "Vous choisissez seulement un code d’accès. Ensuite, vous voyez tout de suite les dispositifs de Bram.",
+    startBramHint_formal: "Vous choisissez seulement un code d’accès. Ensuite, vous voyez tout de suite les dispositifs de Bram.",
+    fullOnboarding: "Commencer par l’introduction",
+  },
   demo: {
     news: [
       'Impôt 2026 : devras-tu payer un complément ?',

@@ -370,6 +370,22 @@ const nl = {
     "fillBody_formal": "Dan ziet de PRA welke regelingen bij u passen.",
     "fillAction": "Naar Mijn gegevens"
   },
+  webDemo: {
+    title: "De PRA in je browser",
+    title_formal: "De PRA in uw browser",
+    body: "Dit is een demo. De app werkt hier helemaal in je browser: wat je invoert gaat niet naar een server.",
+    body_formal: "Dit is een demo. De app werkt hier helemaal in uw browser: wat u invoert gaat niet naar een server.",
+    securityTitle: "Minder veilig dan de app op een telefoon",
+    security: "De demo bewaart wat je invoert versleuteld, alleen in deze browser. Een browser heeft geen beveiligde sleutelopslag zoals een telefoon, en browserextensies en iedereen die dit browserprofiel gebruikt, kunnen bij de opgeslagen gegevens. Gebruik daarom het voorbeeldprofiel, niet je eigen gegevens.",
+    security_formal: "De demo bewaart wat u invoert versleuteld, alleen in deze browser. Een browser heeft geen beveiligde sleutelopslag zoals een telefoon, en browserextensies en iedereen die dit browserprofiel gebruikt, kunnen bij de opgeslagen gegevens. Gebruik daarom het voorbeeldprofiel, niet uw eigen gegevens.",
+    retentionTitle: "Hoe lang de gegevens blijven",
+    retention: "De gegevens blijven in deze browser tot je ze wist: met ‘Wis de app en begin opnieuw’ bij Instellingen, Beveiliging en privacy, of door de sitegegevens in je browser te wissen. Open je de demo 30 dagen niet, dan wist hij ze zelf.",
+    retention_formal: "De gegevens blijven in deze browser tot u ze wist: met ‘Wis de app en begin opnieuw’ bij Instellingen, Beveiliging en privacy, of door de sitegegevens in uw browser te wissen. Opent u de demo 30 dagen niet, dan wist hij ze zelf.",
+    startBram: "Start met voorbeeldprofiel Bram",
+    startBramHint: "Je kiest alleen een toegangscode. Daarna zie je meteen de regelingen van Bram.",
+    startBramHint_formal: "U kiest alleen een toegangscode. Daarna ziet u meteen de regelingen van Bram.",
+    fullOnboarding: "Begin met de introductie",
+  },
   demo: {
     news: [
       'Belasting 2026: moet je straks bijbetalen?',

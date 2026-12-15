@@ -1,6 +1,6 @@
 // The content cache on the device. Service content is public, so it is kept in the plain
 // kv-store, like the rules: it can be shown before the app is unlocked.
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '../storage';
 
 import type { CachedDocument, ContentCache } from './document-register';
 

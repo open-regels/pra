@@ -12,3 +12,4 @@ export { Gutter, Screen } from './Screen';
 export { TabBar } from './TabBar';
 export { Text, type TextVariant } from './Text';
 export * as tokens from './tokens';
+export { confirmDestructive } from './confirm';

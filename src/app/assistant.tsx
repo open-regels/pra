@@ -12,7 +12,7 @@ import { notifications } from '@/features/assistant/notifications';
 import { useRegulations } from '@/features/regulations/store';
 import { useT } from '@/i18n';
 import { chats, useChats, type Chat, type Message } from '@/infra/assistant/chats';
-import { assistant } from '@/infra/assistant/model';
+import { assistant, sentenceModel } from '@/infra/assistant/model';
 import { Button, EmptyState, Icon, ListGroup, ListRow, Text, tokens } from '@/ui';
 
 const { role, layout, radius } = tokens;
@@ -27,6 +27,8 @@ export default function Assistant() {
   const [tab, setTab] = useState<Tab>('search');
   const [chat, setChat] = useState<Chat>(newChat);
   const [busy, setBusy] = useState(false);
+  // In the web demo the sentence model downloads on first use: start it now, not on the first question.
+  useEffect(() => sentenceModel.prepare?.(), []);
   const saved = useChats();
   const regulations = useRegulations(language);
   const asked = useRef(false);

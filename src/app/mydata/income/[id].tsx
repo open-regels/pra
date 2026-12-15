@@ -1,6 +1,6 @@
 // Add or edit one income source.
 import { router, useLocalSearchParams } from 'expo-router';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
 
 import { fieldsIn, type IncomeFieldId } from '@/domain/mydata/catalogue';
 import { removeIncomeSource, saveIncomeSource, sourceValue, type Value } from '@/domain/mydata/mydata';
@@ -9,7 +9,7 @@ import { FieldInput } from '@/features/mydata/FieldInput';
 import { useFieldForm } from '@/features/mydata/useFieldForm';
 import { useT } from '@/i18n';
 import { myData } from '@/infra/mydata-store';
-import { Button, Gutter, Notice, Screen, Text } from '@/ui';
+import { Button, Gutter, Notice, Screen, Text, confirmDestructive } from '@/ui';
 
 export default function IncomeSourceScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -32,17 +32,16 @@ function IncomeForm({ id }: { id: string | null }) {
   };
 
   const remove = () =>
-    Alert.alert(t('mydata.removeIncome'), t('mydata.removeConfirm'), [
-      { text: t('mydata.cancel'), style: 'cancel' },
-      {
-        text: t('mydata.remove'),
-        style: 'destructive',
-        onPress: () => {
-          myData.update((d) => removeIncomeSource(d, source!.id));
-          router.back();
-        },
+    confirmDestructive({
+      title: t('mydata.removeIncome'),
+      message: t('mydata.removeConfirm'),
+      cancel: t('mydata.cancel'),
+      confirm: t('mydata.remove'),
+      onConfirm: () => {
+        myData.update((d) => removeIncomeSource(d, source!.id));
+        router.back();
       },
-    ]);
+    });
 
   return (
     <Screen title={t('mydata.sections.income')} back>

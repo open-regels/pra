@@ -1,9 +1,10 @@
 // Encrypted local storage: the Keychain/Keystore for small secrets, and an SQLCipher
-// database for personal data. Nothing here leaves the device.
+// database for personal data. Nothing here leaves the device. On the web (the demo,
+// plan phase 9), vault.web.ts takes its place.
 import { getRandomBytes } from 'expo-crypto';
 import * as SecureStore from 'expo-secure-store';
 import * as SQLite from 'expo-sqlite';
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '../storage';
 
 const OPTS: SecureStore.SecureStoreOptions = {
   // Readable only while the phone is unlocked, never synced or restored to another device.
@@ -52,6 +53,25 @@ export function openVault(): SQLite.SQLiteDatabase {
   `);
   db = conn;
   return conn;
+}
+
+/**
+ * Opens the vault after the access code or biometrics. The access code is not needed here:
+ * the database key is in the Keychain. (The web vault derives its key from the code.)
+ */
+export async function unlockVault(_pin?: string): Promise<void> {
+  openVault();
+}
+
+/** The app locked itself again. Nothing to do here; the web vault forgets its key. */
+export function lockVault(): void {}
+
+/** A new access code. Nothing to do here: the database key does not depend on it. */
+export async function setVaultPin(_pin: string): Promise<void> {}
+
+/** Erases data left unused too long. Only the web demo does this; see vault.web.ts. */
+export async function applyRetention(): Promise<boolean> {
+  return false;
 }
 
 /** Small JSON documents in the encrypted database (profile, My Data sections). */

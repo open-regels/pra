@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRA</title>
+<script>
+  // GitHub Pages serves this page for every path it does not have. The web demo is a
+  // single-page app, so a direct link into it (or a reload on one of its screens) lands
+  // here: load the app's own page instead, at the same address, and the app opens the
+  // screen the address names.
+  (function () {
+    var apps = ['/pra/acc/demo/app', '/pra/demo/app'];
+    var path = location.pathname;
+    for (var i = 0; i < apps.length; i++) {
+      if (path === apps[i] || path.indexOf(apps[i] + '/') === 0) {
+        fetch(apps[i] + '/index.html', { credentials: 'omit' })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then(function (html) { document.open(); document.write(html); document.close(); })
+          .catch(function () { location.replace(apps[i] + '/'); });
+        return;
+      }
+    }
+  })();
+</script>
+</head>
+<body>
+<p>This page does not exist. See <a href="https://github.com/open-regels/pra">open-regels/pra</a>.</p>
+</body>
+</html>

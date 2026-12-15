@@ -2,13 +2,13 @@
 // returns to the same screen after unlocking. Face ID / fingerprint first when enabled,
 // the access code always.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MAX_ATTEMPTS, PIN_LENGTH } from '@/domain/security/pin';
 import { useT } from '@/i18n';
 import { session, type BiometricKind } from '@/infra/security/session';
-import { Button, Notice, PinPad, Pictogram, Text } from '@/ui';
+import { Button, Notice, PinPad, Pictogram, Text, confirmDestructive } from '@/ui';
 import { layout, role } from '@/ui/tokens';
 
 export function LockScreen() {
@@ -56,10 +56,7 @@ export function LockScreen() {
   };
 
   const forgot = () =>
-    Alert.alert(t('lock.forgot'), t('lock.forgotBody'), [
-      { text: t('lock.cancel'), style: 'cancel' },
-      { text: t('lock.erase'), style: 'destructive', onPress: () => session.eraseAndRestart() },
-    ]);
+    confirmDestructive({ title: t('lock.forgot'), message: t('lock.forgotBody'), cancel: t('lock.cancel'), confirm: t('lock.erase'), onConfirm: () => session.eraseAndRestart() });
 
   return (
     <View style={[StyleSheet.absoluteFill, styles.page, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 16 }]} accessibilityViewIsModal>

@@ -99,6 +99,8 @@ export type Recognition = {
  */
 export interface SentenceModel {
   embed(ids: number[]): Promise<{ embedding: number[]; ms: number }>;
+  /** Starts loading the model ahead of the first question, where loading takes long (the web). */
+  prepare?(): void;
 }
 
 /** The on-device model, as the assistant needs it. */
