@@ -1,6 +1,6 @@
 // The rule cache on the device. DMN documents are public, so they are kept in the plain
 // kv-store, not in the encrypted vault: the rules can load before the app is unlocked.
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '../storage';
 
 import type { CachedRules, RuleCache } from './cprmv-rule-source';
 

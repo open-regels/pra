@@ -1,6 +1,6 @@
 // Step 3: choose the access code (twice), then offer Face ID / fingerprint.
 // This step cannot be skipped: the app always requires the code or biometrics.
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
@@ -15,6 +15,7 @@ type Phase = 'choose' | 'confirm' | 'saving' | 'biometrics';
 
 export default function PinStep() {
   const { t } = useT();
+  const quick = useLocalSearchParams<{ quick?: string }>().quick === '1';
   const [phase, setPhase] = useState<Phase>('choose');
   const [first, setFirst] = useState('');
   const [value, setValue] = useState('');
@@ -48,7 +49,9 @@ export default function PinStep() {
       }
       setPhase('saving');
       await session.setPin(v);
-      if (bio) setPhase('biometrics');
+      // The web demo's quick start on Bram (onboarding/index.web.tsx) needs only the code.
+      if (quick) router.push('/onboarding/done');
+      else if (bio) setPhase('biometrics');
       else router.push('/onboarding/data');
     }
   };

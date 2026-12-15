@@ -1,14 +1,14 @@
 // My Data overview (plan phase 3): sections, the income list with the completeness
 // confirmation, demo profiles, and erase.
 import { router } from 'expo-router';
-import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { fieldsIn, type ProfileFieldId } from '@/domain/mydata/catalogue';
 import { confirmIncomeList, sourceValue, type MyData } from '@/domain/mydata/mydata';
 import { formatEuro } from '@/features/mydata/format';
 import { useT } from '@/i18n';
 import { myData, useMyData } from '@/infra/mydata-store';
-import { Button, Gutter, Icon, ListGroup, ListRow, Notice, Screen, Text } from '@/ui';
+import { Button, Gutter, Icon, ListGroup, ListRow, Notice, Screen, Text, confirmDestructive } from '@/ui';
 import { radius, role } from '@/ui/tokens';
 
 const filled = (d: MyData, group: 'person' | 'address') =>
@@ -24,10 +24,7 @@ export default function MyDataOverview() {
   };
 
   const clear = () =>
-    Alert.alert(t('mydata.clearAll'), t('mydata.clearConfirm'), [
-      { text: t('mydata.cancel'), style: 'cancel' },
-      { text: t('mydata.clearAll'), style: 'destructive', onPress: () => myData.clear() },
-    ]);
+    confirmDestructive({ title: t('mydata.clearAll'), message: t('mydata.clearConfirm'), cancel: t('mydata.cancel'), confirm: t('mydata.clearAll'), onConfirm: () => myData.clear() });
 
   return (
     <Screen title={t('mydata.title')} back>

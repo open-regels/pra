@@ -2,7 +2,7 @@
 // biometric and access-code checks. Locks at cold start and after time in the background.
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useSyncExternalStore } from 'react';
-import { AppState, type AppStateStatus } from 'react-native';
+import { AppState, Platform, type AppStateStatus } from 'react-native';
 
 import {
   createVerifier,
@@ -16,9 +16,9 @@ import { bookmarks } from '@/infra/bookmarks';
 import { prefs } from '@/infra/prefs';
 import { myData } from '@/infra/mydata-store';
 import { profile } from '@/infra/profile';
-import Storage from 'expo-sqlite/kv-store';
+import Storage from '../storage';
 
-import { eraseAll, openVault, randomBytes, secrets } from './vault';
+import { applyRetention, eraseAll, lockVault, randomBytes, secrets, setVaultPin, unlockVault } from './vault';
 
 /** PBKDF2 iterations for new codes. Measured on the simulator: see docs/security.md. */
 const ITERATIONS = 10_000;
@@ -50,7 +50,9 @@ function onAppState(s: AppStateStatus) {
   if (s === 'active') {
     const away = backgroundedAt === null ? 0 : Date.now() - backgroundedAt;
     backgroundedAt = null;
-    update({ covered: false, locked: state.locked || (state.onboarded && away > RELOCK_AFTER_MS) });
+    const relock = !state.locked && state.onboarded && away > RELOCK_AFTER_MS;
+    if (relock) lockVault();
+    update({ covered: false, locked: state.locked || relock });
   } else {
     if (s === 'background' && backgroundedAt === null) backgroundedAt = Date.now();
     update({ covered: true });
@@ -69,6 +71,8 @@ export function initSession(): Promise<void> {
     // there is nothing to keep. The second case matters when the Keychain loses the app's
     // items but its files stay (a reinstall under another signing team, a backup restored
     // without this-device-only items): the database would be left without its key.
+    // The web demo erases data left unused too long (plan phase 9); a no-op on the phone.
+    await applyRetention();
     const fresh = Storage.getItemSync(INSTALL_MARKER) !== '1';
     const onboarded = !fresh && secrets.get('onboarded') === '1';
     if (!onboarded) await eraseAll();
@@ -95,6 +99,7 @@ export const session = {
   async setPin(pin: string) {
     const v = await createVerifier(pin, randomBytes(16), ITERATIONS);
     secrets.set('pin', JSON.stringify(v));
+    await setVaultPin(pin);
     secrets.set('attempts', JSON.stringify({ failures: 0, blockedUntil: 0 }));
   },
 
@@ -119,11 +124,13 @@ export const session = {
     }
     secrets.set('attempts', JSON.stringify(next));
     if (ok && verifier.iterations !== ITERATIONS) await this.setPin(pin); // re-hash at the current cost
-    if (ok) this.unlocked();
+    if (ok) await this.unlocked(pin);
     return ok ? 'ok' : 'wrong';
   },
 
   async biometricKind(): Promise<BiometricKind> {
+    // A browser has no Face ID or fingerprint for the app; the web vault needs the code anyway.
+    if (Platform.OS === 'web') return null;
     if (!(await LocalAuthentication.hasHardwareAsync()) || !(await LocalAuthentication.isEnrolledAsync())) return null;
     const types = await LocalAuthentication.supportedAuthenticationTypesAsync();
     if (types.includes(LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION)) return 'face';
@@ -138,19 +145,20 @@ export const session = {
   /** Face ID / fingerprint. The access code stays the fallback, so the system passcode is not offered. */
   async unlockWithBiometrics(promptMessage: string, cancelLabel: string): Promise<boolean> {
     const r = await LocalAuthentication.authenticateAsync({ promptMessage, cancelLabel, disableDeviceFallback: true });
-    if (r.success) this.unlocked();
+    if (r.success) await this.unlocked();
     return r.success;
   },
 
-  unlocked() {
-    openVault();
+  /** The access code is passed on for the web vault, whose key is derived from it. */
+  async unlocked(pin?: string) {
+    await unlockVault(pin);
     update({ locked: false });
   },
 
-  completeOnboarding() {
+  async completeOnboarding() {
     secrets.set('onboarded', '1');
     Storage.setItemSync(INSTALL_MARKER, '1');
-    openVault();
+    await unlockVault();
     update({ onboarded: true, locked: false });
   },
 

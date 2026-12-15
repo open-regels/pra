@@ -794,6 +794,9 @@ recorded in the service content.
     works.
   - `/raw` serves the CVDR XML as `application/octet-stream`, and a missing version
     (`CVDR750157_3`) as an HTTP 200 JSON error.
+  - `/raw` sends no `Access-Control-Allow-Origin`, so a web page cannot read its answer;
+    allowing browser requests (FastAPI's `CORSMiddleware`, `GET` only) lets the web demo
+    (phase 9) drop its stopgap. Found 15 December 2026.
   - `/rules` for `CVDR750157_2`: `providedBy` is an OWMS literal (`Provincie: Flevoland`)
     rather than a TOOI URI; `isOutputOf` names a service
     `tooi/id/upl/cvdr/CVDR750157_2`, which is not a UPL entry; part ids carry spaces
@@ -809,7 +812,65 @@ recorded in the service content.
 - The DMN is a test fixture (`test/fixtures/flevoland/`), with tests for the conversions,
   the amounts and the not-applicable cases.
 
-### Phase 9 — Android parity
+### Phase 9 — Web demo on GitHub Pages (decided 15 December 2026)
+
+A page on the existing GitHub Pages site that runs the PRA in the browser, inside the outline
+of a phone. **For demonstration only.** It shows that the same code, the same DMNs and the
+same rule engine can run entirely in a browser, as an organisation might offer the PRA on
+its own website. It does not simulate iOS: it is the app's own web build.
+
+- **Where:** `https://open-regels.github.io/pra/demo/` from `main`, and
+  `https://open-regels.github.io/pra/acc/demo/` from `acc`, published by the existing Pages
+  workflow next to the content. The build uses the app's open look (no proprietary assets
+  in CI).
+- **The page:** a phone outline (CSS, not an image of an iPhone) around the app, with a
+  short text beside it on what the demo is. On a narrow screen the app fills the page
+  without the outline. Direct links (`/pra/demo/regelingen` and the like) open the right
+  screen.
+- **The build:** Expo's web target (react-native-web). `app.json` gets a static web output
+  and a base path; the native-only parts get web versions as platform files
+  (`*.web.ts`), so the phone apps do not change.
+- **Storage in the browser:**
+  - The personal data is encrypted with AES-GCM (WebCrypto). The key is derived from the
+    access code with PBKDF2 and kept in memory only while the app is unlocked. The
+    encrypted data is kept in the browser's local storage. On the phone the key lives in
+    the Keychain or Keystore instead, which a browser does not have.
+  - There is no Face ID or fingerprint in the browser: only the access code.
+- **What the user is told** (on the page beside the phone, and in the app on the web
+  before onboarding):
+  - The demo stores what you enter encrypted, in this browser only. Nothing is sent to a
+    server.
+  - This is less safe than the app on a phone: the browser has no secure key store, and
+    browser extensions and anyone using this browser profile can reach the stored data.
+    Use the example profile, not your own details.
+  - **Retention:** the data stays in this browser until you remove it. You can remove it
+    with "Remove my data" in Settings, or by clearing this site's data in the browser. The
+    demo also removes it by itself when it has not been opened for 30 days.
+- **The decision models:** fetched as on the phone. Operaton already allows browser
+  requests (`Access-Control-Allow-Origin: *`) for the key lookup. CPRMV `/raw` already
+  fetches the DMN from Operaton and passes it through (it does not redirect), but does not
+  send `Access-Control-Allow-Origin`, so a browser cannot read the answer.
+  - **The intended way (decided):** CPRMV allows browser requests. A small change in the
+    CPRMV API (FastAPI's CORS middleware); planned for the CPRMV work.
+  - **Until then, a stopgap:** the Pages workflow publishes a copy of each DMN the content
+    binds next to the demo, and the web build reads it from there **only** when CPRMV
+    cannot be reached from the browser. The code that does this says plainly that it is
+    a stopgap and that the app gets its rules through the CPRMV API. Removed once CPRMV
+    allows browser requests.
+- **The assistant's sentence model (MiniLM):** onnxruntime-web runs the same `.onnx` in the
+  browser; the tokenizer and the classifier are already TypeScript. It is loaded after the
+  page is shown; until then, and if it fails, the assistant works as before without it. The
+  file is 66 MB; a quantized model (about 17 MB) is tried, and kept only if the intent
+  tests still pass.
+- **The demo opens on Bram's example profile**, with onboarding still reachable, so a visitor
+  sees results at once.
+- **Order of work:** web storage and access code; the build, the Pages workflow and the DMN
+  stopgap; the phone-outline page and the notices; the sentence model.
+- **Exit:** the demo URL opens Bram's results in a desktop browser and on a phone's browser,
+  with the rules fetched from CPRMV (or the marked stopgap), and "Remove my data" leaves
+  nothing behind in the browser.
+
+### Phase 10 — Android parity
 
 - Run on the Android emulator, fix platform differences, and add the `GeminiNanoProvider`
   where supported.
@@ -820,7 +881,7 @@ Wallets (OpenID4VP; the 2024 EUDI work), applying with signing, background notif
 (2024 issue #487), Kijk vooruit, more services and life events, the remaining EU languages,
 and the business variant.
 
-### Ideas to explore (after phase 9)
+### Ideas to explore (after phase 10)
 
 Recorded in December 2026, after the phase 7 evaluation. None of these is planned yet.
 
@@ -872,4 +933,4 @@ Still open, with the recommendation we follow unless you say otherwise:
   watchman`; Apple Intelligence switched on in macOS.
 - **By phase 8:** an Apple Developer Program membership (personal or ICTU) and a free Expo
   account (`npx eas-cli login`).
-- **By phase 9:** Android Studio (SDK and emulator).
+- **By phase 10:** Android Studio (SDK and emulator).

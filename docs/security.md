@@ -86,5 +86,5 @@ it starts.
 - 5 digits is 100,000 combinations, and 10,000 JavaScript-speed iterations is a low cost
   per guess. That is fine with an attempt limit, but not against an offline attack on the
   verifier, which is another reason for the upgrade above (with native PBKDF2).
-- No screenshot blocking on Android yet (`FLAG_SECURE`); comes with Android parity (phase 9).
+- No screenshot blocking on Android yet (`FLAG_SECURE`); comes with Android parity (phase 10).
 - The unencrypted preferences reveal the chosen language and form of address.

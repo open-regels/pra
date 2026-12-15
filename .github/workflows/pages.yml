@@ -1,18 +1,18 @@
-name: Content
+name: Pages
 
-# Publishes the service register's content (content/, plan §6) on GitHub Pages, where the app
-# reads it: main at /pra/content/ (released apps) and acc at /pra/acc/content/ (builds with
-# EXPO_PUBLIC_CONTENT_CHANNEL=acc). Pages holds one site, so every run publishes both
-# branches. A change to content/ reaches the apps within the app's check interval (1 hour)
-# plus the Pages cache (about 10 minutes); no new build is needed.
+# Publishes on GitHub Pages, for both main and acc (Pages holds one site, so every run
+# publishes both branches):
+# - the service register's content (content/, plan §6), where the app reads it: main at
+#   /pra/content/ (released apps) and acc at /pra/acc/content/ (builds with
+#   EXPO_PUBLIC_CONTENT_CHANNEL=acc). A change reaches the apps within the app's check
+#   interval (1 hour) plus the Pages cache (about 10 minutes); no new build is needed.
+# - the web demo (plan phase 9), for a branch that has one: main at /pra/demo/ and acc at
+#   /pra/acc/demo/. Built from what git tracks, so it uses the app's open look.
 on:
   push:
     branches:
       - acc
       - main
-    paths:
-      - "content/**"
-      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -41,19 +41,43 @@ jobs:
           ref: acc
           path: acc
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Build the web demo
+        run: |
+          # For each branch that has the web demo: the app as a single-page web build under
+          # <branch path>/demo/app/, the page with the phone outline around it, and (a stopgap,
+          # see scripts/web-demo-rules.mjs) copies of the DMNs while CPRMV refuses browsers.
+          build() {
+            branch=$1 base=$2 channel=$3
+            if [ ! -f "$branch/web/demo/index.html" ]; then echo "$branch has no web demo"; return; fi
+            (cd "$branch" && npm ci --no-audit --no-fund \
+              && EXPO_PUBLIC_WEB_BASE_URL="$base/demo/app" EXPO_PUBLIC_CONTENT_CHANNEL="$channel" \
+                 npx expo export --platform web --output-dir ../web-$branch/app \
+              && node scripts/web-demo-rules.mjs content ../web-$branch/app/stopgap-rules)
+            cp "$branch/web/demo/index.html" "web-$branch/index.html"
+          }
+          build main /pra main
+          build acc /pra/acc acc
       - name: Assemble the site
         run: |
           mkdir -p site/acc
           touch site/.nojekyll
           if [ -d main/content ]; then cp -R main/content site/content; fi
           if [ -d acc/content ]; then cp -R acc/content site/acc/content; fi
+          if [ -d web-main ]; then cp -R web-main site/demo; fi
+          if [ -d web-acc ]; then cp -R web-acc site/acc/demo; fi
+          # One 404 page serves the whole site; it opens direct links into the demos.
+          if [ -f acc/web/404.html ]; then cp acc/web/404.html site/404.html; fi
           # Every published document must be valid JSON; the app checks the rest.
-          find site -name '*.json' -o -name '*.jsonld' | while read -r f; do
+          find site -path site/demo -prune -o -path site/acc/demo -prune -o \( -name '*.json' -o -name '*.jsonld' \) -print | while read -r f; do
             node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "$f" || { echo "::error file=$f::not valid JSON"; exit 1; }
           done
           printf '%s\n' '<!doctype html><meta charset="utf-8"><title>PRA content</title>' \
-            '<p>Service register content of the PRA app: <a href="content/services/index.nl.json">main</a>, <a href="acc/content/services/index.nl.json">acc</a>. See <a href="https://github.com/open-regels/pra">open-regels/pra</a>.</p>' > site/index.html
-          find site -type f | sort
+            '<p>Service register content of the PRA app: <a href="content/services/index.nl.json">main</a>, <a href="acc/content/services/index.nl.json">acc</a>. The web demo: <a href="demo/">main</a>, <a href="acc/demo/">acc</a>. See <a href="https://github.com/open-regels/pra">open-regels/pra</a>.</p>' > site/index.html
+          find site -type f -not -path 'site/demo/app/*' -not -path 'site/acc/demo/app/*' | sort
+          du -sh site/demo site/acc/demo 2>/dev/null || true
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
