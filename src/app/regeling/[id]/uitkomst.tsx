@@ -29,7 +29,8 @@ export default function ResultScreen() {
   const data = useMyData();
   const result = regulation?.result ?? null;
 
-  if (failed) {
+  // The run is over without a result for this service: it could not be checked.
+  if (failed || (!result && (state.status === 'ready' || state.status === 'error'))) {
     return (
       <Screen title={t('result.title')} back>
         <EmptyState icon="alert-triangle" title={t('regulation.notFound')} body={t('regulations.statusUnavailable')} />

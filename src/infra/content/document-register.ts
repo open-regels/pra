@@ -54,7 +54,10 @@ export const cacheKeyOf = ({ kind, identifier, language }: DocRef): string =>
   : `services/${identifier}/${kind}.${language}.json`;
 
 /** The publisher has no such document (as opposed to: could not be reached). */
-class NotPublished extends Error {}
+export class NotPublished extends Error {}
+
+/** What asking the publisher gave: the document, or word that the device's copy is current. */
+export type Retrieved = { doc: unknown; etag?: string } | { notModified: true };
 
 export abstract class DocumentRegister implements ServiceRegister {
   constructor(
@@ -64,6 +67,14 @@ export abstract class DocumentRegister implements ServiceRegister {
     private readonly clock: () => number = Date.now,
   ) {}
 
+  /**
+   * Answer from a copy first (the device's, else the build's) and ask the publisher in the
+   * background, for the next time: for a register whose documents take several requests to make.
+   * Asking with `refresh` still waits for the publisher.
+   */
+  protected readonly copyFirst: boolean = false;
+  private readonly refreshing = new Map<string, Promise<unknown>>();
+
   /** The URL of a document at this publisher. */
   protected abstract urlOf(ref: DocRef): string;
 
@@ -72,6 +83,18 @@ export abstract class DocumentRegister implements ServiceRegister {
     if (res.status === 404) throw new NotPublished();
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
+  }
+
+  /**
+   * Asks the publisher for a document: by default one request to its URL, with the device's
+   * ETag. A register whose documents are made of several answers overrides this.
+   */
+  protected async retrieve(ref: DocRef, etag?: string): Promise<Retrieved> {
+    const headers: Record<string, string> = { Accept: 'application/ld+json, application/json' };
+    if (etag) headers['If-None-Match'] = etag;
+    const res = await this.fetcher(this.urlOf(ref), { headers });
+    if (res.status === 304 && etag) return { notModified: true };
+    return { doc: await this.read(res), etag: res.headers.get('etag') ?? undefined };
   }
 
   protected notPublished(): never {
@@ -121,20 +144,30 @@ export abstract class DocumentRegister implements ServiceRegister {
 
     if (cached && !opts.refresh && now - cached.checkedAt < CONTENT_CHECK_INTERVAL_MS) return fromCache(cached);
 
+    const seeded = key in this.seed && check(this.seed[key]).length === 0;
+    if (this.copyFirst && !opts.refresh && (cached || seeded)) {
+      if (!this.refreshing.has(key)) {
+        // Never fails: without the publisher, the copy stays.
+        const run = this.load<T>(ref, check, { ...opts, refresh: true })
+          .catch(() => undefined)
+          .finally(() => this.refreshing.delete(key));
+        this.refreshing.set(key, run);
+      }
+      return cached ? fromCache(cached) : { doc: this.seed[key] as T, language, origin: 'seed' };
+    }
+
     let problem: unknown;
     try {
-      const headers: Record<string, string> = { Accept: 'application/ld+json, application/json' };
-      if (cached?.etag) headers['If-None-Match'] = cached.etag;
-      const res = await this.fetcher(this.urlOf(ref), { headers });
-      if (res.status === 304 && cached) {
-        const touched = { ...cached, checkedAt: now };
+      const got = await this.retrieve(ref, cached?.etag);
+      if ('notModified' in got) {
+        const touched = { ...cached!, checkedAt: now };
         this.cache.put(key, touched);
         return fromCache(touched);
       }
-      const doc = await this.read(res);
+      const { doc } = got;
       const problems = check(doc);
       if (problems.length > 0) throw new Error(`Refused ${key}: ${problems.slice(0, 3).join('; ')}`);
-      const entry: CachedDocument = { doc, language, etag: res.headers.get('etag') ?? undefined, checkedAt: now };
+      const entry: CachedDocument = { doc, language, etag: got.etag, checkedAt: now };
       this.cache.put(key, entry);
       return { doc: doc as T, language, origin: 'network', checkedAt: now };
     } catch (e) {
@@ -143,7 +176,7 @@ export abstract class DocumentRegister implements ServiceRegister {
 
     // Not reachable, or refused: the last good copy, then the build's own.
     if (cached) return fromCache(cached);
-    if (key in this.seed && check(this.seed[key]).length === 0) return { doc: this.seed[key] as T, language, origin: 'seed' };
+    if (seeded) return { doc: this.seed[key] as T, language, origin: 'seed' };
     if (problem instanceof NotPublished) throw new ContentUnavailableError(`Not published: ${key}`);
     throw new ContentUnavailableError(`Content unavailable: ${key} (${problem instanceof Error ? problem.message : String(problem)})`);
   }

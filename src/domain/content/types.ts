@@ -20,7 +20,8 @@ export type ServiceSummary = {
   title: string;
   description: string;
   competentAuthority: Organisation;
-  validFrom: string;
+  /** From when the service applies; without it, from no particular day (the register gives no period). */
+  validFrom?: string;
   /** Exclusive, as CPRMV's validUntil: on this day it is no longer valid. */
   validUntil?: string;
   /** Who publishes these texts; not necessarily the competent authority. */

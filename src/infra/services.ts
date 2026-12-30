@@ -8,7 +8,9 @@ import type { RuleSource } from '@/domain/rules/ports';
 import type { ServiceRegister } from '@/domain/content/register';
 
 import { KvContentCache } from './content/kv-content-cache';
-import { PAGES_BASE, publishedContentBase, PublishedContentServiceRegister, type ContentChannel } from './content/registers';
+import { CPRMV_BASE, PAGES_BASE, publishedContentBase, type ContentChannel } from './content/registers';
+import { RepositoryServiceRegister } from './content/repository-register';
+import REPOSITORY_SEED from './content/repository.seed.json';
 import { SEED } from './content/seed.generated';
 import { CprmvClient } from './rules/cprmv-client';
 import { CprmvRuleSource } from './rules/cprmv-rule-source';
@@ -18,13 +20,18 @@ import { OperatonKeyResolver } from './rules/operaton-key-resolver';
 import { PagesDmnStopgap } from './rules/pages-dmn-stopgap';
 
 /**
- * Which publication the app reads: `main` (released content, the default) or `acc` (content
- * under review). Set at build time with EXPO_PUBLIC_CONTENT_CHANNEL (inlined by Expo).
+ * Which publication of the themes and life events the app reads: `main` (released content, the
+ * default) or `acc` (content under review). Set at build time with EXPO_PUBLIC_CONTENT_CHANNEL
+ * (inlined by Expo). The services come from the service model repository, through the CPRMV API.
  */
 export const CONTENT_CHANNEL: ContentChannel = process.env.EXPO_PUBLIC_CONTENT_CHANNEL === 'acc' ? 'acc' : 'main';
 
 export const contentCache = new KvContentCache();
-export const serviceRegister: ServiceRegister = new PublishedContentServiceRegister(publishedContentBase(CONTENT_CHANNEL), contentCache, SEED);
+/**
+ * The services as the service model repository holds them (the CPSV editor publishes them there),
+ * read through the CPRMV API; themes and life events from GitHub Pages. Offline: the build's copy.
+ */
+export const serviceRegister: ServiceRegister = new RepositoryServiceRegister(CPRMV_BASE, publishedContentBase(CONTENT_CHANNEL), contentCache, { ...SEED, ...REPOSITORY_SEED });
 
 export const ruleCache = new KvRuleCache();
 /**
@@ -58,4 +65,5 @@ export function modelSearchEngine(language: string, refresh = false): Promise<Mo
   return engineFor.engine;
 }
 
-export const PA_PROGNOSE_ID = 'pa-prognose-inkomstenbelasting-2026';
+/** The PA's service in the repository (the Belastingdienst's Loonheffingen PA). */
+export const PA_PROGNOSE_ID = 'loonheffingen-pa';

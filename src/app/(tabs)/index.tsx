@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { featuredLifeEvents, servicesOfTheme } from '@/domain/content/catalogue';
 import { conceptIcon, illustrationOf, useCatalogue } from '@/features/catalogue/store';
@@ -8,7 +8,7 @@ import { useRegulations } from '@/features/regulations/store';
 import { useT } from '@/i18n';
 import { useMyData } from '@/infra/mydata-store';
 import { useProfile } from '@/infra/profile';
-import { Button, Carousel, Gutter, Notice, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text } from '@/ui';
+import { Button, Carousel, Gutter, Notice, LifeEventCard, MenuItem, NewsCard, Screen, SearchField, SectionHeader, Text, tokens } from '@/ui';
 
 function greetingKey(hour: number) {
   if (hour < 6) return 'dashboard.greetingNight';
@@ -48,6 +48,23 @@ export default function Dashboard() {
             {t('mydata.fillTitle')}. {t('mydata.fillBody')}
           </Notice>
           <Button label={t('mydata.fillAction')} appearance="secondary" onPress={() => router.push('/mydata')} />
+        </Gutter>
+      )}
+
+      {/* The first run is still going, or failed: say so rather than leave the place empty. */}
+      {!empty && regulations.items.length === 0 && regulations.status !== 'ready' && (
+        <Gutter gap={12}>
+          <SectionHeader title={t('regulations.title')} linkLabel={t('common.viewPage')} onLink={() => router.push('/regelingen')} />
+          {regulations.status === 'error' ? (
+            <Notice icon="alert-triangle">{t('regulations.statusUnavailable')}</Notice>
+          ) : (
+            <View style={{ gap: 8 }}>
+              <ActivityIndicator color={tokens.role.action} />
+              <Text variant="body" center>
+                {t('regulations.checking')}
+              </Text>
+            </View>
+          )}
         </Gutter>
       )}
 

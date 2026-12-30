@@ -8,6 +8,6 @@ Operaton (`https://operaton.open-regels.nl/engine-rest`), decision version 26, r
 
 SHA-256: `96ec1590f96454f154ff8a5462709aca0c52a988ef357d27d0cf702de1dea516`.
 
-`test/battery.test.ts` runs it with the binding in
-`content/services/subsidie-thuisbatterij-flevoland/binding.json`. When the model changes on
+`test/battery.test.ts` runs it with the binding of `thuisbatterij` in the service model
+repository, as last recorded (`src/infra/content/repository.seed.json`). When the model changes on
 Operaton, copy it again and update the version and hash above.

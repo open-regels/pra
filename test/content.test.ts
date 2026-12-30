@@ -13,14 +13,16 @@ import { CONTENT_CHECK_INTERVAL_MS, MemoryContentCache, type Fetcher, type Seed 
 import { CprmvServiceRegister, PublishedContentServiceRegister, publishedContentBase } from '../src/infra/content/registers';
 import { SEED } from '../src/infra/content/seed.generated';
 import { EdgeRuleEngine } from '../src/infra/rules/engine';
+import { CONTENT, PA } from './helpers/content';
 import { dmnXml } from './helpers/trace';
 
-// Every published document, keyed as the seed keys them (path under content/).
+// The themes and life events of content/, keyed as the seed keys them (path under content/).
 const FILES = Object.fromEntries(
   Object.entries(import.meta.glob('../content/**/*.json', { eager: true, import: 'default' })).map(([p, d]) => [p.replace('../content/', ''), d]),
 );
-const SERVICE = 'pa-prognose-inkomstenbelasting-2026';
-const doc = <T,>(path: string) => FILES[path] as T;
+const SERVICE = PA;
+// A document the app has offline: themes and life events from content/, services from the repository.
+const doc = <T,>(path: string) => CONTENT[path] as T;
 const NL = doc<ExplanationDocument>(`services/${SERVICE}/explanation.nl.json`);
 
 describe('published content', () => {
@@ -34,7 +36,10 @@ describe('published content', () => {
     expect(checkCatalog(catalog, lang)).toEqual([]);
     for (const s of catalog.services) {
       expect(checkService(doc(`services/${s.identifier}/service.${lang}.json`), lang)).toEqual([]);
-      expect(checkExplanation(doc(`services/${s.identifier}/explanation.${lang}.json`), lang)).toEqual([]);
+      // Dakisolatie and Zorgtoeslag explain themselves in Dutch and English only: the others read Dutch.
+      const explanation = doc(`services/${s.identifier}/explanation.${lang}.json`);
+      if (explanation) expect(checkExplanation(explanation, lang)).toEqual([]);
+      else expect(checkExplanation(doc(`services/${s.identifier}/explanation.nl.json`), 'nl')).toEqual([]);
       expect(checkBinding(doc(`services/${s.identifier}/binding.json`))).toEqual([]);
     }
   });
@@ -67,10 +72,10 @@ describe('published content', () => {
   });
 
   it('every rule’s law is one of its service’s laws, and its article links go to that law', () => {
-    const explanations = Object.entries(FILES).filter(([p]) => /^services\/[^/]+\/explanation\.\w+\.json$/.test(p));
+    const explanations = Object.entries(CONTENT).filter(([p]) => /^services\/[^/]+\/explanation\.\w+\.json$/.test(p));
     expect(explanations.length).toBeGreaterThan(6);
     for (const [path, doc] of explanations) {
-      const service = FILES[path.replace('explanation.', 'service.')] as ServiceDocument;
+      const service = CONTENT[path.replace('explanation.', 'service.')] as ServiceDocument;
       const laws = new Map(service.legalResources.map((r) => [r.identifier, r]));
       for (const [code, rule] of Object.entries((doc as ExplanationDocument).rules)) {
         if (!rule.legalResource) continue;
@@ -240,7 +245,7 @@ function fakeFetcher(routes: Record<string, Route | (() => Route)>) {
 const BASE = publishedContentBase('main');
 const url = (p: string) => `${BASE}/${p}`;
 
-function registerWith(f: { fetcher: Fetcher }, seed: Seed = SEED) {
+function registerWith(f: { fetcher: Fetcher }, seed: Seed = CONTENT) {
   let now = NOW.getTime();
   const cache = new MemoryContentCache();
   const register = new PublishedContentServiceRegister(BASE, cache, seed, f.fetcher, () => now);
@@ -305,7 +310,7 @@ describe('PublishedContentServiceRegister', () => {
   });
 
   it('falls back to Dutch for a language that is not published', async () => {
-    const seedWithoutFr = Object.fromEntries(Object.entries(SEED).filter(([k]) => !k.includes('.fr.')));
+    const seedWithoutFr = Object.fromEntries(Object.entries(CONTENT).filter(([k]) => !k.includes('.fr.')));
     const f = fakeFetcher({ [url(svcPath)]: { status: 200, body: svc }, [url(`services/${SERVICE}/service.fr.json`)]: { status: 404 } });
     const { register } = registerWith(f, seedWithoutFr);
     expect(await register.service(SERVICE, 'fr')).toMatchObject({ language: 'nl', origin: 'network' });
@@ -339,7 +344,7 @@ describe('CprmvServiceRegister (proposed endpoints)', () => {
 
   it('reads CPRMV’s HTTP 200 error bodies as errors', async () => {
     const f = fakeFetcher({ [`${CPRMV}/services/${SERVICE}?_language=nl&format=pra-jsonld`]: { status: 200, body: { error: 'unknown service' } } });
-    const register = new CprmvServiceRegister(CPRMV, new MemoryContentCache(), SEED, f.fetcher, () => NOW.getTime());
+    const register = new CprmvServiceRegister(CPRMV, new MemoryContentCache(), CONTENT, f.fetcher, () => NOW.getTime());
     expect((await register.service(SERVICE, 'nl')).origin).toBe('seed');
   });
 });
@@ -349,15 +354,16 @@ describe('models from the register', () => {
     const { register } = registerWith(fakeFetcher({}));
     const engine = await ModelSearchEngine.fromRegister(register, 'en', rules, new EdgeRuleEngine());
     const m = engine.getById(SERVICE)!;
-    expect(m.description).toMatchObject({ organisation: 'Belastingdienst', validFrom: '2026-01-01', validUntil: '2028-01-01' });
-    expect(m.validOnDate('2027-12-31')).toBe(true);
-    expect(m.validOnDate('2028-01-01')).toBe(false);
+    // The repository gives a service no period: it applies on any day.
+    expect(m.description).toMatchObject({ organisation: 'Directoraat-generaal Belastingdienst', validFrom: undefined, validUntil: undefined });
+    expect(m.validOnDate('2026-08-31')).toBe(true);
+    expect(m.validOnDate('2028-01-01')).toBe(true);
     const r = await m.test(myDataContext(demoProfile('bram'), NOW));
     expect(r).toMatchObject({ status: 'computed', indicative: true });
   });
 
   it('leaves out a service whose binding cannot be loaded', async () => {
-    const seed = Object.fromEntries(Object.entries(SEED).filter(([k]) => !k.endsWith('binding.json')));
+    const seed = Object.fromEntries(Object.entries(CONTENT).filter(([k]) => !k.endsWith('binding.json')));
     const { register } = registerWith(fakeFetcher({}), seed);
     expect((await ModelSearchEngine.fromRegister(register, 'nl', rules, new EdgeRuleEngine())).models).toEqual([]);
   });

@@ -106,12 +106,19 @@ npm test            # Vitest: domain, rules (including the DMNs as fixtures), co
 
 ### Change the content
 
-Services, explanations, bindings, themes and life events are JSON-LD files in
-[`content/`](content/). After editing, run `npm run content:seed` to update the copy the
-app carries offline; `npm test` checks every document. A push to `acc` or `main` publishes
-the content on GitHub Pages (`/pra/acc/content/` and `/pra/content/`), where the app picks
-it up within an hour, without a new build. Adding a service means adding its folder under
-`content/services/` and its entry in `content/services/index.*.json`.
+The services come from the service model repository
+([open-regels/service-repository](https://github.com/open-regels/service-repository)), read
+through the CPRMV API (`src/infra/content/repository-register.ts`): its CPSV-AP description,
+and the explanations and binding the CPSV editor publishes with it. A service shows in the
+app when its execution has a PRA channel and follows a binding and an explanation. Change a
+service in the CPSV editor; the app picks it up within an hour, without a new build. After a
+change, run `npm run content:record` (network) to update the copy the app carries offline
+(`src/infra/content/repository.seed.json`) and the answers the tests run on
+(`test/fixtures/repository/answers.json`); `npm test` checks every document.
+
+Themes and life events are JSON-LD files in [`content/`](content/). After editing, run
+`npm run content:seed` to update the offline copy. A push to `acc` or `main` publishes them
+on GitHub Pages (`/pra/acc/content/` and `/pra/content/`).
 
 ## Project layout
 

@@ -43,7 +43,8 @@ export async function runChecks(appLanguage: string, refresh = false): Promise<v
       .map((service) => ({ service, result: results.find((r) => r.serviceId === service.identifier) ?? null }))
       .filter((i) => i.result !== null);
     set({ status: 'ready', language, items });
-  } catch {
+  } catch (e) {
+    console.warn('The checks could not run:', e);
     if (id === runId) set({ ...state, status: 'error' });
   }
 }
