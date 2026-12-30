@@ -36,7 +36,7 @@ describe('published content', () => {
     expect(checkCatalog(catalog, lang)).toEqual([]);
     for (const s of catalog.services) {
       expect(checkService(doc(`services/${s.identifier}/service.${lang}.json`), lang)).toEqual([]);
-      // Dakisolatie and Zorgtoeslag explain themselves in Dutch and English only: the others read Dutch.
+      // ISDE and Zorgtoeslag explain themselves in Dutch and English only: the others read Dutch.
       const explanation = doc(`services/${s.identifier}/explanation.${lang}.json`);
       if (explanation) expect(checkExplanation(explanation, lang)).toEqual([]);
       else expect(checkExplanation(doc(`services/${s.identifier}/explanation.nl.json`), 'nl')).toEqual([]);

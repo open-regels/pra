@@ -1,21 +1,21 @@
 {
- "https://acc.cprmv.open-regels.nl/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10117": {
+ "https://acc.cprmv.open-regels.nl/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10005": {
   "status": 200,
   "body": {
    "total": 1,
    "page": 1,
    "page_size": 100,
-   "first": "/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10117&page=1&page_size=100",
+   "first": "/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10005&page=1&page_size=100",
    "previous": null,
    "next": null,
-   "last": "/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10117&page=1&page_size=100",
+   "last": "/organisations?register=roo-catalogus&id=https%3A%2F%2Fidentifier.overheid.nl%2Ftooi%2Fid%2Foorg%2Foorg10005&page=1&page_size=100",
    "items": [
     {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius",
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland",
      "type": "https://identifier.overheid.nl/tooi/def/ont/Overheidsorganisatie",
      "register": "roo-catalogus",
-     "rules": "/rules/ROOURIhttps%253A%252F%252Fidentifier.overheid.nl%252Ftooi%252Fid%252Foorg%252Foorg10117"
+     "rules": "/rules/ROOURIhttps%253A%252F%252Fidentifier.overheid.nl%252Ftooi%252Fid%252Foorg%252Foorg10005"
     }
    ]
   }
@@ -83,13 +83,13 @@
    ]
   }
  },
- "https://acc.cprmv.open-regels.nl/raw/PS_oorg10117_dakisolatie_2026-12-29_1,BIND_dakisolatie_oorg10117_2026-12-29_1": {
+ "https://acc.cprmv.open-regels.nl/raw/PS_oorg10005_isde-isolatie_2026-12-29_2,BIND_isde-isolatie_oorg10005_2026-12-29_1": {
   "status": 200,
   "body": {
    "@context": "../../context.jsonld",
-   "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/binding",
+   "id": "https://cprmv.open-regels.nl/rules/BIND_isde-isolatie_oorg10005_2026-12-29_1",
    "type": "pra:DecisionBinding",
-   "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+   "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
    "decisionKey": "bereken_isolatie_opties",
    "decisions": [
     "bereken_isolatie_opties"
@@ -239,13 +239,13 @@
    }
   }
  },
- "https://acc.cprmv.open-regels.nl/raw/PS_oorg10117_dakisolatie_2026-12-29_1,EXPL_dakisolatie-en_oorg10117_2026-12-29_1": {
+ "https://acc.cprmv.open-regels.nl/raw/PS_oorg10005_isde-isolatie_2026-12-29_2,EXPL_isde-isolatie-en_oorg10005_2026-12-29_1": {
   "status": 200,
   "body": {
    "@context": "../../context.jsonld",
-   "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/explanation.en",
+   "id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-en_oorg10005_2026-12-29_1",
    "type": "cprmv:Explanation",
-   "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+   "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
    "language": "en",
    "reviewStatus": "draft",
    "readingTimeMinutes": 3,
@@ -443,13 +443,13 @@
    "parameterLabels": {}
   }
  },
- "https://acc.cprmv.open-regels.nl/raw/PS_oorg10117_dakisolatie_2026-12-29_1,EXPL_dakisolatie-nl_oorg10117_2026-12-29_1": {
+ "https://acc.cprmv.open-regels.nl/raw/PS_oorg10005_isde-isolatie_2026-12-29_2,EXPL_isde-isolatie-nl_oorg10005_2026-12-29_1": {
   "status": 200,
   "body": {
    "@context": "../../context.jsonld",
-   "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/explanation.nl",
+   "id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-nl_oorg10005_2026-12-29_1",
    "type": "cprmv:Explanation",
-   "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+   "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
    "language": "nl",
    "reviewStatus": "draft",
    "readingTimeMinutes": 3,
@@ -6115,11 +6115,143 @@
    "parameterLabels": {}
   }
  },
- "https://acc.cprmv.open-regels.nl/rules/SC_oorg10005_2026-12-29_1,isde-isolatie?format=json-ld": {
+ "https://acc.cprmv.open-regels.nl/rules/SC_oorg10005_2026-12-29_2,isde-isolatie?format=json-ld": {
   "status": 200,
   "body": [
    {
-    "@id": "https://cprmv.open-regels.nl/rules/SC_oorg10005_2026-12-29_1",
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt",
+    "@type": [
+     "http://data.europa.eu/m8g/ContactPoint"
+    ],
+    "http://data.europa.eu/m8g/contactPage": [
+     {
+      "@id": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering",
+    "@type": [
+     "http://purl.org/vocab/cpsv#PublicService"
+    ],
+    "http://data.europa.eu/m8g/contactPoint": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt"
+     }
+    ],
+    "http://data.europa.eu/m8g/hasChannel": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web"
+     },
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/pra"
+     }
+    ],
+    "http://data.europa.eu/m8g/hasCompetentAuthority": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
+     }
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "Behandelen van ISDE-aanvragen en afgeven van de subsidiebeschikking."
+     }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "rvo-isde-isolatiemaatregelen-uitvoering"
+     }
+    ],
+    "http://purl.org/dc/terms/title": [
+     {
+      "@language": "nl",
+      "@value": "ISDE: subsidie voor isolatiemaatregelen: uitvoering"
+     }
+    ],
+    "http://purl.org/dc/terms/type": [
+     {
+      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#ExecutionProcess"
+     }
+    ],
+    "http://purl.org/vocab/cpsv#produces": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/output/beschikking"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#follows": [
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-en_oorg10005_2026-12-29_1"
+     },
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-nl_oorg10005_2026-12-29_1"
+     },
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/DMN1.3_bereken_isolatie_opties_2026-12-01_23"
+     },
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/BIND_isde-isolatie_oorg10005_2026-12-29_1"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon/contactpunt",
+    "@type": [
+     "http://data.europa.eu/m8g/ContactPoint"
+    ],
+    "http://data.europa.eu/m8g/openingHours": [
+     {
+      "@id": "_:n539fc7830e2e4e9b9ded7d87fca4be93b1"
+     }
+    ],
+    "http://data.europa.eu/m8g/telephone": [
+     {
+      "@value": "088 042 42 42"
+     }
+    ]
+   },
+   {
+    "@id": "_:n539fc7830e2e4e9b9ded7d87fca4be93b1",
+    "@type": [
+     "http://www.w3.org/2006/time#TemporalEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "ma–vr 08:30–17:00"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/dienstencatalogus/",
+    "@type": [
+     "http://purl.org/vocab/cpsv#PublicService"
+    ]
+   },
+   {
+    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_2",
+    "@type": [
+     "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "PS_oorg10005_isde-isolatie_2026-12-29_2"
+     }
+    ],
+    "http://purl.org/dc/terms/issued": [
+     {
+      "@type": "http://www.w3.org/2001/XMLSchema#date",
+      "@value": "2026-12-30"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#describes": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/"
+     }
+    ]
+   },
+   {
+    "@id": "https://cprmv.open-regels.nl/rules/SC_oorg10005_2026-12-29_2",
     "@type": [
      "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#ServiceCatalog"
     ],
@@ -6140,7 +6272,7 @@
     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#id": [
      {
       "@language": "nl",
-      "@value": "SC_oorg10005_2026-12-29_1"
+      "@value": "SC_oorg10005_2026-12-29_2"
      }
     ],
     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#isOutputOf": [
@@ -6151,7 +6283,7 @@
     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#publishedOn": [
      {
       "@type": "http://www.w3.org/2001/XMLSchema#date",
-      "@value": "2026-12-29"
+      "@value": "2026-12-30"
      }
     ],
     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#validFrom": [
@@ -6162,18 +6294,99 @@
     ],
     "https://standaarden.open-regels.nl/standards/cprmv/proposed#hasServiceDescription": [
      {
-      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_1"
+      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_2"
      }
     ]
    },
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt",
+    "@id": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen",
     "@type": [
-     "http://data.europa.eu/m8g/ContactPoint"
+     "http://xmlns.com/foaf/0.1/Document"
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon",
+    "@type": [
+     "http://data.europa.eu/m8g/Channel"
     ],
-    "http://data.europa.eu/m8g/contactPage": [
+    "http://data.europa.eu/m8g/ownedBy": [
      {
-      "@id": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen"
+      "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
+     }
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "RVO, telefonisch."
+     }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "telefoon"
+     }
+    ],
+    "http://purl.org/dc/terms/type": [
+     {
+      "@id": "http://data.europa.eu/snb/com-channel/c05134f579"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#contactPoint": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon/contactpunt"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web",
+    "@type": [
+     "http://data.europa.eu/m8g/Channel"
+    ],
+    "http://data.europa.eu/m8g/ownedBy": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
+     }
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "Aanvragen via mijn.rvo.nl."
+     }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "web"
+     }
+    ],
+    "http://purl.org/dc/terms/type": [
+     {
+      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#contactPoint": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/output/beschikking",
+    "@type": [
+     "http://data.europa.eu/m8g/Output"
+    ],
+    "http://purl.org/dc/terms/conformsTo": [
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/DMN1.3_bereken_isolatie_opties_2026-12-01_23"
+     }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "beschikking"
+     }
+    ],
+    "http://purl.org/dc/terms/title": [
+     {
+      "@language": "nl",
+      "@value": "Subsidiebeschikking ISDE isolatie"
      }
     ]
    },
@@ -6288,27 +6501,11 @@
     ]
    },
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/dienstencatalogus/",
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/pra",
     "@type": [
-     "http://purl.org/vocab/cpsv#PublicService"
-    ]
-   },
-   {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering",
-    "@type": [
-     "http://purl.org/vocab/cpsv#PublicService"
+     "http://data.europa.eu/m8g/Channel"
     ],
-    "http://data.europa.eu/m8g/contactPoint": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt"
-     }
-    ],
-    "http://data.europa.eu/m8g/hasChannel": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web"
-     }
-    ],
-    "http://data.europa.eu/m8g/hasCompetentAuthority": [
+    "http://data.europa.eu/m8g/ownedBy": [
      {
       "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
      }
@@ -6316,33 +6513,22 @@
     "http://purl.org/dc/terms/description": [
      {
       "@language": "nl",
-      "@value": "Behandelen van ISDE-aanvragen en afgeven van de subsidiebeschikking."
+      "@value": "Persoonlijke Regelingen Assistent: berekening en uitleg op het eigen apparaat."
      }
     ],
     "http://purl.org/dc/terms/identifier": [
      {
-      "@value": "rvo-isde-isolatiemaatregelen-uitvoering"
-     }
-    ],
-    "http://purl.org/dc/terms/title": [
-     {
-      "@language": "nl",
-      "@value": "ISDE: subsidie voor isolatiemaatregelen: uitvoering"
+      "@value": "pra"
      }
     ],
     "http://purl.org/dc/terms/type": [
      {
-      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#ExecutionProcess"
+      "@id": "http://data.europa.eu/snb/com-channel/c_8106f76d"
      }
     ],
-    "http://purl.org/vocab/cpsv#produces": [
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#channelType": [
      {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/output/beschikking"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#follows": [
-     {
-      "@id": "https://cprmv.open-regels.nl/rules/DMN1.3_bereken_isolatie_opties_2026-12-01_23"
+      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#PraChannel"
      }
     ]
    },
@@ -6371,70 +6557,6 @@
      {
       "@language": "en",
       "@value": "ServiceRegister"
-     }
-    ]
-   },
-   {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon",
-    "@type": [
-     "http://data.europa.eu/m8g/Channel"
-    ],
-    "http://data.europa.eu/m8g/ownedBy": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
-     }
-    ],
-    "http://purl.org/dc/terms/description": [
-     {
-      "@language": "nl",
-      "@value": "RVO, telefonisch."
-     }
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "telefoon"
-     }
-    ],
-    "http://purl.org/dc/terms/type": [
-     {
-      "@id": "http://data.europa.eu/snb/com-channel/c05134f579"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#contactPoint": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon/contactpunt"
-     }
-    ]
-   },
-   {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web",
-    "@type": [
-     "http://data.europa.eu/m8g/Channel"
-    ],
-    "http://data.europa.eu/m8g/ownedBy": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005"
-     }
-    ],
-    "http://purl.org/dc/terms/description": [
-     {
-      "@language": "nl",
-      "@value": "Aanvragen via mijn.rvo.nl."
-     }
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "web"
-     }
-    ],
-    "http://purl.org/dc/terms/type": [
-     {
-      "@id": "http://data.europa.eu/snb/com-channel/b37115f83e"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#contactPoint": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/kanaal/web/contactpunt"
      }
     ]
    },
@@ -6482,28 +6604,6 @@
     ]
    },
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/uitvoering/output/beschikking",
-    "@type": [
-     "http://data.europa.eu/m8g/Output"
-    ],
-    "http://purl.org/dc/terms/conformsTo": [
-     {
-      "@id": "https://cprmv.open-regels.nl/rules/DMN1.3_bereken_isolatie_opties_2026-12-01_23"
-     }
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "beschikking"
-     }
-    ],
-    "http://purl.org/dc/terms/title": [
-     {
-      "@language": "nl",
-      "@value": "Subsidiebeschikking ISDE isolatie"
-     }
-    ]
-   },
-   {
     "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning",
     "@type": [
      "http://purl.org/vocab/cpsv#PublicService"
@@ -6547,28 +6647,6 @@
     ]
    },
    {
-    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_1",
-    "@type": [
-     "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "PS_oorg10005_isde-isolatie_2026-12-29_1"
-     }
-    ],
-    "http://purl.org/dc/terms/issued": [
-     {
-      "@type": "http://www.w3.org/2001/XMLSchema#date",
-      "@value": "2026-12-29"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#describes": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/"
-     }
-    ]
-   },
-   {
     "@id": "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#PublicationMethod",
     "@type": [
      "http://www.w3.org/2004/02/skos/core#Concept"
@@ -6590,70 +6668,20 @@
       "@value": "PublicationMethod"
      }
     ]
-   },
-   {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/ondersteuning/kanaal/telefoon/contactpunt",
-    "@type": [
-     "http://data.europa.eu/m8g/ContactPoint"
-    ],
-    "http://data.europa.eu/m8g/openingHours": [
-     {
-      "@id": "_:n077d8e5f9da040cc8b7b5cbbb1889eb3b1"
-     }
-    ],
-    "http://data.europa.eu/m8g/telephone": [
-     {
-      "@value": "088 042 42 42"
-     }
-    ]
-   },
-   {
-    "@id": "_:n077d8e5f9da040cc8b7b5cbbb1889eb3b1",
-    "@type": [
-     "http://www.w3.org/2006/time#TemporalEntity"
-    ],
-    "http://purl.org/dc/terms/description": [
-     {
-      "@language": "nl",
-      "@value": "ma–vr 08:30–17:00"
-     }
-    ]
-   },
-   {
-    "@id": "https://www.rvo.nl/subsidies-financiering/isde/woningeigenaren/isolatiemaatregelen",
-    "@type": [
-     "http://xmlns.com/foaf/0.1/Document"
-    ]
    }
   ]
  },
- "https://acc.cprmv.open-regels.nl/rules/SC_oorg10117_2026-12-29_1,dakisolatie?format=json-ld": {
+ "https://acc.cprmv.open-regels.nl/rules/SC_oorg10117_2026-12-29_2,dakisolatie?format=json-ld": {
   "status": 200,
   "body": [
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/uitvoering/kanaal/pra",
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/uitvoering/kanaal/pa/contactpunt",
     "@type": [
-     "http://data.europa.eu/m8g/Channel"
+     "http://data.europa.eu/m8g/ContactPoint"
     ],
-    "http://purl.org/dc/terms/description": [
+    "http://data.europa.eu/m8g/contactPage": [
      {
-      "@language": "nl",
-      "@value": "Persoonlijke Regelingen Assistent: berekening en uitleg op het eigen apparaat."
-     }
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "pra"
-     }
-    ],
-    "http://purl.org/dc/terms/type": [
-     {
-      "@id": "http://data.europa.eu/snb/com-channel/c_8106f76d"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#channelType": [
-     {
-      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#PraChannel"
+      "@id": "https://lvg.open-regels.nl/"
      }
     ]
    },
@@ -6672,6 +6700,22 @@
     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#methodKind": [
      {
       "@id": "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#ServiceRegister"
+     }
+    ]
+   },
+   {
+    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_2",
+    "@type": [
+     "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "PS_oorg10005_isde-isolatie_2026-12-29_2"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#describes": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/"
      }
     ]
    },
@@ -6740,54 +6784,6 @@
     "@id": "https://lvg.open-regels.nl/",
     "@type": [
      "http://xmlns.com/foaf/0.1/Document"
-    ]
-   },
-   {
-    "@id": "https://cprmv.open-regels.nl/rules/SC_oorg10117_2026-12-29_1",
-    "@type": [
-     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#ServiceCatalog"
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#hasMethod": [
-     {
-      "@id": "https://cprmv.open-regels.nl/0.4.4/methods/git-service-repository"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#hasPart": [
-     {
-      "@list": [
-       {
-        "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/"
-       }
-      ]
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#id": [
-     {
-      "@language": "nl",
-      "@value": "SC_oorg10117_2026-12-29_1"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#isOutputOf": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dienstencatalogus/"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#publishedOn": [
-     {
-      "@type": "http://www.w3.org/2001/XMLSchema#date",
-      "@value": "2026-12-29"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#validFrom": [
-     {
-      "@type": "http://www.w3.org/2001/XMLSchema#date",
-      "@value": "2026-12-29"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#hasServiceDescription": [
-     {
-      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10117_dakisolatie_2026-12-29_1"
-     }
     ]
    },
    {
@@ -6864,9 +6860,6 @@
     "http://data.europa.eu/m8g/hasChannel": [
      {
       "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/uitvoering/kanaal/pa"
-     },
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/uitvoering/kanaal/pra"
      }
     ],
     "http://data.europa.eu/m8g/hasCompetentAuthority": [
@@ -6918,40 +6911,24 @@
     ]
    },
    {
-    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10117_dakisolatie_2026-12-29_1",
+    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10117_dakisolatie_2026-12-29_2",
     "@type": [
      "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
     ],
     "http://purl.org/dc/terms/identifier": [
      {
-      "@value": "PS_oorg10117_dakisolatie_2026-12-29_1"
+      "@value": "PS_oorg10117_dakisolatie_2026-12-29_2"
      }
     ],
     "http://purl.org/dc/terms/issued": [
      {
       "@type": "http://www.w3.org/2001/XMLSchema#date",
-      "@value": "2026-12-29"
+      "@value": "2026-12-30"
      }
     ],
     "https://standaarden.open-regels.nl/standards/cprmv/proposed#describes": [
      {
       "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/"
-     }
-    ]
-   },
-   {
-    "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_1",
-    "@type": [
-     "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "PS_oorg10005_isde-isolatie_2026-12-29_1"
-     }
-    ],
-    "https://standaarden.open-regels.nl/standards/cprmv/proposed#describes": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/"
      }
     ]
    },
@@ -7011,13 +6988,50 @@
     ]
    },
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/uitvoering/kanaal/pa/contactpunt",
+    "@id": "https://cprmv.open-regels.nl/rules/SC_oorg10117_2026-12-29_2",
     "@type": [
-     "http://data.europa.eu/m8g/ContactPoint"
+     "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#ServiceCatalog"
     ],
-    "http://data.europa.eu/m8g/contactPage": [
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#hasMethod": [
      {
-      "@id": "https://lvg.open-regels.nl/"
+      "@id": "https://cprmv.open-regels.nl/0.4.4/methods/git-service-repository"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#hasPart": [
+     {
+      "@list": [
+       {
+        "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/"
+       }
+      ]
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#id": [
+     {
+      "@language": "nl",
+      "@value": "SC_oorg10117_2026-12-29_2"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#isOutputOf": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dienstencatalogus/"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#publishedOn": [
+     {
+      "@type": "http://www.w3.org/2001/XMLSchema#date",
+      "@value": "2026-12-30"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#validFrom": [
+     {
+      "@type": "http://www.w3.org/2001/XMLSchema#date",
+      "@value": "2026-12-29"
+     }
+    ],
+    "https://standaarden.open-regels.nl/standards/cprmv/proposed#hasServiceDescription": [
+     {
+      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10117_dakisolatie_2026-12-29_2"
      }
     ]
    },
@@ -7122,7 +7136,7 @@
     ],
     "https://standaarden.open-regels.nl/standards/cprmv/proposed#requiresDescription": [
      {
-      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_1"
+      "@id": "https://cprmv.open-regels.nl/rules/PS_oorg10005_isde-isolatie_2026-12-29_2"
      }
     ]
    }
@@ -7407,7 +7421,7 @@
     ],
     "http://data.europa.eu/m8g/openingHours": [
      {
-      "@id": "_:nded588ea791349c78fd1ef6ca8c0f74fb1"
+      "@id": "_:nc60d5da7691d4a1fb4ccb16ad87442ecb1"
      }
     ],
     "http://data.europa.eu/m8g/telephone": [
@@ -7417,7 +7431,7 @@
     ]
    },
    {
-    "@id": "_:nded588ea791349c78fd1ef6ca8c0f74fb1",
+    "@id": "_:nc60d5da7691d4a1fb4ccb16ad87442ecb1",
     "@type": [
      "http://www.w3.org/2006/time#TemporalEntity"
     ],
@@ -7729,7 +7743,7 @@
     ],
     "http://data.europa.eu/m8g/openingHours": [
      {
-      "@id": "_:n98c271ff28684d3b8bec43a3b0bfe1c8b1"
+      "@id": "_:nfe3bfddc7f9a4d1fbfe958b6c3174e8fb1"
      }
     ],
     "http://data.europa.eu/m8g/telephone": [
@@ -7739,7 +7753,7 @@
     ]
    },
    {
-    "@id": "_:n98c271ff28684d3b8bec43a3b0bfe1c8b1",
+    "@id": "_:nfe3bfddc7f9a4d1fbfe958b6c3174e8fb1",
     "@type": [
      "http://www.w3.org/2006/time#TemporalEntity"
     ],
@@ -8316,7 +8330,7 @@
     ],
     "http://data.europa.eu/m8g/openingHours": [
      {
-      "@id": "_:naca302ad86644c88b67c7b044a2962eeb1"
+      "@id": "_:n3f1cb3fb994a41a695c68e9d3cd07c2ab1"
      }
     ],
     "http://data.europa.eu/m8g/telephone": [
@@ -8326,7 +8340,7 @@
     ]
    },
    {
-    "@id": "_:naca302ad86644c88b67c7b044a2962eeb1",
+    "@id": "_:n3f1cb3fb994a41a695c68e9d3cd07c2ab1",
     "@type": [
      "http://www.w3.org/2006/time#TemporalEntity"
     ],
@@ -8376,6 +8390,12 @@
     ]
    },
    {
+    "@id": "https://www.flevoland.nl/loket/subsidies",
+    "@type": [
+     "http://xmlns.com/foaf/0.1/Document"
+    ]
+   },
+   {
     "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/uitvoering/output/beschikking",
     "@type": [
      "http://data.europa.eu/m8g/Output"
@@ -8395,12 +8415,6 @@
       "@language": "nl",
       "@value": "Subsidiebeschikking thuisbatterij"
      }
-    ]
-   },
-   {
-    "@id": "https://www.flevoland.nl/loket/subsidies",
-    "@type": [
-     "http://xmlns.com/foaf/0.1/Document"
     ]
    },
    {
@@ -8563,6 +8577,49 @@
     ]
    },
    {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning",
+    "@type": [
+     "http://purl.org/vocab/cpsv#PublicService"
+    ],
+    "http://data.europa.eu/m8g/contactPoint": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning/kanaal/telefoon/contactpunt"
+     }
+    ],
+    "http://data.europa.eu/m8g/hasChannel": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning/kanaal/telefoon"
+     }
+    ],
+    "http://data.europa.eu/m8g/hasCompetentAuthority": [
+     {
+      "@id": "https://identifier.overheid.nl/tooi/id/provincie/pv24"
+     }
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "Vragen over de subsidie en uw aanvraag."
+     }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+     {
+      "@value": "flevoland-thuisbatterij-ondersteuning"
+     }
+    ],
+    "http://purl.org/dc/terms/title": [
+     {
+      "@language": "nl",
+      "@value": "Subsidie thuisbatterij: ondersteuning"
+     }
+    ],
+    "http://purl.org/dc/terms/type": [
+     {
+      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#SupportProcess"
+     }
+    ]
+   },
+   {
     "@id": "https://cprmv.open-regels.nl/rules/PS_pv24_thuisbatterij_2026-12-29_1",
     "@type": [
      "https://standaarden.open-regels.nl/standards/cprmv/proposed#ServiceDescription"
@@ -8720,10 +8777,10 @@
     ],
     "http://data.europa.eu/m8g/thematicArea": [
      {
-      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
      },
      {
-      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
      }
     ],
     "http://purl.org/dc/terms/description": [
@@ -8868,49 +8925,6 @@
       "@value": "PublicationMethod"
      }
     ]
-   },
-   {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning",
-    "@type": [
-     "http://purl.org/vocab/cpsv#PublicService"
-    ],
-    "http://data.europa.eu/m8g/contactPoint": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning/kanaal/telefoon/contactpunt"
-     }
-    ],
-    "http://data.europa.eu/m8g/hasChannel": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/ondersteuning/kanaal/telefoon"
-     }
-    ],
-    "http://data.europa.eu/m8g/hasCompetentAuthority": [
-     {
-      "@id": "https://identifier.overheid.nl/tooi/id/provincie/pv24"
-     }
-    ],
-    "http://purl.org/dc/terms/description": [
-     {
-      "@language": "nl",
-      "@value": "Vragen over de subsidie en uw aanvraag."
-     }
-    ],
-    "http://purl.org/dc/terms/identifier": [
-     {
-      "@value": "flevoland-thuisbatterij-ondersteuning"
-     }
-    ],
-    "http://purl.org/dc/terms/title": [
-     {
-      "@language": "nl",
-      "@value": "Subsidie thuisbatterij: ondersteuning"
-     }
-    ],
-    "http://purl.org/dc/terms/type": [
-     {
-      "@id": "https://standaarden.open-regels.nl/standards/cprmv/proposed#SupportProcess"
-     }
-    ]
    }
   ]
  },
@@ -8924,7 +8938,7 @@
     ],
     "http://data.europa.eu/m8g/openingHours": [
      {
-      "@id": "_:naca302ad86644c88b67c7b044a2962eeb1"
+      "@id": "_:n3f1cb3fb994a41a695c68e9d3cd07c2ab1"
      }
     ],
     "http://data.europa.eu/m8g/telephone": [
@@ -8934,7 +8948,7 @@
     ]
    },
    {
-    "@id": "_:naca302ad86644c88b67c7b044a2962eeb1",
+    "@id": "_:n3f1cb3fb994a41a695c68e9d3cd07c2ab1",
     "@type": [
      "http://www.w3.org/2006/time#TemporalEntity"
     ],
@@ -9629,10 +9643,10 @@
     ],
     "http://data.europa.eu/m8g/thematicArea": [
      {
-      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
      },
      {
-      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      "@id": "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
      }
     ],
     "http://purl.org/dc/terms/description": [
@@ -9799,34 +9813,6 @@
     ]
    },
    {
-    "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij2test/ondersteuning/kanaal/telefoon/contactpunt",
-    "@type": [
-     "http://data.europa.eu/m8g/ContactPoint"
-    ],
-    "http://data.europa.eu/m8g/openingHours": [
-     {
-      "@id": "_:n1ee67f874afd498b98e08a05b7468ae1b1"
-     }
-    ],
-    "http://data.europa.eu/m8g/telephone": [
-     {
-      "@value": "0320-265265"
-     }
-    ]
-   },
-   {
-    "@id": "_:n1ee67f874afd498b98e08a05b7468ae1b1",
-    "@type": [
-     "http://www.w3.org/2006/time#TemporalEntity"
-    ],
-    "http://purl.org/dc/terms/description": [
-     {
-      "@language": "nl",
-      "@value": "ma–vr 09:00–17:00"
-     }
-    ]
-   },
-   {
     "@id": "https://standaarden.open-regels.nl/standards/cprmv/0.4.4#PublicationMethod",
     "@type": [
      "http://www.w3.org/2004/02/skos/core#Concept"
@@ -9873,6 +9859,34 @@
     "http://purl.org/dc/terms/type": [
      {
       "@id": "http://data.europa.eu/snb/com-channel/b37115f83e"
+     }
+    ]
+   },
+   {
+    "@id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij2test/ondersteuning/kanaal/telefoon/contactpunt",
+    "@type": [
+     "http://data.europa.eu/m8g/ContactPoint"
+    ],
+    "http://data.europa.eu/m8g/openingHours": [
+     {
+      "@id": "_:nd51e14c2c52b46229768b5af2a393bf3b1"
+     }
+    ],
+    "http://data.europa.eu/m8g/telephone": [
+     {
+      "@value": "0320-265265"
+     }
+    ]
+   },
+   {
+    "@id": "_:nd51e14c2c52b46229768b5af2a393bf3b1",
+    "@type": [
+     "http://www.w3.org/2006/time#TemporalEntity"
+    ],
+    "http://purl.org/dc/terms/description": [
+     {
+      "@language": "nl",
+      "@value": "ma–vr 09:00–17:00"
      }
     ]
    },
@@ -9937,7 +9951,7 @@
      "name": "ISDE: subsidie voor isolatiemaatregelen",
      "type": null,
      "register": "git-service-repository",
-     "rules": "/rules/SC_oorg10005_2026-12-29_1,isde-isolatie",
+     "rules": "/rules/SC_oorg10005_2026-12-29_2,isde-isolatie",
      "organisation": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
      "rulesets": [
       "DMN1.3_bereken_isolatie_opties_2026-12-01_23"
@@ -9948,7 +9962,7 @@
      "name": "Dakisolatie: wat levert het op?",
      "type": null,
      "register": "git-service-repository",
-     "rules": "/rules/SC_oorg10117_2026-12-29_1,dakisolatie",
+     "rules": "/rules/SC_oorg10117_2026-12-29_2,dakisolatie",
      "organisation": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
      "rulesets": [
       "BIND_dakisolatie_oorg10117_2026-12-29_1",

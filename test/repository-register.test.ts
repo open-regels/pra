@@ -49,9 +49,9 @@ describe('the repository register', () => {
 
   it('lists only what the PRA can show: a PRA channel, a binding and an explanation', async () => {
     const { doc } = await registerOn(recordedFetcher(answers)).catalog('nl');
-    expect(doc.services.map((s) => s.identifier).sort()).toEqual(['dakisolatie', 'loonheffingen-pa', 'thuisbatterij', 'zorgtoeslag']);
-    // isde-isolatie has no PRA channel; thuisbatterij2test follows no binding
-    expect(Object.keys(answers).some((u) => u.includes(',isde-isolatie?'))).toBe(true);
+    expect(doc.services.map((s) => s.identifier).sort()).toEqual(['isde-isolatie', 'loonheffingen-pa', 'thuisbatterij', 'zorgtoeslag']);
+    // dakisolatie has no PRA channel any more; thuisbatterij2test follows no binding
+    expect(Object.keys(answers).some((u) => u.includes(',dakisolatie?'))).toBe(true);
     expect(Object.keys(answers).some((u) => u.includes(',thuisbatterij2test?'))).toBe(true);
   });
 
@@ -71,11 +71,11 @@ describe('the repository register', () => {
 
   it('gives the field labels of the explanation in the asked language', async () => {
     // No explanation in the repository labels its fields yet: one is given labels here.
-    const url = Object.keys(answers).find((u) => u.includes(',EXPL_dakisolatie-en_'))!;
+    const url = Object.keys(answers).find((u) => u.includes(',EXPL_isde-isolatie-en_'))!;
     const fields = { 'dak.oppervlakte': { label: 'Roof area', hint: 'In square metres.' } };
     const recording: Recording = { ...answers, [url]: { status: 200, body: { ...(answers[url].body as object), fields } } };
-    expect((await registerOn(recordedFetcher(recording)).service('dakisolatie', 'en')).doc.fields).toEqual(fields);
-    expect((await registerOn(recordedFetcher(answers)).service('dakisolatie', 'en')).doc.fields).toBeUndefined();
+    expect((await registerOn(recordedFetcher(recording)).service('isde-isolatie', 'en')).doc.fields).toEqual(fields);
+    expect((await registerOn(recordedFetcher(answers)).service('isde-isolatie', 'en')).doc.fields).toBeUndefined();
   });
 
   it('asks each answer once while composing the catalogue', async () => {
@@ -130,9 +130,9 @@ describe('the repository register', () => {
   });
 
   it('leaves out a service CPRMV cannot describe, and names an authority ROO does not know by its code', async () => {
-    const recording = without((u) => u.includes(',dakisolatie?') || u.includes('/organisations?'));
+    const recording = without((u) => u.includes(',isde-isolatie?') || u.includes('/organisations?'));
     const { doc } = await registerOn(recordedFetcher(recording)).catalog('nl');
-    expect(doc.services.map((s) => s.identifier)).not.toContain('dakisolatie');
+    expect(doc.services.map((s) => s.identifier)).not.toContain('isde-isolatie');
     expect(doc.services.find((s) => s.identifier === 'loonheffingen-pa')!.competentAuthority.name).toBe('oorg12368');
   });
 
@@ -174,16 +174,23 @@ describe('the example profiles with the repository’s services', () => {
     const bram = demoProfile('bram');
     expect(bram.asOf).toBe(DEMO_AS_OF);
     const results = await engine.search(myDataContext(bram, new Date('2026-12-30T10:00:00Z')));
-    expect(results.map((r) => r.serviceId).sort()).toEqual(['dakisolatie', 'loonheffingen-pa', 'thuisbatterij', 'zorgtoeslag']);
+    expect(results.map((r) => r.serviceId).sort()).toEqual(['isde-isolatie', 'loonheffingen-pa', 'thuisbatterij', 'zorgtoeslag']);
     expect(results.find((r) => r.serviceId === 'loonheffingen-pa')).toMatchObject({ status: 'computed' });
+    // His data answers every service but one: the home battery asks what it costs.
+    expect(Object.fromEntries(results.map((r) => [r.serviceId, r.missing.map((m) => m.code)]))).toEqual({
+      'isde-isolatie': [],
+      'loonheffingen-pa': [],
+      thuisbatterij: ['thuisbatterij.kosten'],
+      zorgtoeslag: [],
+    });
   });
 });
 
 describe('reading the repository', () => {
   it('an explanation’s language from its id', () => {
-    expect(explanationLanguage('EXPL_dakisolatie-en_oorg10117_2026-12-29_1')).toBe('en');
+    expect(explanationLanguage('EXPL_isde-isolatie-en_oorg10005_2026-12-29_1')).toBe('en');
     expect(explanationLanguage('EXPL_loonheffingen-pa-nl_oorg12368_2026-12-29_1')).toBe('nl');
-    expect(explanationLanguage('BIND_dakisolatie_oorg10117_2026-12-29_1')).toBeUndefined();
+    expect(explanationLanguage('BIND_isde-isolatie_oorg10005_2026-12-29_1')).toBeUndefined();
   });
 
   it('a narrower TOP theme as its top concept, once', () => {

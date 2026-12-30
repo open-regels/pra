@@ -1,9 +1,597 @@
 {
- "services/dakisolatie/binding.json": {
+ "services/index.de.json": {
+  "language": "de",
+  "reviewStatus": "machine-translated",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidie voor isolatiemaatregelen",
+    "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Zorgtoeslag 2026",
+    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Subsidie thuisbatterij",
+    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/index.el.json": {
+  "language": "el",
+  "reviewStatus": "machine-translated",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidie voor isolatiemaatregelen",
+    "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Zorgtoeslag 2026",
+    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Subsidie thuisbatterij",
+    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/index.en.json": {
+  "language": "en",
+  "reviewStatus": "machine-translated",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidy for insulation measures",
+    "description": "Example (draft): with the Investment subsidy for sustainable energy and energy saving (ISDE), homeowners get a subsidy for, among other things, roof insulation (Regeling nationale EZK- en LNV-subsidies, article 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Income tax 2026: pay extra or get money back?",
+    "description": "Do you receive AOW and a pension or annuity? Then each payer withholds wage tax separately. This calculation adds up all your income and shows whether you will probably have to pay extra or get money back for 2026.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Healthcare allowance 2026",
+    "description": "Example (draft): the healthcare allowance is a contribution towards the cost of your health insurance. Whether you are entitled and how much you get depends on your income, your assets and whether you have an allowance partner.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Home battery subsidy",
+    "description": "Do you live in Flevoland and have solar panels? The province pays 25% of the cost of a home battery, at least € 750 and at most € 1,250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/index.es.json": {
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidie voor isolatiemaatregelen",
+    "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Zorgtoeslag 2026",
+    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Subsidie thuisbatterij",
+    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/index.fr.json": {
+  "language": "fr",
+  "reviewStatus": "machine-translated",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidie voor isolatiemaatregelen",
+    "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Zorgtoeslag 2026",
+    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Subsidie thuisbatterij",
+    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/index.nl.json": {
+  "language": "nl",
+  "reviewStatus": "draft",
+  "services": [
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+    "identifier": "isde-isolatie",
+    "title": "ISDE: subsidie voor isolatiemaatregelen",
+    "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+     "name": "Rijksdienst voor Ondernemend Nederland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "bereken_isolatie_opties"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
+    "identifier": "loonheffingen-pa",
+    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
+    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
+     "name": "Directoraat-generaal Belastingdienst"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "pa_prognose_2026"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
+    "identifier": "zorgtoeslag",
+    "title": "Zorgtoeslag 2026",
+    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
+     "name": "Directoraat-generaal Toeslagen"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "zorgtoeslag_resultaat"
+    }
+   },
+   {
+    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
+    "identifier": "thuisbatterij",
+    "title": "Subsidie thuisbatterij",
+    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
+    "competentAuthority": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "publisher": {
+     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
+     "name": "provincie Flevoland"
+    },
+    "thematicAreas": [
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
+    ],
+    "lifeEvents": [],
+    "output": {
+     "type": "cprmv:DecisionModel",
+     "decisionKey": "RechtOpSubsidieThuisbatterij"
+    }
+   }
+  ]
+ },
+ "services/isde-isolatie/binding.json": {
   "@context": "../../context.jsonld",
-  "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/binding",
+  "id": "https://cprmv.open-regels.nl/rules/BIND_isde-isolatie_oorg10005_2026-12-29_1",
   "type": "pra:DecisionBinding",
-  "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+  "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
   "decisionKey": "bereken_isolatie_opties",
   "decisions": [
    "bereken_isolatie_opties"
@@ -152,11 +740,11 @@
    ]
   }
  },
- "services/dakisolatie/explanation.en.json": {
+ "services/isde-isolatie/explanation.en.json": {
   "@context": "../../context.jsonld",
-  "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/explanation.en",
+  "id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-en_oorg10005_2026-12-29_1",
   "type": "cprmv:Explanation",
-  "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+  "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
   "language": "en",
   "reviewStatus": "draft",
   "readingTimeMinutes": 3,
@@ -353,11 +941,11 @@
   },
   "parameterLabels": {}
  },
- "services/dakisolatie/explanation.nl.json": {
+ "services/isde-isolatie/explanation.nl.json": {
   "@context": "../../context.jsonld",
-  "id": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg/explanation.nl",
+  "id": "https://cprmv.open-regels.nl/rules/EXPL_isde-isolatie-nl_oorg10005_2026-12-29_1",
   "type": "cprmv:Explanation",
-  "explains": "https://open-regels.github.io/pra/content/services/dakisolatie-lvg",
+  "explains": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
   "language": "nl",
   "reviewStatus": "draft",
   "readingTimeMinutes": 3,
@@ -554,18 +1142,18 @@
   },
   "parameterLabels": {}
  },
- "services/dakisolatie/service.de.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Dakisolatie: wat levert het op?",
-  "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
+ "services/isde-isolatie/service.de.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidie voor isolatiemaatregelen",
+  "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -578,7 +1166,13 @@
   },
   "language": "de",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
@@ -587,18 +1181,18 @@
    }
   ]
  },
- "services/dakisolatie/service.el.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Dakisolatie: wat levert het op?",
-  "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
+ "services/isde-isolatie/service.el.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidie voor isolatiemaatregelen",
+  "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -611,7 +1205,13 @@
   },
   "language": "el",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
@@ -620,18 +1220,18 @@
    }
   ]
  },
- "services/dakisolatie/service.en.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Roof insulation: what does it bring?",
-  "description": "Example (draft): see what roof insulation could bring for your home, and whether you can get a subsidy (ISDE). Part of the Wonen pages in MijnOverheid.",
+ "services/isde-isolatie/service.en.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidy for insulation measures",
+  "description": "Example (draft): with the Investment subsidy for sustainable energy and energy saving (ISDE), homeowners get a subsidy for, among other things, roof insulation (Regeling nationale EZK- en LNV-subsidies, article 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -644,7 +1244,13 @@
   },
   "language": "en",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
@@ -653,18 +1259,18 @@
    }
   ]
  },
- "services/dakisolatie/service.es.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Dakisolatie: wat levert het op?",
-  "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
+ "services/isde-isolatie/service.es.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidie voor isolatiemaatregelen",
+  "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -677,7 +1283,13 @@
   },
   "language": "es",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
@@ -686,18 +1298,18 @@
    }
   ]
  },
- "services/dakisolatie/service.fr.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Dakisolatie: wat levert het op?",
-  "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
+ "services/isde-isolatie/service.fr.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidie voor isolatiemaatregelen",
+  "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -710,7 +1322,13 @@
   },
   "language": "fr",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
@@ -719,18 +1337,18 @@
    }
   ]
  },
- "services/dakisolatie/service.nl.json": {
-  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-  "identifier": "dakisolatie",
-  "title": "Dakisolatie: wat levert het op?",
-  "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
+ "services/isde-isolatie/service.nl.json": {
+  "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/rijksdienst-voor-ondernemend-nederland/isde-isolatie/",
+  "identifier": "isde-isolatie",
+  "title": "ISDE: subsidie voor isolatiemaatregelen",
+  "description": "Voorbeeld (concept): Met de Investeringssubsidie duurzame energie en energiebesparing (ISDE) krijgen woningeigenaren subsidie voor onder meer dakisolatie (Regeling nationale EZK- en LNV-subsidies, artikel 4.5.2).",
   "competentAuthority": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "publisher": {
-   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-   "name": "Logius"
+   "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10005",
+   "name": "Rijksdienst voor Ondernemend Nederland"
   },
   "thematicAreas": [
    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
@@ -743,600 +1361,18 @@
   },
   "language": "nl",
   "reviewStatus": "draft",
-  "contactPoints": [],
+  "contactPoints": [
+   {
+    "name": "RVO, telefonisch.",
+    "telephone": "088 042 42 42",
+    "description": "ma–vr 08:30–17:00"
+   }
+  ],
   "legalResources": [
    {
     "title": "BWBR0035474",
     "identifier": "BWBR0035474",
     "uri": "https://wetten.overheid.nl/BWBR0035474/"
-   }
-  ]
- },
- "services/index.de.json": {
-  "language": "de",
-  "reviewStatus": "machine-translated",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Dakisolatie: wat levert het op?",
-    "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
-    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Zorgtoeslag 2026",
-    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Subsidie thuisbatterij",
-    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
-   }
-  ]
- },
- "services/index.el.json": {
-  "language": "el",
-  "reviewStatus": "machine-translated",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Dakisolatie: wat levert het op?",
-    "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
-    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Zorgtoeslag 2026",
-    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Subsidie thuisbatterij",
-    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
-   }
-  ]
- },
- "services/index.en.json": {
-  "language": "en",
-  "reviewStatus": "machine-translated",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Roof insulation: what does it bring?",
-    "description": "Example (draft): see what roof insulation could bring for your home, and whether you can get a subsidy (ISDE). Part of the Wonen pages in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Income tax 2026: pay extra or get money back?",
-    "description": "Do you receive AOW and a pension or annuity? Then each payer withholds wage tax separately. This calculation adds up all your income and shows whether you will probably have to pay extra or get money back for 2026.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Healthcare allowance 2026",
-    "description": "Example (draft): the healthcare allowance is a contribution towards the cost of your health insurance. Whether you are entitled and how much you get depends on your income, your assets and whether you have an allowance partner.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Home battery subsidy",
-    "description": "Do you live in Flevoland and have solar panels? The province pays 25% of the cost of a home battery, at least € 750 and at most € 1,250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
-   }
-  ]
- },
- "services/index.es.json": {
-  "language": "es",
-  "reviewStatus": "machine-translated",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Dakisolatie: wat levert het op?",
-    "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
-    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Zorgtoeslag 2026",
-    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Subsidie thuisbatterij",
-    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
-   }
-  ]
- },
- "services/index.fr.json": {
-  "language": "fr",
-  "reviewStatus": "machine-translated",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Dakisolatie: wat levert het op?",
-    "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
-    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Zorgtoeslag 2026",
-    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Subsidie thuisbatterij",
-    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
-   }
-  ]
- },
- "services/index.nl.json": {
-  "language": "nl",
-  "reviewStatus": "draft",
-  "services": [
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/logius/dakisolatie/",
-    "identifier": "dakisolatie",
-    "title": "Dakisolatie: wat levert het op?",
-    "description": "Voorbeeld (concept): Bekijk wat dakisolatie voor uw woning kan opleveren en of u subsidie (ISDE) kunt krijgen. Een onderdeel van de Wonen-pagina's in MijnOverheid.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg10117",
-     "name": "Logius"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "bereken_isolatie_opties"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-belastingdienst/loonheffingen-pa/",
-    "identifier": "loonheffingen-pa",
-    "title": "Inkomstenbelasting 2026: bijbetalen of terugkrijgen?",
-    "description": "Hebt u AOW en een pensioen of lijfrente? Dan houdt elke instantie apart loonheffing in. Deze berekening telt al uw inkomsten samen en laat zien of u over 2026 waarschijnlijk moet bijbetalen of iets terugkrijgt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12368",
-     "name": "Directoraat-generaal Belastingdienst"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "pa_prognose_2026"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/oorg/directoraat-generaal-toeslagen/zorgtoeslag/",
-    "identifier": "zorgtoeslag",
-    "title": "Zorgtoeslag 2026",
-    "description": "Voorbeeld (concept): Zorgtoeslag is een bijdrage in de kosten van uw zorgverzekering. Of u recht hebt en hoeveel u krijgt, hangt af van uw inkomen, uw vermogen en of u een toeslagpartner hebt.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/oorg/oorg12369",
-     "name": "Directoraat-generaal Toeslagen"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d0463fb7"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "zorgtoeslag_resultaat"
-    }
-   },
-   {
-    "id": "https://identifier.overheid.nl/tooi/id/upl/provincie/flevoland/thuisbatterij/",
-    "identifier": "thuisbatterij",
-    "title": "Subsidie thuisbatterij",
-    "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250.",
-    "competentAuthority": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "publisher": {
-     "id": "https://identifier.overheid.nl/tooi/id/provincie/pv24",
-     "name": "provincie Flevoland"
-    },
-    "thematicAreas": [
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-     "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
-    ],
-    "lifeEvents": [],
-    "output": {
-     "type": "cprmv:DecisionModel",
-     "decisionKey": "RechtOpSubsidieThuisbatterij"
-    }
    }
   ]
  },
@@ -6272,8 +6308,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
@@ -6316,8 +6352,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
@@ -6360,8 +6396,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
@@ -6404,8 +6440,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
@@ -6448,8 +6484,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
@@ -6492,8 +6528,8 @@
    "name": "provincie Flevoland"
   },
   "thematicAreas": [
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
-   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a",
+   "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f"
   ],
   "lifeEvents": [],
   "output": {
