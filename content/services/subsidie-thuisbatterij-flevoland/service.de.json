@@ -1,0 +1,79 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "type": "cpsv:PublicService",
+  "identifier": "subsidie-thuisbatterij-flevoland",
+  "title": "Zuschuss für Heimspeicher, Flevoland",
+  "description": "Wohnen Sie in Flevoland und haben Sie Solarmodule? Die Provinz erstattet 25 % der Kosten eines Heimspeichers, mindestens 750 € und höchstens 1.250 €. Das Budget für 2026 ist ausgeschöpft; Anfang 2027 können Sie wieder einen Antrag stellen.",
+  "competentAuthority": {
+    "name": "Provincie Flevoland"
+  },
+  "publisher": {
+    "name": "Open Regels (demonstratie)"
+  },
+  "validFrom": "2026-01-12",
+  "validUntil": "2027-10-02",
+  "thematicAreas": [
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+  ],
+  "lifeEvents": [],
+  "output": {
+    "type": "cprmv:DecisionModel",
+    "decisionKey": "RechtOpSubsidieThuisbatterij"
+  },
+  "language": "de",
+  "reviewStatus": "machine-translated",
+  "contactPoints": [
+    {
+      "name": "Provinz Flevoland",
+      "telephone": "0320-265265",
+      "telephoneAbroad": "+31 320 265 265",
+      "openingHours": [
+        {
+          "days": "Montag bis Freitag",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "contactPage": "https://www.flevoland.nl/contact",
+      "description": "Für Fragen zum Zuschuss und zu Ihrem Antrag."
+    }
+  ],
+  "legalResources": [
+    {
+      "title": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland",
+      "identifier": "CVDR750157",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157"
+    },
+    {
+      "title": "Algemene Subsidieverordening Flevoland 2023",
+      "identifier": "CVDR698884",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884"
+    }
+  ],
+  "fields": {
+    "woning.relatie": {
+      "label": "Wohnen Sie zur Miete oder im Eigentum?",
+      "options": {
+        "EIGENAAR": "Eigentum",
+        "HUURDER": "Zur Miete",
+        "ANDERS": "Anders, zum Beispiel mitwohnend"
+      }
+    },
+    "woning.toestemmingVerhuurder": {
+      "label": "Haben Sie die schriftliche Zustimmung Ihres Vermieters?",
+      "hint": "Nur nötig, wenn Sie zur Miete wohnen."
+    },
+    "energie.rekeningOpEigenNaam": {
+      "label": "Läuft die Energierechnung auf Ihren Namen?"
+    },
+    "persoon.failliet": {
+      "label": "Wurde über Ihr Vermögen ein Insolvenzverfahren eröffnet?"
+    },
+    "thuisbatterij.kosten": {
+      "label": "Was kostet der Heimspeicher ohne Mehrwertsteuer?",
+      "hint": "Der Betrag auf dem Angebot oder der Rechnung."
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRA web demo</title>
+<meta name="description" content="The Personal Regulations Assistant (PRA), running entirely in your browser.">
+<style>
+  :root {
+    --pra-blue: #3737ee;
+    --ink: #0b1c3f;
+    --muted: #4a5878;
+    --page: #eef0f8;
+    --warn-bg: #fff4dc;
+    --warn-line: #e8b54a;
+    --frame: #1d1f27;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--page);
+  }
+  main {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) auto;
+    gap: 4rem;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 2rem;
+  }
+  .text { max-width: 34rem; }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  h1 span { display: block; color: var(--pra-blue); }
+  h2 { font-size: 1.1rem; margin: 1.75rem 0 0.4rem; }
+  p { margin: 0 0 0.9rem; }
+  .muted { color: var(--muted); }
+  .warn {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-line);
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    margin: 1.25rem 0;
+  }
+  .warn p:last-child { margin: 0; }
+  a { color: var(--pra-blue); text-underline-offset: 3px; }
+  a:focus-visible, iframe:focus-visible { outline: 3px solid var(--pra-blue); outline-offset: 3px; }
+  ul { padding-left: 1.2rem; margin: 0 0 0.9rem; }
+
+  /* The phone: an outline around the app, not a picture of a particular phone. */
+  .phone {
+    width: 409px;
+    height: 868px;
+    max-height: calc(100vh - 4rem);
+    padding: 8px;
+    border-radius: 60px;
+    background: var(--frame);
+    box-shadow: 0 30px 60px -20px rgba(11, 28, 63, 0.45);
+    display: flex;
+    flex-direction: column;
+  }
+  .screen {
+    flex: 1;
+    border-radius: 52px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .status {
+    height: 50px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 34px 0;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  .island { width: 120px; height: 34px; border-radius: 20px; background: #000; }
+  .signal { width: 48px; text-align: right; letter-spacing: 1px; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; }
+
+  /* On a phone the app fills the screen; the explanation is in the app's first screen. */
+  @media (max-width: 760px) {
+    main { display: block; padding: 0; height: 100%; }
+    .text { display: none; }
+    .phone { width: 100%; height: 100%; max-height: none; padding: 0; border-radius: 0; box-shadow: none; }
+    .screen { border-radius: 0; }
+    .status { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="text">
+    <h1>The PRA<span>in your browser</span></h1>
+    <p>The Personal Regulations Assistant shows which government schemes fit your
+      situation, and works them out with the official decision rules. This is the same app
+      as on the phone, built for the browser. It runs entirely here: nothing you enter is
+      sent to a server.</p>
+    <p class="muted">Start with the example profile Bram to see his income tax forecast and a
+      home battery subsidy from the Province of Flevoland, with the legal basis of every
+      step.</p>
+
+    <div class="warn" role="note">
+      <p><strong>A demo, less safe than the app on a phone.</strong> What you enter is stored
+        encrypted, in this browser only. A browser has no secure key store like a phone, and
+        browser extensions and anyone using this browser profile can reach the stored data.
+        Use the example profile, not your own details.</p>
+      <p><strong>How long the data stays:</strong> until you remove it, with “Erase the app
+        and start over” under Settings, Security and privacy, or by clearing this site's data
+        in your browser. If you do not open the demo for 30 days, it removes the data
+        itself.</p>
+    </div>
+
+    <h2>Nederlands</h2>
+    <p class="muted">De PRA, helemaal in je browser. Dit is een demo: minder veilig dan de app
+      op een telefoon. Gebruik het voorbeeldprofiel Bram, niet je eigen gegevens.</p>
+
+    <h2>More</h2>
+    <ul>
+      <li><a href="https://github.com/open-regels/pra">The source code and documentation</a></li>
+      <li><a href="https://github.com/open-regels/pra/blob/main/docs/demo/pra-demo-en.mp4">The demo video</a></li>
+    </ul>
+  </section>
+
+  <div class="phone">
+    <div class="screen">
+      <div class="status" aria-hidden="true"><span id="clock">9:41</span><span class="island"></span><span class="signal">●●●</span></div>
+      <iframe src="app/" title="The PRA app" allow="clipboard-write"></iframe>
+    </div>
+  </div>
+</main>
+<script>
+  const clock = document.getElementById('clock');
+  const tick = () => (clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
+  tick();
+  setInterval(tick, 30000);
+</script>
+</body>
+</html>

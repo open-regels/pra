@@ -1,0 +1,446 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/life-events/index.es",
+  "type": "skos:ConceptScheme",
+  "language": "es",
+  "reviewStatus": "machine-translated",
+  "title": "Hechos vitales",
+  "source": [
+    "http://data.europa.eu/ox8/life-event/LE",
+    "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen"
+  ],
+  "concepts": [
+    {
+      "id": "http://data.europa.eu/ox8/life-event/BIR",
+      "type": "cv:LifeEvent",
+      "identifier": "bir",
+      "title": "Nacimiento",
+      "description": "Tener, reconocer o criar un hijo: lo que hay que gestionar al nacer y después.",
+      "icon": "baby-carriage"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/BSC",
+      "type": "cv:LifeEvent",
+      "identifier": "bsc",
+      "title": "Convertirse en cuidador o tutor",
+      "description": "Cuidar de un progenitor, de la pareja o del hijo de otra persona: tutela, acogimiento y cuidados informales.",
+      "icon": "heart-handshake"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/CRS",
+      "type": "cv:LifeEvent",
+      "identifier": "crs",
+      "title": "Cambio de situación sentimental",
+      "description": "Convivir, casarse, formalizar una pareja de hecho o separarse.",
+      "icon": "users"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/DRE",
+      "type": "cv:LifeEvent",
+      "identifier": "dre",
+      "title": "Fallecimiento de un familiar",
+      "description": "Lo que hay que gestionar tras un fallecimiento y al recibir una herencia.",
+      "icon": "heart"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/DRV",
+      "type": "cv:LifeEvent",
+      "identifier": "drv",
+      "title": "Conducir un vehículo",
+      "description": "Permiso de conducir, matriculación y seguro de un vehículo.",
+      "icon": "car"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/FCR",
+      "type": "cv:LifeEvent",
+      "identifier": "fcr",
+      "title": "Ser víctima de un delito",
+      "description": "Denunciar, y recibir ayuda e indemnización tras un delito.",
+      "icon": "shield"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/FEHP",
+      "type": "cv:LifeEvent",
+      "identifier": "fehp",
+      "title": "Emergencia o problema de salud",
+      "description": "Atención y apoyo cuando su salud empeora o en una emergencia.",
+      "icon": "stethoscope"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/GMS",
+      "type": "cv:LifeEvent",
+      "identifier": "gms",
+      "title": "Incorporarse al servicio militar",
+      "description": "Servicio obligatorio o voluntario, y vuelta a la vida civil.",
+      "icon": "flag"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/MOV",
+      "type": "cv:LifeEvent",
+      "identifier": "mov",
+      "title": "Mudarse",
+      "description": "Alquilar o comprar una vivienda, una hipoteca, y comunicar su mudanza.",
+      "icon": "home-move"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/RES",
+      "type": "cv:LifeEvent",
+      "identifier": "res",
+      "title": "Residencia en otro país",
+      "description": "Venir a los Países Bajos por trabajo o familia, y regular su estancia.",
+      "icon": "world"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/RET",
+      "type": "cv:LifeEvent",
+      "identifier": "ret",
+      "title": "Jubilarse",
+      "description": "Pensión estatal, plan de pensiones e impuestos: lo que cambia al jubilarse.",
+      "icon": "old"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/STU",
+      "type": "cv:LifeEvent",
+      "identifier": "stu",
+      "title": "Estudiar",
+      "description": "Ir a la escuela, estudiar en los Países Bajos o en el extranjero, y la financiación de los estudios.",
+      "icon": "school"
+    },
+    {
+      "id": "http://data.europa.eu/ox8/life-event/WOR",
+      "type": "cv:LifeEvent",
+      "identifier": "wor",
+      "title": "Trabajar",
+      "description": "Encontrar o perder un empleo, dimitir y trabajar con una discapacidad.",
+      "icon": "briefcase"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/kind-krijgen",
+      "type": "cv:LifeEvent",
+      "identifier": "kind-krijgen",
+      "title": "Tener un hijo",
+      "description": "Inscribir el nacimiento, solicitar la prestación por hijo y organizar el permiso: esto es lo que conlleva.",
+      "featured": true,
+      "broader": "http://data.europa.eu/ox8/life-event/BIR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/zwangerschap-en-geboorte/checklist-kind-krijgen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/kind-erkennen",
+      "type": "cv:LifeEvent",
+      "identifier": "kind-erkennen",
+      "title": "Reconocer a un hijo y patria potestad",
+      "broader": "http://data.europa.eu/ox8/life-event/BIR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/ouderlijk-gezag/checklist-kind-erkennen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/ouderschapsplan",
+      "type": "cv:LifeEvent",
+      "identifier": "ouderschapsplan",
+      "title": "Elaborar un plan de parentalidad",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/scheiden/checklist-ouderschapsplan-maken"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/18-jaar-worden",
+      "type": "cv:LifeEvent",
+      "identifier": "18-jaar-worden",
+      "title": "Cumplir 18 años",
+      "description": "Acaba de cumplir 18 años. Hay algunos asuntos importantes que debe gestionar, como su seguro médico.",
+      "featured": true,
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/achttien-jaar-worden/checklist-bij-18-jaar-worden"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/voogdij",
+      "type": "cv:LifeEvent",
+      "identifier": "voogdij",
+      "title": "Organizar una tutela",
+      "broader": "http://data.europa.eu/ox8/life-event/BSC",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/ouderlijk-gezag/checklist-voogdij-aanvragen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/pleegouder",
+      "type": "cv:LifeEvent",
+      "identifier": "pleegouder",
+      "title": "Ser familia de acogida",
+      "broader": "http://data.europa.eu/ox8/life-event/BSC",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/jeugdhulp/checklist-bij-pleegkind-krijgen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/basisschool",
+      "type": "cv:LifeEvent",
+      "identifier": "basisschool",
+      "title": "El niño empieza la escuela primaria",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/basisonderwijs/checklist-kind-naar-basisschool"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/samenlevingscontract",
+      "type": "cv:LifeEvent",
+      "identifier": "samenlevingscontract",
+      "title": "Firmar un contrato de convivencia",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/trouwen-samenlevingscontract-en-geregistreerd-partnerschap/checklist-samenlevingscontract"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/samenwonen",
+      "type": "cv:LifeEvent",
+      "identifier": "samenwonen",
+      "title": "Vivir juntos",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/trouwen-samenlevingscontract-en-geregistreerd-partnerschap/checklist-samenwonen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/geregistreerd-partnerschap",
+      "type": "cv:LifeEvent",
+      "identifier": "geregistreerd-partnerschap",
+      "title": "Pareja de hecho registrada",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/trouwen-samenlevingscontract-en-geregistreerd-partnerschap/checklist-geregistreerd-partnerschap"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/trouwen",
+      "type": "cv:LifeEvent",
+      "identifier": "trouwen",
+      "title": "Casarse",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/trouwen-samenlevingscontract-en-geregistreerd-partnerschap/checklist-trouwen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/scheiden",
+      "type": "cv:LifeEvent",
+      "identifier": "scheiden",
+      "title": "Divorciarse o separarse",
+      "broader": "http://data.europa.eu/ox8/life-event/CRS",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/scheiden/checklist-bij-scheiden-of-uit-elkaar-gaan"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/studeren",
+      "type": "cv:LifeEvent",
+      "identifier": "studeren",
+      "title": "Cursar estudios superiores",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/hoger-onderwijs/checklist-studeren"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/stoppen-met-studie",
+      "type": "cv:LifeEvent",
+      "identifier": "stoppen-met-studie",
+      "title": "Dejar mis estudios",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/middelbaar-beroepsonderwijs/checklist-stoppen-met-mijn-studie"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/studeren-buitenland",
+      "type": "cv:LifeEvent",
+      "identifier": "studeren-buitenland",
+      "title": "Estudiar o hacer prácticas en el extranjero",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/onderwijs-en-internationalisering/checklist-studeren-in-het-buitenland"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/tussenjaar",
+      "type": "cv:LifeEvent",
+      "identifier": "tussenjaar",
+      "title": "Tomarse un año sabático",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/voortgezet-onderwijs/tussenjaar-nemen-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/studeren-vanuit-caribisch-gebied",
+      "type": "cv:LifeEvent",
+      "identifier": "studeren-vanuit-caribisch-gebied",
+      "title": "Estudiar en los Países Bajos desde el Caribe",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/hoger-onderwijs/ik-woon-in-het-caribisch-gebied-en-ik-wil-in-nederland-studeren-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/op-kamers",
+      "type": "cv:LifeEvent",
+      "identifier": "op-kamers",
+      "title": "Alquilar una habitación durante los estudios",
+      "broader": "http://data.europa.eu/ox8/life-event/STU",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/huurwoning-zoeken/op-kamers-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/zorg-nodig",
+      "type": "cv:LifeEvent",
+      "identifier": "zorg-nodig",
+      "title": "Necesito atención y apoyo",
+      "broader": "http://data.europa.eu/ox8/life-event/FEHP",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/zorg-en-ondersteuning-thuis/ik-heb-zorg-en-ondersteuning-nodig-wat-moet-ik-weten-en-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/ouder-heeft-zorg-nodig",
+      "type": "cv:LifeEvent",
+      "identifier": "ouder-heeft-zorg-nodig",
+      "title": "Mi padre o mi madre necesita atención y apoyo",
+      "broader": "http://data.europa.eu/ox8/life-event/BSC",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/zorg-en-ondersteuning-thuis/mijn-ouder-heeft-zorg-en-ondersteuning-nodig-wat-moet-ik-regelen-en-weten"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/partner-heeft-zorg-nodig",
+      "type": "cv:LifeEvent",
+      "identifier": "partner-heeft-zorg-nodig",
+      "title": "Mi pareja necesita atención y apoyo",
+      "broader": "http://data.europa.eu/ox8/life-event/BSC",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/zorg-en-ondersteuning-thuis/mijn-partner-heeft-zorg-en-ondersteuning-nodig-wat-moet-ik-regelen-en-weten"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/dementie",
+      "type": "cv:LifeEvent",
+      "identifier": "dementie",
+      "title": "Demencia",
+      "broader": "http://data.europa.eu/ox8/life-event/FEHP",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/dementie/checklist-dementie"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/verpleeghuis",
+      "type": "cv:LifeEvent",
+      "identifier": "verpleeghuis",
+      "title": "Mudarse a una residencia",
+      "broader": "http://data.europa.eu/ox8/life-event/FEHP",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/verpleeghuizen-en-zorginstellingen/checklist-verhuizen-naar-verpleeghuis"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/woning-huren",
+      "type": "cv:LifeEvent",
+      "identifier": "woning-huren",
+      "title": "Alquilar una vivienda",
+      "broader": "http://data.europa.eu/ox8/life-event/MOV",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/huurwoning-zoeken/wat-moet-ik-regelen-als-ik-een-woning-ga-huren"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/woning-kopen",
+      "type": "cv:LifeEvent",
+      "identifier": "woning-kopen",
+      "title": "Comprar una vivienda",
+      "broader": "http://data.europa.eu/ox8/life-event/MOV",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/huis-kopen/checklist-woning-kopen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/hypotheek",
+      "type": "cv:LifeEvent",
+      "identifier": "hypotheek",
+      "title": "Solicitar una hipoteca",
+      "broader": "http://data.europa.eu/ox8/life-event/MOV",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/huis-kopen/hypotheek-aanvragen-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/woning-verhuren",
+      "type": "cv:LifeEvent",
+      "identifier": "woning-verhuren",
+      "title": "Alquilar su vivienda a otros",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/woning-verhuren/checklist-woning-verhuren"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/kamer-verhuren",
+      "type": "cv:LifeEvent",
+      "identifier": "kamer-verhuren",
+      "title": "Alquilar una habitación de su casa",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/woning-verhuren/checklist-hospitaverhuur"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/rondkomen",
+      "type": "cv:LifeEvent",
+      "identifier": "rondkomen",
+      "title": "Llegar a fin de mes con poco dinero",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/armoedebestrijding/checklist-geldzorgen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/schulden",
+      "type": "cv:LifeEvent",
+      "identifier": "schulden",
+      "title": "Salir de las deudas",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/schulden/checklist-schulden"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/naar-nederland-voor-werk",
+      "type": "cv:LifeEvent",
+      "identifier": "naar-nederland-voor-werk",
+      "title": "Venir a los Países Bajos por trabajo",
+      "broader": "http://data.europa.eu/ox8/life-event/RES",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/immigratie-naar-nederland/naar-nederland-komen-voor-werk-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/partner-naar-nederland",
+      "type": "cv:LifeEvent",
+      "identifier": "partner-naar-nederland",
+      "title": "Traer a una pareja extranjera a los Países Bajos",
+      "broader": "http://data.europa.eu/ox8/life-event/RES",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/immigratie-naar-nederland/partner-naar-nederland-halen-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/kind-naar-nederland",
+      "type": "cv:LifeEvent",
+      "identifier": "kind-naar-nederland",
+      "title": "Traer a un hijo menor a los Países Bajos",
+      "broader": "http://data.europa.eu/ox8/life-event/RES",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/immigratie-naar-nederland/minderjarig-kind-naar-nederland-halen-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/overlijden",
+      "type": "cv:LifeEvent",
+      "identifier": "overlijden",
+      "title": "Tras un fallecimiento",
+      "broader": "http://data.europa.eu/ox8/life-event/DRE",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/overlijden/checklist-bij-overlijden"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/eigen-overlijden",
+      "type": "cv:LifeEvent",
+      "identifier": "eigen-overlijden",
+      "title": "Prepararse para el propio fallecimiento",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/overlijden/overlijden-hoe-bereid-ik-me-voor-op-mijn-eigen-overlijden"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/erfenis",
+      "type": "cv:LifeEvent",
+      "identifier": "erfenis",
+      "title": "Recibir una herencia",
+      "broader": "http://data.europa.eu/ox8/life-event/DRE",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/erven/erven-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/werkloos",
+      "type": "cv:LifeEvent",
+      "identifier": "werkloos",
+      "title": "Quedarse sin empleo",
+      "broader": "http://data.europa.eu/ox8/life-event/WOR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/werkloos-worden/checklist-werkloos-worden"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/ontslag-nemen",
+      "type": "cv:LifeEvent",
+      "identifier": "ontslag-nemen",
+      "title": "Dimitir",
+      "broader": "http://data.europa.eu/ox8/life-event/WOR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/ontslag/checklist-ontslag-nemen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/met-pensioen",
+      "type": "cv:LifeEvent",
+      "identifier": "met-pensioen",
+      "title": "Jubilarse",
+      "description": "Recibe la pensión estatal y un plan de pensiones. Compruebe que se retiene el impuesto correcto, para no tener que pagar más después.",
+      "featured": true,
+      "broader": "http://data.europa.eu/ox8/life-event/RET",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/algemene-ouderdomswet-aow/checklist-met-pensioen-gaan"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/langdurig-ziek",
+      "type": "cv:LifeEvent",
+      "identifier": "langdurig-ziek",
+      "title": "Trabajo y enfermedad de larga duración",
+      "broader": "http://data.europa.eu/ox8/life-event/WOR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/ziekteverzuim-van-het-werk/ik-heb-werk-en-ik-ben-langdurig-ziek-wat-moet-ik-regelen"
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/life-events/arbeidsbeperking",
+      "type": "cv:LifeEvent",
+      "identifier": "arbeidsbeperking",
+      "title": "Trabajar con una discapacidad",
+      "broader": "http://data.europa.eu/ox8/life-event/WOR",
+      "page": "https://www.rijksoverheid.nl/themas/levensgebeurtenissen/overzicht-levensgebeurtenissen/vraag-en-antwoord/werken-met-arbeidsbeperking/checklist-werken-met-arbeidsbeperking"
+    }
+  ]
+}

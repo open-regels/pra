@@ -1,0 +1,79 @@
+{
+  "@context": "../../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+  "type": "cpsv:PublicService",
+  "identifier": "subsidie-thuisbatterij-flevoland",
+  "title": "Subsidie thuisbatterij Flevoland",
+  "description": "Woont u in Flevoland en hebt u zonnepanelen? De provincie vergoedt 25% van de kosten van een thuisbatterij, met een minimum van € 750 en een maximum van € 1.250. Voor 2026 is het budget op; begin 2027 kunt u weer aanvragen.",
+  "competentAuthority": {
+    "name": "Provincie Flevoland"
+  },
+  "publisher": {
+    "name": "Open Regels (demonstratie)"
+  },
+  "validFrom": "2026-01-12",
+  "validUntil": "2027-10-02",
+  "thematicAreas": [
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+    "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+  ],
+  "lifeEvents": [],
+  "output": {
+    "type": "cprmv:DecisionModel",
+    "decisionKey": "RechtOpSubsidieThuisbatterij"
+  },
+  "language": "nl",
+  "reviewStatus": "draft",
+  "contactPoints": [
+    {
+      "name": "Provincie Flevoland",
+      "telephone": "0320-265265",
+      "telephoneAbroad": "+31 320 265 265",
+      "openingHours": [
+        {
+          "days": "Maandag tot en met vrijdag",
+          "opens": "08:00",
+          "closes": "17:00"
+        }
+      ],
+      "contactPage": "https://www.flevoland.nl/contact",
+      "description": "Voor vragen over de subsidie en uw aanvraag."
+    }
+  ],
+  "legalResources": [
+    {
+      "title": "Nadere regels Subsidie Thuisbatterij Provincie Flevoland",
+      "identifier": "CVDR750157",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR750157"
+    },
+    {
+      "title": "Algemene Subsidieverordening Flevoland 2023",
+      "identifier": "CVDR698884",
+      "uri": "https://lokaleregelgeving.overheid.nl/CVDR698884"
+    }
+  ],
+  "fields": {
+    "woning.relatie": {
+      "label": "Woont u in een koopwoning of een huurwoning?",
+      "options": {
+        "EIGENAAR": "Koopwoning (eigenaar)",
+        "HUURDER": "Huurwoning",
+        "ANDERS": "Anders, bijvoorbeeld inwonend"
+      }
+    },
+    "woning.toestemmingVerhuurder": {
+      "label": "Hebt u schriftelijke toestemming van de verhuurder?",
+      "hint": "Alleen nodig als u huurt."
+    },
+    "energie.rekeningOpEigenNaam": {
+      "label": "Staat de energierekening op uw naam?"
+    },
+    "persoon.failliet": {
+      "label": "Bent u failliet verklaard?"
+    },
+    "thuisbatterij.kosten": {
+      "label": "Wat kost de thuisbatterij, zonder btw?",
+      "hint": "Het bedrag op de offerte of de factuur."
+    }
+  }
+}

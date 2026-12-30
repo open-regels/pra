@@ -1,0 +1,59 @@
+{
+  "@context": "../context.jsonld",
+  "id": "https://open-regels.github.io/pra/content/services/index.fr",
+  "type": "cprmv:ServiceCatalog",
+  "language": "fr",
+  "reviewStatus": "machine-translated",
+  "services": [
+    {
+      "id": "https://open-regels.github.io/pra/content/services/pa-prognose-inkomstenbelasting-2026",
+      "type": "cpsv:PublicService",
+      "identifier": "pa-prognose-inkomstenbelasting-2026",
+      "title": "Impôt sur le revenu 2026 : payer un complément ou être remboursé ?",
+      "description": "Vous recevez l’AOW (pension de l’État) et aussi une pension ou une rente viagère ? Alors chaque organisme retient l’impôt séparément. Ce calcul additionne tous vos revenus. Il montre si, pour 2026, vous devrez probablement payer un complément ou si vous serez remboursé. Et ce que vous pouvez déjà faire maintenant.",
+      "competentAuthority": {
+        "name": "Belastingdienst"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-01",
+      "validUntil": "2028-01-01",
+      "thematicAreas": [
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_391585db",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d4890526"
+      ],
+      "lifeEvents": [
+        "https://open-regels.github.io/pra/content/life-events/met-pensioen"
+      ],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "pa_prognose_2026"
+      }
+    },
+    {
+      "id": "https://open-regels.github.io/pra/content/services/subsidie-thuisbatterij-flevoland",
+      "type": "cpsv:PublicService",
+      "identifier": "subsidie-thuisbatterij-flevoland",
+      "title": "Subvention pour batterie domestique, Flevoland",
+      "description": "Vous habitez dans le Flevoland et avez des panneaux solaires ? La province rembourse 25 % du coût d’une batterie domestique, avec un minimum de 750 € et un maximum de 1 250 €. Le budget 2026 est épuisé ; vous pourrez à nouveau faire une demande début 2027.",
+      "competentAuthority": {
+        "name": "Provincie Flevoland"
+      },
+      "publisher": {
+        "name": "Open Regels (demonstratie)"
+      },
+      "validFrom": "2026-01-12",
+      "validUntil": "2027-10-02",
+      "thematicAreas": [
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_d363776f",
+        "https://identifier.overheid.nl/tooi/def/thes/top/c_124eaf3a"
+      ],
+      "lifeEvents": [],
+      "output": {
+        "type": "cprmv:DecisionModel",
+        "decisionKey": "RechtOpSubsidieThuisbatterij"
+      }
+    }
+  ]
+}

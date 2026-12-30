@@ -1,0 +1,10 @@
+# For build.py, with Python 3.12 (onnxruntime has no wheels for newer versions yet). The
+# versions that built the model in the app:
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+scikit-learn==1.10.0
+numpy==2.5.5
