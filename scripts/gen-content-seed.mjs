@@ -1,5 +1,5 @@
 // Bundles content/ into the build as the register's offline seed (plan §6): every document
-// (services, themes, life events) is imported into src/infra/content/seed.generated.ts (committed), keyed by its path
+// (themes, life events; the services' copy is repository.seed.json) is imported into src/infra/content/seed.generated.ts (committed), keyed by its path
 // under content/. Run after changing content/; `npm test` fails while the seed is out of date.
 import { readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';

@@ -29,7 +29,7 @@ function summary(c: Checker, s: unknown, at: string) {
   const o = s as Obj;
   for (const k of ['id', 'identifier', 'title', 'description']) c.str(o, k, at);
   c.need(isObj(o.competentAuthority) && isStr(o.competentAuthority.name), `${at}.competentAuthority.name: text expected`);
-  c.need(isDate(o.validFrom), `${at}.validFrom: date expected`);
+  c.need(o.validFrom === undefined || isDate(o.validFrom), `${at}.validFrom: date expected`);
   c.need(o.validUntil === undefined || isDate(o.validUntil), `${at}.validUntil: date expected`);
   c.need(isObj(o.output) && isStr(o.output.decisionKey), `${at}.output.decisionKey: text expected`);
   for (const k of ['thematicAreas', 'lifeEvents']) c.need(o[k] === undefined || Array.isArray(o[k]), `${at}.${k}: list expected`);

@@ -2,8 +2,6 @@
 // fields, a conversion from the place of residence to the province, and two decisions.
 import { describe, expect, it } from 'vitest';
 
-import paBinding from '../content/services/pa-prognose-inkomstenbelasting-2026/binding.json';
-import binding from '../content/services/subsidie-thuisbatterij-flevoland/binding.json';
 import { checkBinding } from '../src/domain/content/validate';
 import { Model, myDataContext } from '../src/domain/model';
 import { demoProfile } from '../src/domain/mydata/demo-profiles';
@@ -15,7 +13,10 @@ import { mapInputs } from '../src/domain/rules/mapper';
 import type { LoadedRules, RuleSource } from '../src/domain/rules/ports';
 import { EdgeRuleEngine } from '../src/infra/rules/engine';
 import xml from './fixtures/flevoland/RechtEnHoogteSubsidieThuisbatterij.dmn?raw';
+import { bindingOf, PA, THUISBATTERIJ } from './helpers/content';
 
+const paBinding = bindingOf(PA);
+const binding = bindingOf(THUISBATTERIJ);
 const BATTERY = binding as DecisionBinding;
 const NOW = new Date('2026-12-13T10:00:00Z');
 const rules: RuleSource = {
@@ -31,7 +32,7 @@ const rules: RuleSource = {
 };
 const model = () =>
   new Model(
-    { id: 'subsidie-thuisbatterij-flevoland', title: 'Thuisbatterij', organisation: 'Provincie Flevoland', validFrom: '2026-01-12', validUntil: '2027-10-02' },
+    { id: THUISBATTERIJ, title: 'Thuisbatterij', organisation: 'Provincie Flevoland', validFrom: '2026-01-12', validUntil: '2027-10-02' },
     BATTERY,
     rules,
     new EdgeRuleEngine(),

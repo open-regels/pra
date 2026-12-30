@@ -12,11 +12,11 @@ import { missingTarget } from '../src/features/regulations/missing';
 import { cardStatus, statusKey } from '../src/features/regulations/status';
 import { MemoryContentCache } from '../src/infra/content/document-register';
 import { PublishedContentServiceRegister } from '../src/infra/content/registers';
-import { SEED } from '../src/infra/content/seed.generated';
+import { CONTENT as SEED } from './helpers/content';
 import { EdgeRuleEngine } from '../src/infra/rules/engine';
 import { dmnXml } from './helpers/trace';
 
-const SERVICE = 'pa-prognose-inkomstenbelasting-2026';
+const SERVICE = 'loonheffingen-pa';
 const NOW = new Date('2026-12-12T10:00:00Z');
 const bundled: LoadedRules = { decisionKey: 'pa_prognose_2026', version: 2, xml: dmnXml(), publicationId: 't', origin: 'cache', fetchedAt: '', checkedAt: '' };
 const rules: RuleSource = { load: async () => bundled };

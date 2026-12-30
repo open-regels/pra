@@ -1,18 +1,19 @@
 // ⚠ STOPGAP for the web demo only (plan phase 9); see src/infra/rules/pages-dmn-stopgap.ts.
 //
-// Publishes a copy of each DMN the content binds, for the web demo to read while the CPRMV
+// Publishes a copy of each DMN the services bind (their bindings as the build holds them), for the web demo to read while the CPRMV
 // API does not allow browser requests. The app's own route to the rules is the CPRMV API;
 // remove this script and its step in .github/workflows/pages.yml once CPRMV allows them.
 //
-// Usage: node scripts/web-demo-rules.mjs <content dir> <output dir>
+// Usage: node scripts/web-demo-rules.mjs <repository seed> <output dir>
+//   <repository seed>: src/infra/content/repository.seed.json
 // Writes <output dir>/<decisionKey>.json: { decisionKey, version, xml, fetchedAt }.
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OPERATON = 'https://operaton.open-regels.nl/engine-rest';
-const [contentDir, outDir] = process.argv.slice(2);
-if (!contentDir || !outDir) {
-  console.error('usage: node scripts/web-demo-rules.mjs <content dir> <output dir>');
+const [seedFile, outDir] = process.argv.slice(2);
+if (!seedFile || !outDir) {
+  console.error('usage: node scripts/web-demo-rules.mjs <repository seed> <output dir>');
   process.exit(2);
 }
 
@@ -22,13 +23,10 @@ async function json(path) {
   return r.json();
 }
 
-const services = join(contentDir, 'services');
+const seed = JSON.parse(readFileSync(seedFile, 'utf8'));
 const keys = new Set();
-for (const d of readdirSync(services, { withFileTypes: true })) {
-  if (!d.isDirectory()) continue;
-  const binding = JSON.parse(readFileSync(join(services, d.name, 'binding.json'), 'utf8'));
-  if (binding.decisionKey) keys.add(binding.decisionKey);
-}
+for (const [path, doc] of Object.entries(seed)) if (/^services\/[^/]+\/binding\.json$/.test(path) && doc.decisionKey) keys.add(doc.decisionKey);
+if (keys.size === 0) throw new Error(`${seedFile}: no bindings`);
 
 mkdirSync(outDir, { recursive: true });
 for (const key of [...keys].sort()) {

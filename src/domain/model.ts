@@ -16,7 +16,8 @@ export type ServiceDescription = {
   id: string;
   title: string;
   organisation: string;
-  validFrom: string;
+  /** Inclusive; without it the service applies from no particular day. */
+  validFrom?: string;
   /** Exclusive, as CPRMV's validUntil: on this day the service no longer applies. */
   validUntil?: string;
 };
@@ -58,7 +59,7 @@ export class Model {
 
   validOnDate(isoDate: string): boolean {
     const { validFrom, validUntil } = this.description;
-    return isoDate >= validFrom && (!validUntil || isoDate < validUntil);
+    return (!validFrom || isoDate >= validFrom) && (!validUntil || isoDate < validUntil);
   }
 
   /**

@@ -94,6 +94,17 @@ const BRAM_SERVICE_FIELDS: [string, Value, string][] = [
   ['woning.relatie', 'EIGENAAR', 'Kadaster'],
   ['energie.rekeningOpEigenNaam', true, 'Burgeropgave'],
   ['persoon.failliet', false, 'Centraal Insolventieregister'],
+  // ISDE: his house is from before 2019, with a thinly insulated roof of 60 to 80 m².
+  ['woning.gebouwdVoor2019', true, 'Kadaster'],
+  ['dak.isolatie', 'DUN', 'Burgeropgave'],
+  ['dak.oppervlakte', 'M2_60_80', 'Burgeropgave'],
+  // Zorgtoeslag: his toetsingsinkomen is this year's income so far (38.000 by August) for the whole year.
+  ['persoon.leeftijdsgroep', '18_OF_OUDER', BRP],
+  ['persoon.woonland', 'NL', BRP],
+  ['persoon.rechtmatigVerblijf', true, BRP],
+  ['zorgverzekering.soort', 'NEDERLANDS', 'Zorgverzekeraar'],
+  ['persoon.gedetineerd', false, 'Dienst Justitiële Inrichtingen'],
+  ['inkomen.toetsingsinkomen', 57000, BD],
 ];
 
 export function demoProfile(id: DemoProfileId, now = new Date()): MyData {

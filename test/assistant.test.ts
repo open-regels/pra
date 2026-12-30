@@ -20,12 +20,12 @@ import fr from '../src/i18n/locales/fr';
 import nl from '../src/i18n/locales/nl';
 import { MemoryContentCache } from '../src/infra/content/document-register';
 import { PublishedContentServiceRegister } from '../src/infra/content/registers';
-import { SEED } from '../src/infra/content/seed.generated';
+import { CONTENT as SEED } from './helpers/content';
 import { EdgeRuleEngine } from '../src/infra/rules/engine';
 import intentFixture from './fixtures/intent-model.json';
 import { dmnXml } from './helpers/trace';
 
-const SERVICE = 'pa-prognose-inkomstenbelasting-2026';
+const SERVICE = 'loonheffingen-pa';
 const NOW = new Date('2026-12-12T10:00:00Z');
 const LOCALES: Record<string, unknown> = { nl, en, fr, el, es, de };
 const bundled: LoadedRules = { decisionKey: 'pa_prognose_2026', version: 2, xml: dmnXml(), publicationId: 't', origin: 'cache', fetchedAt: '', checkedAt: '' };
@@ -70,7 +70,8 @@ async function contextFor(language: string, data: MyData | null): Promise<Assist
         : null,
     };
   }));
-  return { language, t: translator(language), myDataFilled: !!data, services };
+  // Bram's questions are about the PA: the catalogue lists more services, and the first is not it.
+  return { language, t: translator(language), myDataFilled: !!data, services, focus: SERVICE };
 }
 
 describe('intent recognition: the evaluation set', () => {
@@ -230,7 +231,7 @@ describe('model answers are checked before they are shown', () => {
     expect(instructions).toBe(t('assistant.model.instructions'));
     expect(prompt).toContain(`${t('assistant.model.promptFacts')}:`);
     expect(prompt.trimEnd().endsWith(t('assistant.model.answerIn'))).toBe(true);
-    const headline = ctx.services[0].explanation!.summary.texts.BIJBETALEN;
+    const headline = ctx.services.find((s) => s.summary.identifier === SERVICE)!.explanation!.summary.texts.BIJBETALEN;
     expect(prompt).toContain(typeof headline === 'string' ? headline : headline.text.split('{')[0]);
   });
 

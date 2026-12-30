@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import binding from '../content/services/pa-prognose-inkomstenbelasting-2026/binding.json';
 import { Model, ModelSearchEngine, myDataContext, withOptions } from '../src/domain/model';
 import { DEMO_PROFILES, demoProfile } from '../src/domain/mydata/demo-profiles';
 import { confirmIncomeList, emptyMyData, saveIncomeSource, setField } from '../src/domain/mydata/mydata';
@@ -11,9 +10,10 @@ import { HostNotAllowedError, safeFetch } from '../src/infra/http';
 import { CHECK_INTERVAL_MS, CprmvRuleSource, MemoryRuleCache } from '../src/infra/rules/cprmv-rule-source';
 import { EdgeRuleEngine } from '../src/infra/rules/engine';
 import { diff } from '../src/spikes/golden';
+import { bindingOf, PA as PA_SERVICE } from './helpers/content';
 import { dmnXml, expectedOf, inputFromTrace, traceOf } from './helpers/trace';
 
-const PA = binding as DecisionBinding;
+const PA = bindingOf(PA_SERVICE) as DecisionBinding;
 const NOW = new Date('2026-12-12T10:00:00Z');
 
 const bundled: LoadedRules = {

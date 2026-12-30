@@ -57,7 +57,8 @@
     "content:seed": "node scripts/gen-content-seed.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:live": "LIVE=1 vitest run test/live"
+    "test:live": "LIVE=1 vitest run test/live",
+    "content:record": "RECORD=1 vitest run test/live/record-repository.test.ts -u"
   },
   "private": true,
   "license": "EUPL-1.2"

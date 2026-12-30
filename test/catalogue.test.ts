@@ -2,25 +2,27 @@ import { describe, expect, it } from 'vitest';
 
 import { broaderOf, featuredLifeEvents, groupLifeEvents, narrowerOf, servicesOfLifeEvent, servicesOfTheme } from '../src/domain/content/catalogue';
 import type { LifeEventScheme, ServiceCatalog, ThemeScheme } from '../src/domain/content/types';
-import { SEED } from '../src/infra/content/seed.generated';
+import { CONTENT as SEED } from './helpers/content';
 
 const themes = (SEED['themes/index.nl.json'] as ThemeScheme).concepts;
 const events = (SEED['life-events/index.nl.json'] as LifeEventScheme).concepts;
-const services = (SEED['services/index.nl.json'] as ServiceCatalog).services;
+const PENSION = 'https://open-regels.github.io/pra/content/life-events/met-pensioen';
+// The repository's services name no life events yet: the PA is given its old one here.
+const services = (SEED['services/index.nl.json'] as ServiceCatalog).services.map((s) => (s.identifier === 'loonheffingen-pa' ? { ...s, lifeEvents: [PENSION] } : s));
 const byId = (identifier: string) => events.find((e) => e.identifier === identifier)!;
 const theme = (identifier: string) => themes.find((t) => t.identifier === identifier)!;
 
 describe('catalogue: themes and life events', () => {
   it('a theme lists the services that name it', () => {
-    expect(servicesOfTheme(services, theme('overheidsfinancien')).map((s) => s.identifier)).toContain('pa-prognose-inkomstenbelasting-2026');
+    expect(servicesOfTheme(services, theme('overheidsfinancien')).map((s) => s.identifier)).toContain('loonheffingen-pa');
     expect(servicesOfTheme(services, theme('verkeer'))).toEqual([]);
   });
 
   it("an EU life event lists the services of the Dutch ones under it", () => {
     const ret = byId('ret');
     expect(narrowerOf(events, ret).map((e) => e.identifier)).toEqual(['met-pensioen']);
-    expect(servicesOfLifeEvent(services, events, ret).map((s) => s.identifier)).toEqual(['pa-prognose-inkomstenbelasting-2026']);
-    expect(servicesOfLifeEvent(services, events, byId('met-pensioen')).map((s) => s.identifier)).toEqual(['pa-prognose-inkomstenbelasting-2026']);
+    expect(servicesOfLifeEvent(services, events, ret).map((s) => s.identifier)).toEqual(['loonheffingen-pa']);
+    expect(servicesOfLifeEvent(services, events, byId('met-pensioen')).map((s) => s.identifier)).toEqual(['loonheffingen-pa']);
     expect(broaderOf(events, byId('met-pensioen'))?.identifier).toBe('ret');
   });
 
