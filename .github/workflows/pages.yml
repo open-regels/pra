@@ -53,10 +53,14 @@ jobs:
           build() {
             branch=$1 base=$2 channel=$3
             if [ ! -f "$branch/web/demo/index.html" ]; then echo "$branch has no web demo"; return; fi
+            # The DMN keys come from the repository's recorded copy where the branch has one,
+            # else from its own content/ (main, until it has the repository register too).
+            rules=src/infra/content/repository.seed.json
+            if [ ! -f "$branch/$rules" ]; then rules=content; fi
             (cd "$branch" && npm ci --no-audit --no-fund \
               && EXPO_PUBLIC_WEB_BASE_URL="$base/demo/app" EXPO_PUBLIC_CONTENT_CHANNEL="$channel" \
                  npx expo export --platform web --output-dir ../web-$branch/app \
-              && node scripts/web-demo-rules.mjs src/infra/content/repository.seed.json ../web-$branch/app/stopgap-rules \
+              && node scripts/web-demo-rules.mjs "$rules" ../web-$branch/app/stopgap-rules \
               && node scripts/web-demo-model.mjs ../web-$branch/app)
             cp "$branch/web/demo/index.html" "web-$branch/index.html"
           }
